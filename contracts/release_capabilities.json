@@ -82,5 +82,103 @@
     "domain": "Object storage",
     "report_key": "object_storage_runs",
     "guide": "docs/V1.5_OBJECT_STORAGE.md"
+  },
+  {
+    "id": "remote_lakehouse",
+    "name": "Direct S3 lakehouse & JDBC catalog",
+    "domain": "Lakehouse",
+    "report_key": "remote_lakehouse_runs",
+    "guide": "docs/V2.1_REMOTE_LAKEHOUSE.md"
+  },
+  {
+    "id": "lakehouse_maintenance",
+    "name": "Iceberg pruning, lifecycle & conflict recovery",
+    "domain": "Lakehouse",
+    "report_key": "lakehouse_maintenance_runs",
+    "guide": "docs/V2.1_CONFLICTS.md"
+  },
+  {
+    "id": "trino_serving",
+    "name": "Trino federation & semantic contract",
+    "domain": "Serving",
+    "report_key": "trino_serving_runs",
+    "guide": "docs/V2.2_TRINO_SERVING.md"
+  },
+  {
+    "id": "flink_event_time",
+    "name": "Flink event-time windows & late data",
+    "domain": "Streaming",
+    "report_key": "flink_event_time_runs",
+    "guide": "docs/V2.3_FLINK_EVENT_TIME.md"
+  },
+  {
+    "id": "flink_recovery",
+    "name": "Flink checkpoint & keyed-state recovery",
+    "domain": "Streaming",
+    "report_key": "flink_recovery_runs",
+    "guide": "docs/V2.3_FLINK_RECOVERY.md"
+  },
+  {
+    "id": "flink_kafka",
+    "name": "Flink KafkaSource bounded offset replay",
+    "domain": "Streaming",
+    "report_key": "flink_kafka_runs",
+    "guide": "docs/V2.3_FLINK_KAFKA.md"
+  },
+  {
+    "id": "terraform_lifecycle",
+    "name": "Terraform disposable infrastructure lifecycle",
+    "domain": "Infrastructure",
+    "report_key": "terraform_lifecycle_runs",
+    "guide": "docs/V2.4_TERRAFORM.md"
+  },
+  {
+    "id": "partition_recovery",
+    "name": "Spark/Iceberg multi-partition correction & Trino snapshot parity",
+    "domain": "Lakehouse",
+    "report_key": "partition_recovery_runs",
+    "guide": "docs/V3.1_PARTITION_RECOVERY.md"
+  },
+  {
+    "id": "targeted_compaction",
+    "name": "Iceberg targeted compaction & cross-engine parity",
+    "domain": "Lakehouse",
+    "report_key": "targeted_compaction_runs",
+    "guide": "docs/V3.2_TARGETED_COMPACTION.md"
+  },
+  {
+    "id": "snapshot_recovery",
+    "name": "Iceberg main snapshot rollback & restoration",
+    "domain": "Lakehouse",
+    "report_key": "snapshot_recovery_runs",
+    "guide": "docs/V3.3_SNAPSHOT_RECOVERY.md"
+  },
+  {
+    "id": "evidence_api",
+    "name": "Validated read-only evidence API & HTTP telemetry",
+    "domain": "Platform",
+    "report_key": "evidence_api_runs",
+    "guide": "docs/V4.1_EVIDENCE_API.md"
+  },
+  {
+    "id": "source_adapters",
+    "name": "Multi-source adapters & fail-closed quarantine",
+    "domain": "Ingestion",
+    "report_key": "source_adapters_runs",
+    "guide": "docs/V4.2_SOURCE_ADAPTERS.md"
+  },
+  {
+    "id": "api_container",
+    "name": "Isolated API container deployment & replacement",
+    "domain": "Platform",
+    "report_key": "api_container_runs",
+    "guide": "docs/V4.3_CONTAINER_DEPLOYMENT.md"
+  },
+  {
+    "id": "control_acceptance",
+    "name": "Bounded control-plane recovery & audited execution",
+    "domain": "Platform",
+    "report_key": "control_acceptance_runs",
+    "guide": "docs/V5.5_RELEASE_ACCEPTANCE.md"
   }
 ]

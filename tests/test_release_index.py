@@ -9,7 +9,8 @@ DEFS=load(ROOT/"contracts/release_capabilities.json")
 class ReleaseIndexTests(unittest.TestCase):
     def test_actual_registry(self):
         r=validate_index(SNAP)
-        self.assertEqual(len(r["capabilities"]),12)
+        self.assertEqual(len(r["capabilities"]),26)
+        self.assertEqual(r["target_version"],"5.5.0")
         self.assertEqual(r["stage"],"candidate")
 
     def test_missing_report(self):
@@ -51,3 +52,87 @@ class ReleaseIndexTests(unittest.TestCase):
     def test_missing_capability(self):
         with self.assertRaisesRegex(ValueError,"capability coverage"):
             build(SNAP,DEFS[:-1])
+
+    def test_remote_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["remote_lakehouse_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_maintenance_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["lakehouse_maintenance_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_serving_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["trino_serving_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_flink_event_time_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["flink_event_time_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_flink_recovery_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["flink_recovery_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_flink_kafka_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["flink_kafka_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_terraform_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["terraform_lifecycle_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_partition_recovery_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["partition_recovery_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_targeted_compaction_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["targeted_compaction_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_snapshot_recovery_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["snapshot_recovery_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_evidence_api_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["evidence_api_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_source_adapters_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["source_adapters_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_api_container_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["api_container_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)
+
+    def test_control_acceptance_report_required(self):
+        s=copy.deepcopy(SNAP)
+        s["control_acceptance_runs"]=[]
+        with self.assertRaisesRegex(ValueError,"missing evidence"):
+            build(s,DEFS)

@@ -1,0 +1,46 @@
+name: Flink event-time windows and late data
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flink-event-time
+  cancel-in-progress: false
+jobs:
+  flink:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Compile pinned Flink Java job
+        run: mvn -B -ntp -f src/flink/pom.xml compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+      - name: Execute bounded real Flink streaming job
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/flink
+          cp="src/flink/target/classes:$(cat src/flink/target/classpath.txt)"
+          java -Xmx3g -cp "$cp" nexus.EventTimeLab > data/flink/event-time.log 2>&1 || {
+            tail -n 100 data/flink/event-time.log
+            exit 1
+          }
+          sed -n '/^NEXUS_FLINK_RAW_BEGIN$/,/^NEXUS_FLINK_RAW_END$/p' data/flink/event-time.log
+      - name: Validate actual output and publish report
+        run: python -m nexus.flink_event_time --log data/flink/event-time.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v23-flink-event-time-evidence
+          path: data/evidence/flink_event_time.json
+          if-no-files-found: error
+          retention-days: 7

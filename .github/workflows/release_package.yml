@@ -26,7 +26,7 @@ jobs:
       - run: python scripts/export_release.py --repository "$PUBLIC_REPOSITORY"
       - uses: actions/upload-artifact@v4
         with:
-          name: nexus-v2.0.0-portable-candidate
-          path: data/nexus-v2.0.0-candidate.zip
+          name: nexus-portable-candidate
+          path: data/nexus-*-candidate.zip
           if-no-files-found: error
           retention-days: 7

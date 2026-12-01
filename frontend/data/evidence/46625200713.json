@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46625200713,
+    "name": "Isolated API container deployment and restart",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "d4162efba8f2414eaecaf4abf6b84f178899d9ec",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46625200713",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T10:18:12Z",
+    "updated_at": "2026-12-01T10:19:00Z"
+  },
+  "jobs": [
+    {
+      "id": 142565003072,
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T10:18:18Z",
+      "completed_at": "2026-12-01T10:19:00Z"
+    }
+  ],
+  "report": {
+    "capability_count": 24,
+    "completed_at": "2026-12-01T10:18:57.544382+00:00",
+    "engine": "Docker / isolated Python evidence API",
+    "mode": "synthetic_api_container",
+    "observed": {
+      "first": {
+        "capability_count": 24,
+        "configuration": {
+          "cap_drop_all": true,
+          "memory_bytes": 536870912,
+          "nano_cpus": 1000000000,
+          "network_mode": "none",
+          "no_new_privileges": true,
+          "pids_limit": 64,
+          "published_ports": false,
+          "read_only": true,
+          "user": "10001:10001"
+        },
+        "container_id": "10060e1bcc5d576a368345edf3dfaa80166c6ab8e1b27afc4a2ad22bf07998ad",
+        "health": "healthy",
+        "image_id": "sha256:0c3500a2c4e7129d9234b8d5144ebc3c701680779aede2d5f55fea261af9a30e",
+        "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+        "status_counts": {
+          "200": 5,
+          "405": 1
+        },
+        "uid": 10001
+      },
+      "replacement": {
+        "capability_count": 24,
+        "configuration": {
+          "cap_drop_all": true,
+          "memory_bytes": 536870912,
+          "nano_cpus": 1000000000,
+          "network_mode": "none",
+          "no_new_privileges": true,
+          "pids_limit": 64,
+          "published_ports": false,
+          "read_only": true,
+          "user": "10001:10001"
+        },
+        "container_id": "8f240a83498ff784d28f9b6ac6036285acae122e1ff5836ed4f93cb126f44170",
+        "health": "healthy",
+        "image_id": "sha256:0c3500a2c4e7129d9234b8d5144ebc3c701680779aede2d5f55fea261af9a30e",
+        "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+        "status_counts": {
+          "200": 5
+        },
+        "uid": 10001
+      }
+    },
+    "previous_container_removed": true,
+    "run_id": "00dc3677471642bdaa8d751e217397ed",
+    "schema_version": 1,
+    "scope": "Disposable Docker deployment of the read-only evidence API with no runtime network or host ports. Non-root, read-only filesystem and bounded resources. Internal loopback probes and actual container replacement verify readiness and process-local counters. No public hosting, production availability, image registry or persistent service claim.",
+    "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+    "status": "passed",
+    "validation": {
+      "healthcheck": true,
+      "image_identity": true,
+      "isolated_network": true,
+      "method_guard": true,
+      "no_published_ports": true,
+      "nonroot": true,
+      "previous_container_removed": true,
+      "read_only": true,
+      "recreated_container": true,
+      "resource_limits": true,
+      "snapshot_parity": true,
+      "telemetry_reset": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46625200713",
+    "workflow_run_id": 46625200713,
+    "source_commit": "d4162efba8f2414eaecaf4abf6b84f178899d9ec"
+  }
+}

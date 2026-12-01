@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46624123917,
+    "name": "Multi-source adapters and quarantine",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "8599a7dec62e7008e360577583408f310c136515",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46624123917",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T10:11:48Z",
+    "updated_at": "2026-12-01T10:12:14Z"
+  },
+  "jobs": [
+    {
+      "id": 142561252286,
+      "name": "adapters",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T10:11:52Z",
+      "completed_at": "2026-12-01T10:12:13Z"
+    }
+  ],
+  "report": {
+    "cache_hit": true,
+    "completed_at": "2026-12-01T10:12:09.051239+00:00",
+    "contract_sha256": "c632dd5d96407c3327d5d81510e411a8ab0db7ab1eaaa17e26ed4984e91c23c7",
+    "cross_source_shared_ids": 3,
+    "engine": "CSV / JSONL / PyArrow source adapters",
+    "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+    "mode": "synthetic_source_adapters",
+    "parquet_sha256": "4f5736869bc4419b8112c1f90820c40ac115e15836afdea7bde8d1f4a1535ecb",
+    "pointer_preserved": true,
+    "published_rows": 6,
+    "quarantine_rules": [
+      "conflict",
+      "invalid_row"
+    ],
+    "rejected_batches": 2,
+    "run_id": "8ae3bfc9563248e2b70c2ae2baf8ba7a",
+    "schema_version": 1,
+    "scope": "Two synthetic source formats with independently scoped event IDs, explicit timestamp units and decimal(38,18) local Parquet. Invalid or conflicting rows reject the entire batch and preserve the previous generation. No external exchange connectivity, streaming ingestion, distributed transaction or production quarantine store.",
+    "source_counts": {
+      "fixture_csv": {
+        "accepted": 3,
+        "duplicates": 1,
+        "input": 4,
+        "rejected": 0
+      },
+      "fixture_jsonl": {
+        "accepted": 3,
+        "duplicates": 0,
+        "input": 3,
+        "rejected": 0
+      }
+    },
+    "status": "passed",
+    "validation": {
+      "conflict_quarantine": true,
+      "contract": true,
+      "duplicate_collapse": true,
+      "exact_decimal_storage": true,
+      "explicit_timestamp_units": true,
+      "idempotent_generation": true,
+      "invalid_row_quarantine": true,
+      "parquet_roundtrip": true,
+      "previous_pointer_preserved": true,
+      "row_accounting": true,
+      "source_identity": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46624123917",
+    "workflow_run_id": 46624123917,
+    "source_commit": "8599a7dec62e7008e360577583408f310c136515"
+  }
+}

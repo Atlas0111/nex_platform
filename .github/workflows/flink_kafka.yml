@@ -1,0 +1,56 @@
+name: Flink Kafka bounded offset replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flink-kafka
+  cancel-in-progress: false
+jobs:
+  flink:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Compile pinned Kafka connector and Java job
+        run: mvn -B -ntp -f src/flink/pom.xml compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+      - name: Start disposable broker
+        run: |
+          docker run --rm -d --name nexus-flink-kafka -p 127.0.0.1:9092:9092 -e KAFKA_HEAP_OPTS="-Xms256m -Xmx512m" apache/kafka:3.8.1
+          for i in $(seq 1 45); do
+            if docker exec nexus-flink-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Execute two bounded Flink Kafka reads
+        run: |
+          set -euo pipefail
+          mkdir -p data/flink-kafka
+          cp="src/flink/target/classes:$(cat src/flink/target/classpath.txt)"
+          java -Xmx3g -cp "$cp" nexus.KafkaReplayLab > data/flink-kafka/replay.log 2>&1 || {
+            tail -n 100 data/flink-kafka/replay.log
+            exit 1
+          }
+          sed -n '/^NEXUS_KAFKA_RAW_BEGIN$/,/^NEXUS_KAFKA_RAW_END$/p' data/flink-kafka/replay.log
+      - name: Validate actual broker offsets and payloads
+        run: python -m nexus.flink_kafka --log data/flink-kafka/replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v23-flink-kafka-evidence
+          path: data/evidence/flink_kafka.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stop broker
+        if: always()
+        run: docker rm -f nexus-flink-kafka || true

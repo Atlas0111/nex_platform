@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46612732357,
+    "name": "Flink event-time windows and late data",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "b4574546d7d9582c07ac07c262bbc7d2ed8bf88a",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46612732357",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T09:03:33Z",
+    "updated_at": "2026-12-01T09:04:15Z"
+  },
+  "jobs": [
+    {
+      "id": 142521834075,
+      "name": "flink",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T09:03:38Z",
+      "completed_at": "2026-12-01T09:04:14Z"
+    }
+  ],
+  "report": {
+    "accepted_quantity_units": 35,
+    "accepted_rows": 7,
+    "allowed_lateness_ms": 5000,
+    "completed_at": "2026-12-01T09:04:09.240266+00:00",
+    "engine": "Apache Flink Java DataStream",
+    "final_windows": 5,
+    "flink_version": "1.20.5",
+    "input_quantity_units": 44,
+    "input_rows": 8,
+    "late_quantity_units": 9,
+    "late_rows": 1,
+    "mode": "synthetic_flink_event_time",
+    "observed_outputs": [
+      "L|A|7|2000|9",
+      "W|A|0|2|5",
+      "W|A|0|3|10",
+      "W|A|10000|1|4",
+      "W|A|20000|1|8",
+      "W|B|0|1|7",
+      "W|B|10000|1|6"
+    ],
+    "out_of_order_ms": 1000,
+    "run_id": "5b9da602236940b19a1363647346eb22",
+    "schema_version": 1,
+    "scope": "Eight ordered-arrival synthetic events on one bounded streaming job, parallelism one, explicit event-driven watermarks. Real keyed event-time windows and retained window state, allowed-late re-firing and expired-late side output. Integer quantity units. No Kafka, checkpoint/restart, distributed throughput or production exactly-once claim.",
+    "status": "passed",
+    "validation": {
+      "accepted_count_conservation": true,
+      "exact_final_window_state": true,
+      "expired_late_multiset": true,
+      "quantity_conservation": true,
+      "runtime_version": true,
+      "window_revision_multiset": true
+    },
+    "window_emissions": 6,
+    "window_ms": 10000,
+    "window_revisions": 1,
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46612732357",
+    "workflow_run_id": 46612732357,
+    "source_commit": "b4574546d7d9582c07ac07c262bbc7d2ed8bf88a"
+  }
+}

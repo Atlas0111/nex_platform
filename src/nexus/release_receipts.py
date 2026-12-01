@@ -20,13 +20,44 @@ def timestamp(v):
     return t
 
 
+def validate_pr_integration(receipt,run,report):
+    """Only the reviewed joint control acceptance can use PR-CI provenance.
+
+    These are offline consistency checks on captured API metadata, not a
+    signature, remote repository verification or attestation.
+    """
+    require(run["mode"]==report["mode"]=="synthetic_control_acceptance","PR receipt mode")
+    x=receipt["integration"]
+    require(set(x)=={"pr_number","merged_commit","merged_tree","checkout_parents","acceptance_step"},
+            "PR integration metadata")
+    require(type(x["pr_number"]) is int and x["pr_number"]>0,"PR number")
+    for sha in (x["merged_commit"],x["merged_tree"],report["head_sha"],report["base_sha"],
+                report["checkout_sha"],report["checkout_tree"]):
+        require(isinstance(sha,str) and re.fullmatch(r"[a-f0-9]{40}",sha) is not None,"PR Git identity")
+    require(report["head_sha"]==run["source_commit"] and x["checkout_parents"]==[report["base_sha"],report["head_sha"]]
+            and x["merged_tree"]==report["checkout_tree"],"PR merge tree or parent mismatch")
+    jobs=receipt["jobs"]
+    require(len(jobs)==2 and {j["name"] for j in jobs}=={"verify","merge-gate"},"PR required job coverage")
+    step=x["acceptance_step"]
+    verify=next(j for j in jobs if j["name"]=="verify")
+    require(set(step)=={"name","job_id","status","conclusion"} and step["name"]=="Integrated control-plane acceptance"
+            and step["job_id"]==verify["id"] and step["status"]=="completed" and step["conclusion"]=="success",
+            "PR acceptance step")
+    require(timestamp(verify["started_at"])<=timestamp(run["completed_at"])<=timestamp(verify["completed_at"]),
+            "PR acceptance chronology")
+
+
 def validate_receipt(receipt,run,report):
     require(receipt["schema_version"]==1 and receipt["scope"]==SCOPE,"receipt scope")
     w=receipt["workflow"]
     require(w["id"]==run["workflow_run_id"] and w["head_sha"]==run["source_commit"]
-            and w["html_url"]==run["workflow_url"] and w["event"]=="workflow_dispatch"
+            and w["html_url"]==run["workflow_url"] and w["event"] in ("workflow_dispatch","pull_request")
             and w["status"]=="completed" and w["conclusion"]=="success"
             and type(w["run_attempt"]) is int and w["run_attempt"]>=1,"receipt workflow provenance")
+    if w["event"]=="pull_request":
+        validate_pr_integration(receipt,run,report)
+    else:
+        require("integration" not in receipt and run["mode"]!="synthetic_control_acceptance","unexpected PR integration")
     jobs=receipt["jobs"]
     require(bool(jobs) and len({j["id"] for j in jobs})==len(jobs),"receipt job coverage")
     start,end=timestamp(w["run_started_at"]),timestamp(w["updated_at"])

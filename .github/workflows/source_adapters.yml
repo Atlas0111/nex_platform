@@ -1,0 +1,29 @@
+name: Multi-source adapters and quarantine
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-adapters
+  cancel-in-progress: false
+jobs:
+  adapters:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Validate independent adapters and fail-closed publication
+        run: python -m nexus.source_adapters
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v42-source-adapters
+          path: data/evidence/source_adapters.json
+          if-no-files-found: error
+          retention-days: 7

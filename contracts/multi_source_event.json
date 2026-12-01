@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.0.0",
+  "scope": "Synthetic source-adapter lab; not a replacement for the Binance aggregate trade contract.",
+  "primary_key": [
+    "source",
+    "market_type",
+    "symbol",
+    "event_id"
+  ],
+  "timestamp": "UTC epoch microseconds",
+  "decimal": {
+    "precision": 38,
+    "scale": 18,
+    "positive": true
+  },
+  "sources": {
+    "fixture_csv": {
+      "format": "csv",
+      "timestamp_unit": "milliseconds"
+    },
+    "fixture_jsonl": {
+      "format": "jsonl",
+      "timestamp_unit": "microseconds"
+    }
+  },
+  "duplicate_policy": "identical collapse; conflicting payload quarantined and batch rejected",
+  "publication_policy": "atomic generation pointer after both sources validate and Parquet roundtrip succeeds"
+}

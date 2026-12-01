@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46597540958,
+    "name": "Direct S3 Spark and Iceberg JDBC lakehouse",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "6a64edb982465c4850f16f46deb80b43ac5284c5",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46597540958",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T07:20:26Z",
+    "updated_at": "2026-12-01T07:24:25Z"
+  },
+  "jobs": [
+    {
+      "id": 142470321425,
+      "name": "lakehouse",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T07:20:30Z",
+      "completed_at": "2026-12-01T07:24:24Z"
+    }
+  ],
+  "report": {
+    "catalog": "PostgreSQL JDBC",
+    "completed_at": "2026-12-01T07:24:18.311146+00:00",
+    "duplicates": 0,
+    "engine": "Spark S3A / Iceberg S3FileIO / PostgreSQL JDBC catalog",
+    "file_io": "S3FileIO",
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "hadoop_version": "3.3.4",
+    "iceberg_version": "1.8.1",
+    "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+    "input_rows": 1299165,
+    "manifest_sha256": "fcf47adaa8a0a1e30ab3ec5a6b73a0182b70430d7ab4fd499f374bcf9cdd7cd7",
+    "mode": "historical_batch",
+    "objects": {
+      "data": {
+        "bytes": 37842620,
+        "files": 4
+      },
+      "metadata": {
+        "bytes": 8646,
+        "files": 2
+      }
+    },
+    "output_rows": 1299165,
+    "parity": {
+      "append": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "initial": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "reload": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "restored": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "rollback": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "s3a": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "time_travel": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      }
+    },
+    "postgres_driver": "42.7.5",
+    "rejected_rows": 0,
+    "run_id": "37fb1efe68b54710b7d58bc836ef8eed",
+    "schema_version": 1,
+    "scope": "Single ephemeral Linux runner. Spark reads content-addressed Silver directly through S3A; Iceberg data and metadata are stored remotely via S3FileIO and table pointers use PostgreSQL JDBC. Exact canonical multiset parity against verified local Silver. New SparkSession, not a process or service restart. Sequential snapshot rollback/restore, no concurrent writers, distributed durability or AWS production claim. Inventory counts referenced active data and metadata-log files, not all bucket objects.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "silver_bytes": 26848474,
+    "silver_sha256": "01f5c707b32536485ce2c934e281b3025136e905f2b8afb1b69a2d78fb4d22c0",
+    "snapshot_rows": {
+      "appended": 1299165,
+      "initial": 460724,
+      "restored": 1299165,
+      "rolled_back": 460724
+    },
+    "snapshots": {
+      "appended": "6794381157752032943",
+      "initial": "6967739952696496115",
+      "reloaded": "6794381157752032943",
+      "restored": "6794381157752032943",
+      "rolled_back": "6967739952696496115"
+    },
+    "source_date": "2025-01-02",
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "timings_seconds": {
+      "append_commit": 4.586699,
+      "append_parity": 14.625803,
+      "initial_commit": 6.389506,
+      "initial_parity": 8.134247,
+      "reload_parity": 13.329565,
+      "restore": 0.054131,
+      "restore_parity": 13.842073,
+      "rollback": 0.138944,
+      "rollback_parity": 5.67106,
+      "s3a_parity": 21.215605,
+      "time_travel": 5.769474
+    },
+    "validation": {
+      "appended_snapshot_parity": true,
+      "catalog_reload": true,
+      "direct_s3a_read": true,
+      "final_restore_parity": true,
+      "initial_snapshot_parity": true,
+      "remote_data_files": true,
+      "remote_metadata_files": true,
+      "rollback_parity": true,
+      "time_travel_parity": true,
+      "verified_source_manifest": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46597540958",
+    "workflow_run_id": 46597540958,
+    "source_commit": "6a64edb982465c4850f16f46deb80b43ac5284c5"
+  }
+}

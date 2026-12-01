@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46627093543,
+    "name": "NEXUS CI",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "fca40da32cfabf728ef2c256becf194bafe289bd",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46627093543",
+    "event": "pull_request",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T10:29:31Z",
+    "updated_at": "2026-12-01T10:30:11Z"
+  },
+  "jobs": [
+    {
+      "id": 142571589697,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T10:29:35Z",
+      "completed_at": "2026-12-01T10:30:04Z"
+    },
+    {
+      "id": 142571898749,
+      "name": "merge-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T10:30:06Z",
+      "completed_at": "2026-12-01T10:30:10Z"
+    }
+  ],
+  "integration": {
+    "pr_number": 55,
+    "merged_commit": "e21ce9cb55baa84be0865236f369e4f9d47f6eb7",
+    "merged_tree": "c76047da01f9dd38a6370379912aedd0d72b38b1",
+    "checkout_parents": [
+      "696b0f1556106f7331256ef4eb2bce1cb811087a",
+      "fca40da32cfabf728ef2c256becf194bafe289bd"
+    ],
+    "acceptance_step": {
+      "name": "Integrated control-plane acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "job_id": 142571589697
+    }
+  },
+  "report": {
+    "audit": {
+      "audit": [
+        {
+          "hash": "52dbb7c20e1e96174ac42589abefe01df23844a507f4d95c0693e4323a684119",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": false,
+            "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "action_denied",
+            "role": "viewer",
+            "schema_version": 1
+          },
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 1
+        },
+        {
+          "hash": "9311deb1206b7eeaa4514a7d91f0d0ef401dba522f436199159df07368ca9713",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": false,
+            "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "action_denied",
+            "role": "reviewer",
+            "schema_version": 1
+          },
+          "previous": "52dbb7c20e1e96174ac42589abefe01df23844a507f4d95c0693e4323a684119",
+          "seq": 2
+        },
+        {
+          "hash": "dbcb00195aea70372e905f7393a080b7a0e6e75afb45836c67c6ccb8a3f8f587",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": false,
+            "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "unknown_role",
+            "role": "unknown",
+            "schema_version": 1
+          },
+          "previous": "9311deb1206b7eeaa4514a7d91f0d0ef401dba522f436199159df07368ca9713",
+          "seq": 3
+        },
+        {
+          "hash": "3c7a95df2f96ea04321856eaecb282c5ac019875a4d8bfcf4bcc6c2bc881549b",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": false,
+            "plan_id": null,
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "invalid_plan",
+            "role": "operator",
+            "schema_version": 1
+          },
+          "previous": "dbcb00195aea70372e905f7393a080b7a0e6e75afb45836c67c6ccb8a3f8f587",
+          "seq": 4
+        },
+        {
+          "hash": "c14f3f605e92a284c472835fa5e332f788df4f43112834ab50bb907e955107a7",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": false,
+            "plan_id": "2596902a9255c5e695452cdb42e8128cf8019a8245a53fcd64d7686553cacb98",
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "target_denied",
+            "role": "operator",
+            "schema_version": 1
+          },
+          "previous": "3c7a95df2f96ea04321856eaecb282c5ac019875a4d8bfcf4bcc6c2bc881549b",
+          "seq": 5
+        },
+        {
+          "hash": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+          "kind": "decision",
+          "payload": {
+            "action": "execute",
+            "allowed": true,
+            "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+            "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+            "reason": "allowed",
+            "role": "operator",
+            "schema_version": 1
+          },
+          "previous": "c14f3f605e92a284c472835fa5e332f788df4f43112834ab50bb907e955107a7",
+          "seq": 6
+        },
+        {
+          "hash": "db5b3700ee6719551e10aef6210b63ad613041abe8fecb1ab65481379b3caaab",
+          "kind": "execution",
+          "payload": {
+            "decision_hash": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+            "events": [
+              {
+                "attempt": 1,
+                "event": "claimed",
+                "name": "validate_inputs"
+              },
+              {
+                "attempt": 1,
+                "event": "succeeded",
+                "name": "validate_inputs"
+              },
+              {
+                "attempt": 1,
+                "event": "claimed",
+                "name": "verify_evidence"
+              },
+              {
+                "attempt": 1,
+                "event": "succeeded",
+                "name": "verify_evidence"
+              }
+            ],
+            "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+            "tasks": {
+              "validate_inputs": {
+                "attempts": 1,
+                "result": {
+                  "duplicates": 1,
+                  "rows": 6
+                },
+                "state": "succeeded"
+              },
+              "verify_evidence": {
+                "attempts": 1,
+                "result": {
+                  "capabilities": 25,
+                  "snapshot_sha256": "6739683c81323dbb9ca83574a838f2d1f4ad6fe21474bf0f73592e2c414032fd"
+                },
+                "state": "succeeded"
+              }
+            }
+          },
+          "previous": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+          "seq": 7
+        }
+      ],
+      "audit_head": "db5b3700ee6719551e10aef6210b63ad613041abe8fecb1ab65481379b3caaab",
+      "completed_at": "2026-12-01T10:30:00.231358+00:00",
+      "denied_without_state": 5,
+      "engine": "SQLite local control policy / hash-linked audit",
+      "mode": "synthetic_control_audit",
+      "plan": {
+        "budget": {
+          "attempt_seconds": 70,
+          "cpu": 2,
+          "max_parallel": 2,
+          "memory_mib": 512
+        },
+        "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+        "reserved_attempt_seconds": 30,
+        "schema_version": 1,
+        "targets": [
+          "verify_evidence"
+        ],
+        "tasks": {
+          "validate_inputs": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [],
+            "memory_mib": 128,
+            "seconds": 5
+          },
+          "verify_evidence": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [
+              "validate_inputs"
+            ],
+            "memory_mib": 128,
+            "seconds": 10
+          }
+        },
+        "waves": [
+          {
+            "cpu": 1,
+            "memory_mib": 128,
+            "tasks": [
+              "validate_inputs"
+            ]
+          },
+          {
+            "cpu": 1,
+            "memory_mib": 128,
+            "tasks": [
+              "verify_evidence"
+            ]
+          }
+        ]
+      },
+      "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+      "run_id": "6fdd32268d8e4e63b73061901640acfd",
+      "schema_version": 1,
+      "scope": "Local synthetic policy gate and hash-linked audit records around an allowlisted SQLite execution. Role labels are fixture inputs, not authenticated identities. Hash-chain validation detects inconsistent edits, not a fully rewritten chain by an attacker; no immutable external log, IAM or production security boundary.",
+      "status": "passed",
+      "tamper_detected": true,
+      "validation": {
+        "allowlisted_execution": true,
+        "audit_chain": true,
+        "denied_no_state": true,
+        "dependency_order": true,
+        "durable_execution": true,
+        "policy_identity": true,
+        "tamper_detected": true,
+        "tampered_plan_denied": true,
+        "target_denied": true,
+        "unknown_role_redacted": true
+      }
+    },
+    "base_sha": "696b0f1556106f7331256ef4eb2bce1cb811087a",
+    "checkout_sha": "bfbd498f76bfff654d93c5de7b9a2d0b26e57763",
+    "checkout_tree": "c76047da01f9dd38a6370379912aedd0d72b38b1",
+    "completed_at": "2026-12-01T10:30:00.232508+00:00",
+    "engine": "SQLite control plane / PyArrow / policy audit",
+    "head_sha": "fca40da32cfabf728ef2c256becf194bafe289bd",
+    "mode": "synthetic_control_acceptance",
+    "recovery": {
+      "completed_at": "2026-12-01T10:30:00.215922+00:00",
+      "engine": "SQLite transactional control plane / PyArrow",
+      "events": [
+        {
+          "attempt": 1,
+          "event": "claimed",
+          "name": "validate_inputs"
+        },
+        {
+          "attempt": 1,
+          "event": "expired",
+          "name": "validate_inputs"
+        },
+        {
+          "attempt": 2,
+          "event": "claimed",
+          "name": "validate_inputs"
+        },
+        {
+          "attempt": 2,
+          "event": "succeeded",
+          "name": "validate_inputs"
+        },
+        {
+          "attempt": 1,
+          "event": "claimed",
+          "name": "publish_fixture"
+        },
+        {
+          "attempt": 1,
+          "event": "succeeded",
+          "name": "publish_fixture"
+        },
+        {
+          "attempt": 1,
+          "event": "claimed",
+          "name": "verify_evidence"
+        },
+        {
+          "attempt": 1,
+          "event": "succeeded",
+          "name": "verify_evidence"
+        },
+        {
+          "attempt": 1,
+          "event": "claimed",
+          "name": "verify_publication"
+        },
+        {
+          "attempt": 1,
+          "event": "succeeded",
+          "name": "verify_publication"
+        }
+      ],
+      "mode": "synthetic_control_plane",
+      "plan": {
+        "budget": {
+          "attempt_seconds": 70,
+          "cpu": 2,
+          "max_parallel": 2,
+          "memory_mib": 512
+        },
+        "plan_id": "e4630602c2c305282c945e5f2c83aaf9045cf520ac7977ba9bfd0556945c318f",
+        "reserved_attempt_seconds": 70,
+        "schema_version": 1,
+        "targets": [
+          "verify_evidence",
+          "verify_publication"
+        ],
+        "tasks": {
+          "publish_fixture": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [
+              "validate_inputs"
+            ],
+            "memory_mib": 256,
+            "seconds": 15
+          },
+          "validate_inputs": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [],
+            "memory_mib": 128,
+            "seconds": 5
+          },
+          "verify_evidence": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [
+              "validate_inputs"
+            ],
+            "memory_mib": 128,
+            "seconds": 10
+          },
+          "verify_publication": {
+            "attempts": 2,
+            "cpu": 1,
+            "dependencies": [
+              "publish_fixture"
+            ],
+            "memory_mib": 128,
+            "seconds": 5
+          }
+        },
+        "waves": [
+          {
+            "cpu": 1,
+            "memory_mib": 128,
+            "tasks": [
+              "validate_inputs"
+            ]
+          },
+          {
+            "cpu": 2,
+            "memory_mib": 384,
+            "tasks": [
+              "publish_fixture",
+              "verify_evidence"
+            ]
+          },
+          {
+            "cpu": 1,
+            "memory_mib": 128,
+            "tasks": [
+              "verify_publication"
+            ]
+          }
+        ]
+      },
+      "run_id": "10a65c2b87ed4bbf901ce96c36452728",
+      "schema_version": 1,
+      "scope": "Local SQLite state machine executing an allowlisted synthetic DAG serially. Real subprocess interruption, lease expiry, stale-token rejection and bounded retry. Planning resource units are estimates; no distributed scheduling, hard CPU/memory enforcement, or exactly-once external effects.",
+      "stale_completion_rejected": true,
+      "status": "passed",
+      "tasks": {
+        "publish_fixture": {
+          "attempts": 1,
+          "result": {
+            "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+            "rows": 6
+          },
+          "state": "succeeded"
+        },
+        "validate_inputs": {
+          "attempts": 2,
+          "result": {
+            "duplicates": 1,
+            "rows": 6
+          },
+          "state": "succeeded"
+        },
+        "verify_evidence": {
+          "attempts": 1,
+          "result": {
+            "capabilities": 25,
+            "snapshot_sha256": "6739683c81323dbb9ca83574a838f2d1f4ad6fe21474bf0f73592e2c414032fd"
+          },
+          "state": "succeeded"
+        },
+        "verify_publication": {
+          "attempts": 1,
+          "result": {
+            "cache_hit": true,
+            "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+            "rows": 6
+          },
+          "state": "succeeded"
+        }
+      },
+      "validation": {
+        "bounded_attempts": true,
+        "dependency_order": true,
+        "durable_reopen": true,
+        "lease_reclaim": true,
+        "plan_validation": true,
+        "published_fixture": true,
+        "single_active_worker": true,
+        "stale_completion_rejected": true,
+        "transactional_claim": true,
+        "validated_evidence": true,
+        "worker_exit": true
+      },
+      "worker_exit_code": 73
+    },
+    "run_id": "3b780e8efb424fd0894d34a051c9b3e8",
+    "schema_version": 1,
+    "scope": "Joint local V5.1–V5.4 acceptance: actual SQLite claims, worker interruption and recovery, typed synthetic publication, policy denial and hash-linked audit. No distributed scheduler, authenticated identity, external immutable log or production resource guarantee.",
+    "status": "passed",
+    "validation": {
+      "admission_audit": true,
+      "same_snapshot": true,
+      "worker_recovery": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46627093543",
+    "workflow_run_id": 46627093543,
+    "source_commit": "fca40da32cfabf728ef2c256becf194bafe289bd"
+  }
+}

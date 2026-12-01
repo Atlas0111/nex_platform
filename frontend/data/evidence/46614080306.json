@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46614080306,
+    "name": "Flink checkpoint and keyed state recovery",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "e60ac9220b00a2f58aaa51cb455ff5390f84e589",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46614080306",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T09:11:57Z",
+    "updated_at": "2026-12-01T09:12:31Z"
+  },
+  "jobs": [
+    {
+      "id": 142526504777,
+      "name": "flink",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T09:12:01Z",
+      "completed_at": "2026-12-01T09:12:30Z"
+    }
+  ],
+  "report": {
+    "checkpoint_id": "1",
+    "checkpoint_interval_ms": 200,
+    "checkpoint_storage": "local_filesystem",
+    "completed_at": "2026-12-01T09:12:27.179798+00:00",
+    "engine": "Apache Flink checkpoint and keyed-state recovery",
+    "failure_markers": [
+      "NEXUS_RECOVERY_INJECTED|1|4|0"
+    ],
+    "flink_version": "1.20.5",
+    "injected_failures": 1,
+    "input_rows": 8,
+    "keyed_results": {
+      "A": {
+        "last_id": 7,
+        "quantity_units": 20,
+        "rows": 4
+      },
+      "B": {
+        "last_id": 8,
+        "quantity_units": 24,
+        "rows": 4
+      }
+    },
+    "mode": "synthetic_flink_recovery",
+    "observed_outputs": [
+      "R|A|4|20|7|1",
+      "R|B|4|24|8|1"
+    ],
+    "parallelism": 1,
+    "quantity_units": 44,
+    "recovered_rows": 8,
+    "restart_attempt": 1,
+    "restore_markers": [
+      "NEXUS_RECOVERY_RESTORED|4|1"
+    ],
+    "restored_offset": 4,
+    "run_id": "e792b50c5aff4dcf9ac3de79f8eac619",
+    "schema_version": 1,
+    "scope": "One local Flink task failure after a completed four-event prefix checkpoint; checkpointed source offset resumes at four, keyed state retains prefix and processes four remaining events. One permitted restart, local filesystem storage, bounded synthetic fixture. No speculative post-checkpoint replay, Kafka offsets, process/host loss, transactional external sink or production end-to-end exactly-once claim.",
+    "status": "passed",
+    "validation": {
+      "completed_checkpoint_before_failure": true,
+      "exact_keyed_state": true,
+      "restart_attempt": true,
+      "restored_source_offset": true,
+      "row_quantity_conservation": true,
+      "runtime_version": true,
+      "single_injected_failure": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46614080306",
+    "workflow_run_id": 46614080306,
+    "source_commit": "e60ac9220b00a2f58aaa51cb455ff5390f84e589"
+  }
+}

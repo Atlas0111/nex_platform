@@ -13,7 +13,7 @@ class DistributionAcceptanceTests(unittest.TestCase):
     def test_import_roundtrip_and_tamper(self):
         import zipfile
         files={"README.md":b"source","LICENSE":b"license",".gitignore":b"/data/",
-               "frontend/data/distribution.json":b"{}","frontend/data/snapshot.json":b"{}"}
+               "frontend/data/distribution.json":b"{}","frontend/data/snapshot.json":b'{"release_index":{"target_version":"2.0.0"}}'}
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             bundle=root/"package.zip"
@@ -41,7 +41,7 @@ class DistributionAcceptanceTests(unittest.TestCase):
                 p=root/"frontend"/name
                 p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text(name)
-                assets["https://example.org/"+name]=p.read_bytes()
+                assets["https://example.org/"+("" if name=="index.html" else name)]=p.read_bytes()
             def download(url,limit):
                 return assets[url]
             self.assertEqual(verify_deployment("https://example.org",root,download)["files"],5)

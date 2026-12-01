@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -51,9 +52,17 @@ jobs:
         run: |
           python -m nexus.reliability
           node --check frontend/app.js
-      - name: Smoke-test actual tracked source packaging
+      - name: Integrated control-plane acceptance
+        if: steps.scope.outputs.control_acceptance == 'true'
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: src
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python -m nexus.control_acceptance --head "$HEAD_SHA" --base "$BASE_SHA"
+      - name: Rehearse actual tracked source export and import
         if: steps.scope.outputs.offline == 'true' && hashFiles('release-manifest.json') == ''
-        run: python scripts/export_release.py --repository example/nexus-public --output data/ci-release-check.zip
+        run: python scripts/rehearse_release.py --repository Atlas0111/nex_platform
       - name: Install browser only for portal changes
         if: steps.scope.outputs.browser == 'true'
         run: |
@@ -100,7 +109,7 @@ jobs:
     uses: ./.github/workflows/observability.yml
   merge-gate:
     name: merge-gate
-    if: always()
+    if: always() && github.event.pull_request.draft == false
     needs: [verify, spark, streaming, warehouse, iceberg, reliability, backfill, cdc, cdc_downstream, observability]
     runs-on: ubuntu-24.04
     timeout-minutes: 2

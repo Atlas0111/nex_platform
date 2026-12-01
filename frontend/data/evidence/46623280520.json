@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46623280520,
+    "name": "Local evidence API and telemetry",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "c49dfc5150f01a4a3c84e7644baf0d1adab8efd9",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46623280520",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T10:06:45Z",
+    "updated_at": "2026-12-01T10:07:15Z"
+  },
+  "jobs": [
+    {
+      "id": 142558321384,
+      "name": "api",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T10:06:50Z",
+      "completed_at": "2026-12-01T10:07:15Z"
+    }
+  ],
+  "report": {
+    "capability_count": 22,
+    "completed_at": "2026-12-01T10:07:10.480186+00:00",
+    "engine": "Python loopback HTTP evidence API",
+    "mode": "synthetic_evidence_api",
+    "requests_total": 8,
+    "run_count": 22,
+    "run_id": "b5c3f9e5d245492e92a28caa5fd4a0e0",
+    "schema_version": 1,
+    "scope": "Disposable loopback HTTP API serving allowlisted metadata from a validated static evidence snapshot. Observed request counters are process-local synthetic test traffic, not pipeline success rate, production uptime, or a deployed service.",
+    "snapshot_sha256": "91dba081df7e0fc3f67d6b29d3f324f050224c3eb07094d6d859524ed64264ed",
+    "status": "passed",
+    "status_counts": {
+      "200": 5,
+      "400": 1,
+      "404": 1,
+      "405": 1
+    },
+    "target_version": "3.3.0",
+    "validation": {
+      "bad_parameter": true,
+      "capability_parity": true,
+      "pagination": true,
+      "read_only": true,
+      "readiness": true,
+      "run_detail": true,
+      "tampered_snapshot_rejected": true,
+      "telemetry": true,
+      "unknown_run": true,
+      "validated_startup": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46623280520",
+    "workflow_run_id": 46623280520,
+    "source_commit": "c49dfc5150f01a4a3c84e7644baf0d1adab8efd9"
+  }
+}

@@ -117,7 +117,7 @@ def validate_public(snapshot):
     by_id={r["run_id"]:r for r in runs}
     require(len(by_id)==len(runs),"unique public run ids")
     for r in runs:
-        require(r["status"]=="passed" and r["mode"] in ("historical_batch","historical_replay","synthetic_cdc","synthetic_cdc_downstream"),"public run status/mode")
+        require(r["status"]=="passed" and r["mode"] in ("historical_batch","historical_replay","synthetic_cdc","synthetic_cdc_downstream","synthetic_lakehouse_maintenance","synthetic_flink_event_time","synthetic_flink_recovery","synthetic_flink_kafka","synthetic_terraform_lifecycle","synthetic_partition_recovery","synthetic_targeted_compaction","synthetic_snapshot_recovery","synthetic_evidence_api","synthetic_source_adapters","synthetic_api_container","synthetic_control_acceptance"),"public run status/mode")
         require(integer(r["workflow_run_id"]) and r["workflow_url"]==PREFIX+str(r["workflow_run_id"])
                 and re.fullmatch("[a-f0-9]{40}",r["source_commit"]) is not None,"public provenance")
         require(datetime.fromisoformat(r["completed_at"]).tzinfo is not None,"public timestamp")
@@ -218,6 +218,146 @@ def validate_public(snapshot):
                 "object storage baseline")
         validate_report(r)
         seen_objects.add(r["run_id"])
+    seen_remote=set()
+    for r in snapshot.get("remote_lakehouse_runs",[]):
+        from nexus.remote_lakehouse import validate_report
+        require(r["run_id"] not in seen_remote and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "remote lakehouse provenance")
+        require(all(r[k]==silver[k] for k in ("symbol","source_date","sha256","generation","input_rows","output_rows")),
+                "remote lakehouse baseline")
+        validate_report(r)
+        seen_remote.add(r["run_id"])
+    maintenance_ids=set()
+    for r in snapshot.get("lakehouse_maintenance_runs",[]):
+        from nexus.lakehouse_maintenance import validate_report
+        require(r["run_id"] not in maintenance_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "maintenance provenance")
+        validate_report(r)
+        maintenance_ids.add(r["run_id"])
+    require(maintenance_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_lakehouse_maintenance"},
+            "maintenance report coverage")
+    seen_serving=set()
+    for r in snapshot.get("trino_serving_runs",[]):
+        from nexus.trino_serving import validate_report
+        require(r["run_id"] not in seen_serving and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Trino serving provenance")
+        require(all(r[k]==silver[k] for k in ("symbol","source_date","sha256","generation","input_rows","output_rows")),
+                "Trino serving baseline")
+        validate_report(r)
+        seen_serving.add(r["run_id"])
+    flink_ids=set()
+    for r in snapshot.get("flink_event_time_runs",[]):
+        from nexus.flink_event_time import validate_report
+        require(r["run_id"] not in flink_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Flink event-time provenance")
+        validate_report(r)
+        flink_ids.add(r["run_id"])
+    require(flink_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_flink_event_time"},
+            "Flink event-time report coverage")
+    recovery_ids=set()
+    for r in snapshot.get("flink_recovery_runs",[]):
+        from nexus.flink_recovery import validate_report
+        require(r["run_id"] not in recovery_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Flink recovery provenance")
+        validate_report(r)
+        recovery_ids.add(r["run_id"])
+    require(recovery_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_flink_recovery"},
+            "Flink recovery report coverage")
+    kafka_ids=set()
+    for r in snapshot.get("flink_kafka_runs",[]):
+        from nexus.flink_kafka import validate_report
+        require(r["run_id"] not in kafka_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Flink Kafka provenance")
+        validate_report(r)
+        kafka_ids.add(r["run_id"])
+    require(kafka_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_flink_kafka"},
+            "Flink Kafka report coverage")
+    terraform_ids=set()
+    for r in snapshot.get("terraform_lifecycle_runs",[]):
+        from nexus.terraform_lab import validate_report
+        require(r["run_id"] not in terraform_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Terraform provenance")
+        validate_report(r)
+        terraform_ids.add(r["run_id"])
+    require(terraform_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_terraform_lifecycle"},
+            "Terraform report coverage")
+    recovery_ids=set()
+    for r in snapshot.get("partition_recovery_runs",[]):
+        from nexus.partition_recovery import validate_report
+        require(r["run_id"] not in recovery_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Partition recovery provenance")
+        validate_report(r)
+        recovery_ids.add(r["run_id"])
+    require(recovery_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_partition_recovery"},
+            "Partition recovery report coverage")
+    compaction_ids=set()
+    for r in snapshot.get("targeted_compaction_runs",[]):
+        from nexus.targeted_compaction import validate_report
+        require(r["run_id"] not in compaction_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Targeted compaction provenance")
+        validate_report(r)
+        compaction_ids.add(r["run_id"])
+    require(compaction_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_targeted_compaction"},
+            "Targeted compaction report coverage")
+    snapshot_recovery_ids=set()
+    for r in snapshot.get("snapshot_recovery_runs",[]):
+        from nexus.snapshot_recovery import validate_report
+        require(r["run_id"] not in snapshot_recovery_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Snapshot recovery provenance")
+        validate_report(r)
+        snapshot_recovery_ids.add(r["run_id"])
+    require(snapshot_recovery_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_snapshot_recovery"},
+            "Snapshot recovery report coverage")
+    evidence_api_ids=set()
+    for r in snapshot.get("evidence_api_runs",[]):
+        from nexus.evidence_api import validate_report
+        require(r["run_id"] not in evidence_api_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Evidence API provenance")
+        validate_report(r)
+        evidence_api_ids.add(r["run_id"])
+    require(evidence_api_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_evidence_api"},
+            "Evidence API report coverage")
+    source_adapter_ids=set()
+    for r in snapshot.get("source_adapters_runs",[]):
+        from nexus.source_adapters import validate_report
+        require(r["run_id"] not in source_adapter_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Source adapters provenance")
+        validate_report(r)
+        source_adapter_ids.add(r["run_id"])
+    require(source_adapter_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_source_adapters"},
+            "Source adapters report coverage")
+    api_container_ids=set()
+    for r in snapshot.get("api_container_runs",[]):
+        from nexus.container_lab import validate_report
+        require(r["run_id"] not in api_container_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "API container provenance")
+        validate_report(r)
+        api_container_ids.add(r["run_id"])
+    require(api_container_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_api_container"},
+            "API container report coverage")
+    control_acceptance_ids=set()
+    for r in snapshot.get("control_acceptance_runs",[]):
+        from nexus.control_acceptance import validate_report
+        require(r["run_id"] not in control_acceptance_ids and r["run_id"] in by_id and
+                all(r[k]==by_id[r["run_id"]][k] for k in ("workflow_run_id","workflow_url","source_commit","mode","status","completed_at")),
+                "Control acceptance provenance")
+        validate_report(r)
+        control_acceptance_ids.add(r["run_id"])
+    require(control_acceptance_ids=={r["run_id"] for r in runs if r["mode"]=="synthetic_control_acceptance"},
+            "Control acceptance report coverage")
     from nexus.governance import validate_catalog
     from nexus.release_index import validate_index
     validate_catalog(snapshot)

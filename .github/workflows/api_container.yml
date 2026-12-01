@@ -1,0 +1,42 @@
+name: Isolated API container deployment and restart
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: api-container
+  cancel-in-progress: false
+jobs:
+  container:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Build isolated API image from tracked source only
+        shell: bash
+        run: |
+          set -euo pipefail
+          context=$(mktemp -d)
+          trap 'rm -rf "$context"' EXIT
+          git archive HEAD requirements-etl.txt src/nexus contracts docs frontend/data infra/api/Dockerfile | tar -x -C "$context"
+          docker build --tag nexus-evidence-api:v4.3-lab --file "$context/infra/api/Dockerfile" "$context"
+      - name: Verify deployment, healthcheck and container replacement
+        run: python -m nexus.container_lab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v43-api-container
+          path: data/evidence/api_container.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove disposable lab resources
+        if: always()
+        run: |
+          docker rm -f nexus-v43-api-a nexus-v43-api-b || true
+          docker image rm nexus-evidence-api:v4.3-lab || true
