@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46401660291,
+    "name": "ClickHouse and dbt warehouse lab",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "950f5ab1fb9aad0f0736afdab13c909fe8171493",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T10:36:55Z",
+    "updated_at": "2026-11-30T10:39:09Z"
+  },
+  "jobs": [
+    {
+      "id": 141789398770,
+      "name": "warehouse",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T10:36:57Z",
+      "completed_at": "2026-11-30T10:39:09Z"
+    }
+  ],
+  "report": {
+    "benchmark": {
+      "methodology": "One warm-up and three timed HTTP queries per strategy, equivalent count and quantity; single-node, cache and run order uncontrolled.",
+      "result_match": true,
+      "strategies": {
+        "fact_scan": {
+          "median_seconds": 0.010387,
+          "seconds": [
+            0.010395,
+            0.00893,
+            0.010387
+          ]
+        },
+        "minute_mart": {
+          "median_seconds": 0.003107,
+          "seconds": [
+            0.02589,
+            0.003107,
+            0.002734
+          ]
+        }
+      }
+    },
+    "clickhouse_version": "25.8.33.6",
+    "completed_at": "2026-11-30T10:39:04.555049+00:00",
+    "daily_rows": 1,
+    "dbt": {
+      "incremental_results": [
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_agg_trade_id",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_price",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_quantity",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_fact_key",
+          "status": "pass"
+        },
+        {
+          "kind": "model",
+          "name": "stg_agg_trades",
+          "status": "success"
+        },
+        {
+          "kind": "model",
+          "name": "dim_market",
+          "status": "success"
+        },
+        {
+          "kind": "model",
+          "name": "mart_market_1m",
+          "status": "success"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_dim_market_symbol",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_mart_market_1m_minute_us",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "positive_and_balanced",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "relationships_mart_market_1m_symbol__symbol__ref_dim_market_",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_minute_key",
+          "status": "pass"
+        },
+        {
+          "kind": "model",
+          "name": "mart_market_daily",
+          "status": "success"
+        },
+        {
+          "kind": "test",
+          "name": "daily_count_reconciliation",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_mart_market_daily_event_date",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_daily_key",
+          "status": "pass"
+        }
+      ],
+      "initial_results": [
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_agg_trade_id",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_price",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "source_not_null_silver_fact_agg_trades_quantity",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_fact_key",
+          "status": "pass"
+        },
+        {
+          "kind": "model",
+          "name": "stg_agg_trades",
+          "status": "success"
+        },
+        {
+          "kind": "model",
+          "name": "dim_market",
+          "status": "success"
+        },
+        {
+          "kind": "model",
+          "name": "mart_market_1m",
+          "status": "success"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_dim_market_symbol",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_mart_market_1m_minute_us",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "positive_and_balanced",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "relationships_mart_market_1m_symbol__symbol__ref_dim_market_",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_minute_key",
+          "status": "pass"
+        },
+        {
+          "kind": "model",
+          "name": "mart_market_daily",
+          "status": "success"
+        },
+        {
+          "kind": "test",
+          "name": "daily_count_reconciliation",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "not_null_mart_market_daily_event_date",
+          "status": "pass"
+        },
+        {
+          "kind": "test",
+          "name": "unique_daily_key",
+          "status": "pass"
+        }
+      ],
+      "models": [
+        {
+          "depends_on": [
+            "model.nexus_warehouse.mart_market_1m"
+          ],
+          "materialization": "incremental",
+          "name": "mart_market_daily"
+        },
+        {
+          "depends_on": [
+            "model.nexus_warehouse.stg_agg_trades"
+          ],
+          "materialization": "table",
+          "name": "dim_market"
+        },
+        {
+          "depends_on": [
+            "model.nexus_warehouse.stg_agg_trades"
+          ],
+          "materialization": "incremental",
+          "name": "mart_market_1m"
+        },
+        {
+          "depends_on": [
+            "source.nexus_warehouse.silver.fact_agg_trades"
+          ],
+          "materialization": "view",
+          "name": "stg_agg_trades"
+        }
+      ]
+    },
+    "dbt_version": "1.10.15",
+    "engine": "ClickHouse / dbt",
+    "fact_rows": 1299165,
+    "input_rows": 1299165,
+    "minute_rows": 1440,
+    "mode": "historical_batch",
+    "run_id": "b5e23a8f530248188dd6f8c541a77fed",
+    "schema_version": 1,
+    "scope": "Disposable single-node warehouse; one nonempty partition, exact count/decimal Gold parity and identical-source rerun. Not a production SLA or cross-table atomic release.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "status": "passed",
+    "storage": [
+      {
+        "bytes": 447,
+        "parts": 1,
+        "rows": 1,
+        "table": "dim_market"
+      },
+      {
+        "bytes": 35371080,
+        "parts": 4,
+        "rows": 1299165,
+        "table": "fact_agg_trades"
+      },
+      {
+        "bytes": 154879,
+        "parts": 1,
+        "rows": 1440,
+        "table": "mart_market_1m"
+      },
+      {
+        "bytes": 1772,
+        "parts": 1,
+        "rows": 1,
+        "table": "mart_market_daily"
+      }
+    ],
+    "symbol": "BTCUSDT",
+    "timings": {
+      "dbt_incremental_seconds": 6.983202,
+      "dbt_initial_seconds": 7.378728,
+      "reload_and_oracle_seconds": 19.703045,
+      "replace_seconds": 0.008097,
+      "stage_load_and_oracle_seconds": 19.514269
+    },
+    "validation": {
+      "fact_count_unique_quantity_notional": true,
+      "gold_full_metric_parity": true,
+      "idempotent_partition_replace": true,
+      "incremental_gold_parity": true,
+      "invalid_stage_blocked": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291",
+    "workflow_run_id": 46401660291,
+    "source_commit": "950f5ab1fb9aad0f0736afdab13c909fe8171493",
+    "fixture_tests": 4
+  }
+}

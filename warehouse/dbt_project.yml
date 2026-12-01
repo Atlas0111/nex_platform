@@ -1,0 +1,10 @@
+name: nexus_warehouse
+version: '0.5.0'
+config-version: 2
+profile: nexus_warehouse
+model-paths: ['models']
+test-paths: ['tests']
+clean-targets: ['target','dbt_packages']
+models:
+  nexus_warehouse:
+    +materialized: view

@@ -1,0 +1,36 @@
+name: PostgreSQL Debezium CDC and restart lab
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cdc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-cdc.txt
+      - run: python -m unittest discover -s tests -p test_cdc_state.py -v
+      - name: Configure disposable credential
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CDC_PASSWORD=$PASS" >> "$GITHUB_ENV"
+      - name: Start CDC services
+        run: docker compose -f infra/cdc/compose.yml up -d
+      - name: Run actual WAL capture and recovery
+        run: python -m nexus.cdc_lab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v12-cdc-evidence
+          path: data/evidence/cdc.json
+          if-no-files-found: error
+      - name: Remove isolated services and volumes
+        if: always()
+        run: docker compose -f infra/cdc/compose.yml down -v --remove-orphans

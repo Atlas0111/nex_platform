@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46564831093,
+    "name": "CDC downstream Iceberg and ClickHouse",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "c367468d6d142610bb854bf00d565d451711836c",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46564831093",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T02:56:30Z",
+    "updated_at": "2026-12-01T02:59:32Z"
+  },
+  "jobs": [
+    {
+      "id": 142361060692,
+      "name": "downstream",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T02:56:34Z",
+      "completed_at": "2026-12-01T02:59:32Z"
+    }
+  ],
+  "report": {
+    "batches": [
+      {
+        "batch_id": 0,
+        "end_offset": 2,
+        "records": 3,
+        "start_offset": 0
+      },
+      {
+        "batch_id": 1,
+        "end_offset": 5,
+        "records": 3,
+        "start_offset": 3
+      },
+      {
+        "batch_id": 2,
+        "end_offset": 8,
+        "records": 3,
+        "start_offset": 6
+      },
+      {
+        "batch_id": 3,
+        "end_offset": 10,
+        "records": 2,
+        "start_offset": 9
+      }
+    ],
+    "clickhouse_duplicate_version_rows": 3,
+    "clickhouse_rows_written": 12,
+    "clickhouse_version": "25.8.33.6",
+    "completed_at": "2026-12-01T02:59:24.806332+00:00",
+    "consumed_offsets": 11,
+    "engine": "Spark Structured Streaming / Iceberg / ClickHouse CDC",
+    "final_rows": {
+      "clickhouse": 3,
+      "iceberg": 3,
+      "postgres": 3,
+      "sqlite": 3
+    },
+    "iceberg_version": "1.8.1",
+    "mode": "synthetic_cdc_downstream",
+    "recovery": {
+      "checkpoint_commit_missing_at_failure": true,
+      "checkpoint_commit_present_after_retry": true,
+      "failed_batch_id": 1,
+      "failed_batch_records": 3,
+      "replayed_batch_attempts": 1,
+      "same_query_id": true,
+      "seconds": 4.05244
+    },
+    "run_id": "ce8a0be5c726431b9ca84e38ac8e77d9",
+    "schema_version": 1,
+    "scope": "Real Debezium Kafka topic from a controlled synthetic PostgreSQL table; bounded single-partition Spark microbatches, Iceberg physical deletes, ClickHouse versioned logical deletes. Controlled failure after Iceberg commit before ClickHouse write; same-checkpoint retry. No cross-sink atomicity, arbitrary out-of-order input, process crash, or distributed exactly-once claim.",
+    "source_cdc": {
+      "completed_at": "2026-12-01T02:58:59.024119+00:00",
+      "connect_version": "3.7.0",
+      "debezium_version": "2.7.4.Final",
+      "engine": "PostgreSQL / Debezium / Kafka / SQLite",
+      "final_rows": 3,
+      "initial_rows": 3,
+      "kafka_image": "apache/kafka:3.8.1",
+      "mode": "synthetic_cdc",
+      "phases": [
+        {
+          "name": "snapshot",
+          "next_offset": 3,
+          "seconds": 0.748679,
+          "state_rows": 3
+        },
+        {
+          "name": "mutations",
+          "next_offset": 7,
+          "seconds": 1.002392,
+          "state_rows": 3
+        },
+        {
+          "name": "restart",
+          "next_offset": 11,
+          "seconds": 9.876995,
+          "state_rows": 3
+        }
+      ],
+      "postgres_version": "16.6 (Debian 16.6-1.pgdg120+1)",
+      "restart": {
+        "offline_transactions_committed": 1,
+        "seconds": 9.876995,
+        "snapshot_reads_after_restart": 0
+      },
+      "run_id": "ec3471ea80f2485f981741da054c4b51",
+      "schema_version": 1,
+      "scope": "Actual WAL capture of a controlled synthetic mutable table; one topic/partition, graceful Connect stop/start and durable SQLite offset/state replay. No historical market correction, production latency, cross-partition ordering or exactly-once connector guarantee.",
+      "sink": {
+        "logical_duplicates": 0,
+        "next_offset": 11,
+        "offset_replays": 1,
+        "operations": {
+          "c": 2,
+          "d": 2,
+          "r": 3,
+          "t": 2,
+          "u": 2
+        },
+        "records": 11,
+        "wal_lsn_max": 26747296,
+        "wal_lsn_min": 26467664
+      },
+      "sink_only": 0,
+      "source_only": 0,
+      "status": "passed",
+      "topic_partitions": 1,
+      "validation": {
+        "committed_mutations_parity": true,
+        "connector_restart": true,
+        "delete_tombstones": true,
+        "final_source_sink_parity": true,
+        "initial_snapshot_parity": true,
+        "logical_replication_slot": true,
+        "no_resnapshot": true,
+        "offline_writes_recovered": true,
+        "offset_accounting": true,
+        "offset_replay_idempotent": true,
+        "rollback_not_captured": true,
+        "wal_provenance": true
+      }
+    },
+    "source_records": 11,
+    "spark_version": "3.5.5",
+    "sqlite_offset_replays": 3,
+    "state_differences": {
+      "clickhouse": 0,
+      "iceberg": 0,
+      "sqlite": 0
+    },
+    "status": "passed",
+    "validation": {
+      "batch_replay_idempotency": true,
+      "checkpoint_resume": true,
+      "clickhouse_duplicate_version_idempotency": true,
+      "clickhouse_versioned_state": true,
+      "delete_state_parity": true,
+      "iceberg_upsert_delete": true,
+      "offset_coverage": true,
+      "partial_sink_failure_observed": true,
+      "real_cdc_source": true,
+      "source_sqlite_iceberg_clickhouse_parity": true,
+      "strict_event_normalization": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46564831093",
+    "workflow_run_id": 46564831093,
+    "source_commit": "c367468d6d142610bb854bf00d565d451711836c",
+    "fixture_tests": 4
+  }
+}

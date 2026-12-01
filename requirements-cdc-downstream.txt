@@ -1,0 +1,3 @@
+-r requirements-spark.txt
+-r requirements-cdc.txt
+clickhouse-connect==1.13.0

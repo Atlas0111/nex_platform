@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46571815271,
+    "name": "Parquet storage and scalability benchmark",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "f57f69d31a20c311e2de460909856a33f8d4e65f",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46571815271",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T03:53:43Z",
+    "updated_at": "2026-12-01T03:54:56Z"
+  },
+  "jobs": [
+    {
+      "id": 142384550301,
+      "name": "storage-benchmark",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T03:53:47Z",
+      "completed_at": "2026-12-01T03:54:55Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T03:54:51.731272+00:00",
+    "duplicates": 0,
+    "engine": "PyArrow Parquet storage and scan benchmark",
+    "environment": {
+      "logical_cpus": 4,
+      "process_peak_rss_kib": 556316,
+      "pyarrow_version": "19.0.1",
+      "python_version": "3.11.18"
+    },
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "input_rows": 1299165,
+    "mode": "historical_batch",
+    "projection": [
+      "agg_trade_id",
+      "event_time_us",
+      "price",
+      "quantity"
+    ],
+    "random_seed": 42,
+    "rejected_rows": 0,
+    "run_id": "1a43ccbfd0044133a633460d6786b954",
+    "scales": [
+      {
+        "exact_payload_parity": true,
+        "layouts": [
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 1,
+            "eligible_rows": 16384,
+            "file_bytes": 1840965,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.012680012000004126,
+                "median_wall_seconds": 0.0055649340000059055,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.012989430999994056,
+                    "wall_seconds": 0.005893180999990477
+                  },
+                  {
+                    "cpu_seconds": 0.012381114999996612,
+                    "wall_seconds": 0.005401107000011507
+                  },
+                  {
+                    "cpu_seconds": 0.012680012000004126,
+                    "wall_seconds": 0.0055649340000059055
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.002650181999996448,
+                "median_wall_seconds": 0.002588621999990437,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.0027637110000000575,
+                    "wall_seconds": 0.00268955099998891
+                  },
+                  {
+                    "cpu_seconds": 0.002650181999996448,
+                    "wall_seconds": 0.002588621999990437
+                  },
+                  {
+                    "cpu_seconds": 0.0025018729999999323,
+                    "wall_seconds": 0.0024431899999939333
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 7,
+            "write": {
+              "cpu_seconds": 0.02372535299999612,
+              "wall_seconds": 0.023725696999989054
+            }
+          },
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 1,
+            "eligible_rows": 100000,
+            "file_bytes": 1775185,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.008540611000000808,
+                "median_wall_seconds": 0.00848273600000482,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.008540611000000808,
+                    "wall_seconds": 0.00848273600000482
+                  },
+                  {
+                    "cpu_seconds": 0.00958743700000042,
+                    "wall_seconds": 0.00953594599999974
+                  },
+                  {
+                    "cpu_seconds": 0.008395149000001823,
+                    "wall_seconds": 0.008344787999988057
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.008717841999995812,
+                "median_wall_seconds": 0.00865676099999746,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.012696765000001164,
+                    "wall_seconds": 0.012641784999999572
+                  },
+                  {
+                    "cpu_seconds": 0.00854686400000304,
+                    "wall_seconds": 0.008494087000002537
+                  },
+                  {
+                    "cpu_seconds": 0.008717841999995812,
+                    "wall_seconds": 0.00865676099999746
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 1,
+            "write": {
+              "cpu_seconds": 0.024415000999994163,
+              "wall_seconds": 0.02441248099999882
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 1,
+            "eligible_rows": 16384,
+            "file_bytes": 1251382,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.012226484999999343,
+                "median_wall_seconds": 0.00533567800000867,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.012226484999999343,
+                    "wall_seconds": 0.005343194999994694
+                  },
+                  {
+                    "cpu_seconds": 0.012120257000006518,
+                    "wall_seconds": 0.00480017499999974
+                  },
+                  {
+                    "cpu_seconds": 0.013641180000000475,
+                    "wall_seconds": 0.00533567800000867
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.002501340999998547,
+                "median_wall_seconds": 0.002450934000009397,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.0024977640000045653,
+                    "wall_seconds": 0.00243210899999724
+                  },
+                  {
+                    "cpu_seconds": 0.0026026909999998793,
+                    "wall_seconds": 0.002546902999995382
+                  },
+                  {
+                    "cpu_seconds": 0.002501340999998547,
+                    "wall_seconds": 0.002450934000009397
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 7,
+            "write": {
+              "cpu_seconds": 0.0268046059999989,
+              "wall_seconds": 0.026812619999986964
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 1,
+            "eligible_rows": 100000,
+            "file_bytes": 1175895,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.008893780000001072,
+                "median_wall_seconds": 0.008850222999996049,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.008893780000001072,
+                    "wall_seconds": 0.008850222999996049
+                  },
+                  {
+                    "cpu_seconds": 0.008788684999998964,
+                    "wall_seconds": 0.00873911600000099
+                  },
+                  {
+                    "cpu_seconds": 0.009346256000000608,
+                    "wall_seconds": 0.009298311999998532
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.00927487199999888,
+                "median_wall_seconds": 0.009226856000012162,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.00927487199999888,
+                    "wall_seconds": 0.009226856000012162
+                  },
+                  {
+                    "cpu_seconds": 0.009620437999998899,
+                    "wall_seconds": 0.009564929999996252
+                  },
+                  {
+                    "cpu_seconds": 0.008546973999997931,
+                    "wall_seconds": 0.00846251800000175
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 1,
+            "write": {
+              "cpu_seconds": 0.02529396300000286,
+              "wall_seconds": 0.025291715000008708
+            }
+          }
+        ],
+        "predicate": {
+          "lower_us": 1735778412057433,
+          "result_rows": 5007,
+          "upper_exclusive_us": 1735778650316828
+        },
+        "rows": 100000
+      },
+      {
+        "exact_payload_parity": true,
+        "layouts": [
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 2,
+            "eligible_rows": 32768,
+            "file_bytes": 9167287,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.06406468699999834,
+                "median_wall_seconds": 0.01928684400000691,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.06558396399999822,
+                    "wall_seconds": 0.02038548000000162
+                  },
+                  {
+                    "cpu_seconds": 0.06400542899999806,
+                    "wall_seconds": 0.018711337999988586
+                  },
+                  {
+                    "cpu_seconds": 0.06406468699999834,
+                    "wall_seconds": 0.01928684400000691
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.00491744400000016,
+                "median_wall_seconds": 0.0035431259999967324,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.006332118000003106,
+                    "wall_seconds": 0.004278491999997414
+                  },
+                  {
+                    "cpu_seconds": 0.00491744400000016,
+                    "wall_seconds": 0.0035431259999967324
+                  },
+                  {
+                    "cpu_seconds": 0.004853777000001003,
+                    "wall_seconds": 0.003525213000003191
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 31,
+            "write": {
+              "cpu_seconds": 0.11968922000000504,
+              "wall_seconds": 0.11970424300000104
+            }
+          },
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 2,
+            "eligible_rows": 262144,
+            "file_bytes": 8793500,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.057133400000005,
+                "median_wall_seconds": 0.017890310999987946,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.057133400000005,
+                    "wall_seconds": 0.017890310999987946
+                  },
+                  {
+                    "cpu_seconds": 0.05716130500000105,
+                    "wall_seconds": 0.01790549099999339
+                  },
+                  {
+                    "cpu_seconds": 0.056563645000004215,
+                    "wall_seconds": 0.01767530399999373
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.021043974000001242,
+                "median_wall_seconds": 0.011776256000004537,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.021043974000001242,
+                    "wall_seconds": 0.011776256000004537
+                  },
+                  {
+                    "cpu_seconds": 0.020786936000000367,
+                    "wall_seconds": 0.011576923999996325
+                  },
+                  {
+                    "cpu_seconds": 0.03171457499999519,
+                    "wall_seconds": 0.017126998999998477
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 4,
+            "write": {
+              "cpu_seconds": 0.13146651699999978,
+              "wall_seconds": 0.1314862099999914
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 2,
+            "eligible_rows": 32768,
+            "file_bytes": 6142913,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.06024938200000207,
+                "median_wall_seconds": 0.018169885999995472,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.06062998099999817,
+                    "wall_seconds": 0.018169885999995472
+                  },
+                  {
+                    "cpu_seconds": 0.05520940599999591,
+                    "wall_seconds": 0.01944401900000514
+                  },
+                  {
+                    "cpu_seconds": 0.06024938200000207,
+                    "wall_seconds": 0.017970378999990544
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.006128056000001436,
+                "median_wall_seconds": 0.004122180000010189,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.006128056000001436,
+                    "wall_seconds": 0.004122180000010189
+                  },
+                  {
+                    "cpu_seconds": 0.005907152999995446,
+                    "wall_seconds": 0.003945900999994478
+                  },
+                  {
+                    "cpu_seconds": 0.006185672999997394,
+                    "wall_seconds": 0.004202731000006565
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 31,
+            "write": {
+              "cpu_seconds": 0.14495591200000035,
+              "wall_seconds": 0.14499707499999204
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 2,
+            "eligible_rows": 262144,
+            "file_bytes": 5907265,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.05499895400000554,
+                "median_wall_seconds": 0.017224647000006144,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.05499895400000554,
+                    "wall_seconds": 0.016864022999996564
+                  },
+                  {
+                    "cpu_seconds": 0.055228591000002325,
+                    "wall_seconds": 0.017224647000006144
+                  },
+                  {
+                    "cpu_seconds": 0.0539961610000006,
+                    "wall_seconds": 0.017360842000002208
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.021202200999994147,
+                "median_wall_seconds": 0.011706563000004166,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.025452809999997328,
+                    "wall_seconds": 0.014977966000003562
+                  },
+                  {
+                    "cpu_seconds": 0.021202200999994147,
+                    "wall_seconds": 0.011626035999995565
+                  },
+                  {
+                    "cpu_seconds": 0.021174830999996175,
+                    "wall_seconds": 0.011706563000004166
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 4,
+            "write": {
+              "cpu_seconds": 0.14233462700000388,
+              "wall_seconds": 0.14233410599999274
+            }
+          }
+        ],
+        "predicate": {
+          "lower_us": 1735797226536655,
+          "result_rows": 25001,
+          "upper_exclusive_us": 1735800160224407
+        },
+        "rows": 500000
+      },
+      {
+        "exact_payload_parity": true,
+        "layouts": [
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 5,
+            "eligible_rows": 81920,
+            "file_bytes": 23792596,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.16507182300000522,
+                "median_wall_seconds": 0.047249437000004946,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.16507182300000522,
+                    "wall_seconds": 0.050915008000004036
+                  },
+                  {
+                    "cpu_seconds": 0.16333235499999432,
+                    "wall_seconds": 0.04710985699999526
+                  },
+                  {
+                    "cpu_seconds": 0.16571983800000112,
+                    "wall_seconds": 0.047249437000004946
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.014048049000003004,
+                "median_wall_seconds": 0.00735335400000281,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.012705130999997039,
+                    "wall_seconds": 0.007168569000000957
+                  },
+                  {
+                    "cpu_seconds": 0.01454077700000056,
+                    "wall_seconds": 0.007480110999992462
+                  },
+                  {
+                    "cpu_seconds": 0.014048049000003004,
+                    "wall_seconds": 0.00735335400000281
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 80,
+            "write": {
+              "cpu_seconds": 0.2745225319999989,
+              "wall_seconds": 0.27452957900000285
+            }
+          },
+          {
+            "codec": "snappy",
+            "eligible_row_groups": 2,
+            "eligible_rows": 262144,
+            "file_bytes": 22570864,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.138110128000001,
+                "median_wall_seconds": 0.04316390500000011,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.13864761099999612,
+                    "wall_seconds": 0.043507907999995155
+                  },
+                  {
+                    "cpu_seconds": 0.1367936250000028,
+                    "wall_seconds": 0.04316390500000011
+                  },
+                  {
+                    "cpu_seconds": 0.138110128000001,
+                    "wall_seconds": 0.043106797999996616
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.021500267000000406,
+                "median_wall_seconds": 0.012328238999998575,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.021500267000000406,
+                    "wall_seconds": 0.012328238999998575
+                  },
+                  {
+                    "cpu_seconds": 0.021878383999997197,
+                    "wall_seconds": 0.01287714600000811
+                  },
+                  {
+                    "cpu_seconds": 0.02100926100000322,
+                    "wall_seconds": 0.012106294000005846
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 10,
+            "write": {
+              "cpu_seconds": 0.29936571000000356,
+              "wall_seconds": 0.2993782669999945
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 5,
+            "eligible_rows": 81920,
+            "file_bytes": 16097453,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.15484262500000057,
+                "median_wall_seconds": 0.04434086599999887,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.15446144300000242,
+                    "wall_seconds": 0.04438454200000308
+                  },
+                  {
+                    "cpu_seconds": 0.15484262500000057,
+                    "wall_seconds": 0.04434086599999887
+                  },
+                  {
+                    "cpu_seconds": 0.15511118199999885,
+                    "wall_seconds": 0.043698695999992765
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.013708153999999695,
+                "median_wall_seconds": 0.007173116000004143,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.013602005999999278,
+                    "wall_seconds": 0.007043465000009519
+                  },
+                  {
+                    "cpu_seconds": 0.013845500999998706,
+                    "wall_seconds": 0.007173116000004143
+                  },
+                  {
+                    "cpu_seconds": 0.013708153999999695,
+                    "wall_seconds": 0.007177666000004024
+                  }
+                ]
+              }
+            },
+            "row_group_size": 16384,
+            "row_groups": 80,
+            "write": {
+              "cpu_seconds": 0.3439362499999987,
+              "wall_seconds": 0.34395221900000195
+            }
+          },
+          {
+            "codec": "zstd",
+            "eligible_row_groups": 2,
+            "eligible_rows": 262144,
+            "file_bytes": 15078296,
+            "queries": {
+              "post_filter": {
+                "median_cpu_seconds": 0.13569361000000413,
+                "median_wall_seconds": 0.04292594000000349,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.1449080420000044,
+                    "wall_seconds": 0.04728583499999672
+                  },
+                  {
+                    "cpu_seconds": 0.13391566300000335,
+                    "wall_seconds": 0.04253889499999275
+                  },
+                  {
+                    "cpu_seconds": 0.13569361000000413,
+                    "wall_seconds": 0.04292594000000349
+                  }
+                ]
+              },
+              "predicate_pushdown": {
+                "median_cpu_seconds": 0.021468427000002066,
+                "median_wall_seconds": 0.01211109300000146,
+                "trials": [
+                  {
+                    "cpu_seconds": 0.021468427000002066,
+                    "wall_seconds": 0.01211109300000146
+                  },
+                  {
+                    "cpu_seconds": 0.02185995899999682,
+                    "wall_seconds": 0.01237641000000167
+                  },
+                  {
+                    "cpu_seconds": 0.021426337999997713,
+                    "wall_seconds": 0.012073061999998913
+                  }
+                ]
+              }
+            },
+            "row_group_size": 131072,
+            "row_groups": 10,
+            "write": {
+              "cpu_seconds": 0.3495856890000013,
+              "wall_seconds": 0.34960526300000083
+            }
+          }
+        ],
+        "predicate": {
+          "lower_us": 1735829174604300,
+          "result_rows": 64969,
+          "upper_exclusive_us": 1735830787974478
+        },
+        "rows": 1299165
+      }
+    ],
+    "schema_version": 1,
+    "scope": "Single Linux runner, four-column projection sorted by event time and trade ID. Nested historical prefix scales, four codec/row-group layouts, exact ordered payload parity, same predicate result, one warm-up and three interleaved seeded trials. Warm/mixed OS cache, no cache flushing; row-group eligibility is a metadata estimate, not measured disk I/O. Process peak RSS is whole-process high water, not per-query memory. No cluster-scale or production latency claim.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "source_rows": 1299165,
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "trials_per_query": 3,
+    "warmups_per_query": 1,
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46571815271",
+    "workflow_run_id": 46571815271,
+    "source_commit": "f57f69d31a20c311e2de460909856a33f8d4e65f"
+  }
+}

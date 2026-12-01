@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46398536569,
+    "name": "Kafka and Spark streaming recovery lab",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "38f10805033ff90a2fcec5a7dd45694ddf239e25",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T10:17:04Z",
+    "updated_at": "2026-11-30T10:18:48Z"
+  },
+  "jobs": [
+    {
+      "id": 141778675776,
+      "name": "streaming",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T10:17:08Z",
+      "completed_at": "2026-11-30T10:18:47Z"
+    }
+  ],
+  "report": {
+    "accepted_events": 49999,
+    "batch_parity": true,
+    "completed_at": "2026-11-30T10:18:41.612576+00:00",
+    "engine": "Kafka / Spark Structured Streaming",
+    "kafka_image": "apache/kafka:3.8.1",
+    "late_events_dropped": 1,
+    "messages_published": 50000,
+    "mode": "historical_replay",
+    "output_windows": 84,
+    "phases": [
+      {
+        "consumer": {
+          "attempt_id": "a85f4cb4-634c-4f88-8e8d-cc59ba3cf7ff",
+          "batch_ids": [
+            0,
+            1
+          ],
+          "end_offsets": {
+            "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+              "0": 12500,
+              "1": 12499
+            }
+          },
+          "input_rows": 24999,
+          "late_rows_dropped": 0,
+          "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+          "seconds": 4.538569,
+          "watermark": "2025-01-02T00:16:36.242Z"
+        },
+        "name": "initial",
+        "offsets": {
+          "0": 12500,
+          "1": 12499
+        },
+        "producer": {
+          "messages": 24999,
+          "messages_per_second": 28670.51,
+          "offsets": {
+            "0": {
+              "count": 12500,
+              "max": 12499,
+              "min": 0
+            },
+            "1": {
+              "count": 12499,
+              "max": 12498,
+              "min": 0
+            }
+          },
+          "seconds": 0.871941
+        }
+      },
+      {
+        "consumer": {
+          "attempt_id": "78365b26-24ae-4f81-9465-56ad960585b8",
+          "batch_ids": [
+            2,
+            3
+          ],
+          "end_offsets": {
+            "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+              "0": 25000,
+              "1": 24999
+            }
+          },
+          "input_rows": 25000,
+          "late_rows_dropped": 0,
+          "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+          "seconds": 1.434818,
+          "watermark": "2025-01-02T23:49:59.679Z"
+        },
+        "name": "recovery",
+        "offsets": {
+          "0": 25000,
+          "1": 24999
+        },
+        "producer": {
+          "messages": 25000,
+          "messages_per_second": 130040.27,
+          "offsets": {
+            "0": {
+              "count": 12500,
+              "max": 24999,
+              "min": 12500
+            },
+            "1": {
+              "count": 12500,
+              "max": 24998,
+              "min": 12499
+            }
+          },
+          "seconds": 0.192248
+        }
+      },
+      {
+        "consumer": {
+          "attempt_id": "68f06d78-01e0-439f-96e7-a62b6c323b65",
+          "batch_ids": [
+            4
+          ],
+          "end_offsets": {
+            "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+              "0": 25001,
+              "1": 24999
+            }
+          },
+          "input_rows": 1,
+          "late_rows_dropped": 1,
+          "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+          "seconds": 0.917259,
+          "watermark": "2025-01-02T23:49:59.679Z"
+        },
+        "name": "late_event",
+        "offsets": {
+          "0": 25001,
+          "1": 24999
+        },
+        "producer": {
+          "messages": 1,
+          "messages_per_second": 227.37,
+          "offsets": {
+            "0": {
+              "count": 1,
+              "max": 25000,
+              "min": 25000
+            },
+            "1": {
+              "count": 0,
+              "max": null,
+              "min": null
+            }
+          },
+          "seconds": 0.004398
+        }
+      }
+    ],
+    "recovery": {
+      "checkpoint_resume": true,
+      "failed_batch_id": 2,
+      "injected_fault": "after sink commit, before checkpoint commit",
+      "recovery_seconds": 1.434835,
+      "replayed_batch_attempts": 1,
+      "same_query_id": true,
+      "sink_parity_after_restart": true
+    },
+    "run_id": "dee3a8babc0044f9add064c2afc0d1fb",
+    "schema_version": 1,
+    "scope": "Bounded historical replay; one broker and local Spark. Producer acknowledgement throughput and finite catch-up duration, not live latency or general exactly-once delivery.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "sink_ledger": [
+      {
+        "batch_id": 0,
+        "output_rows": 27,
+        "replay_attempts": 0
+      },
+      {
+        "batch_id": 1,
+        "output_rows": 0,
+        "replay_attempts": 0
+      },
+      {
+        "batch_id": 2,
+        "output_rows": 57,
+        "replay_attempts": 1
+      },
+      {
+        "batch_id": 3,
+        "output_rows": 0,
+        "replay_attempts": 0
+      },
+      {
+        "batch_id": 4,
+        "output_rows": 0,
+        "replay_attempts": 0
+      }
+    ],
+    "source_date": "2025-01-02",
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "topic_partitions": 2,
+    "watermark_minutes": 10,
+    "window_seconds": 60,
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569",
+    "workflow_run_id": 46398536569,
+    "source_commit": "38f10805033ff90a2fcec5a7dd45694ddf239e25",
+    "fixture_tests": 4
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46567518242,
+    "name": "OpenLineage and data quality observability",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "fecc0e38bfd648dfe2dc46d1228834f422a2d370",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46567518242",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T03:18:14Z",
+    "updated_at": "2026-12-01T03:19:18Z"
+  },
+  "jobs": [
+    {
+      "id": 142370114927,
+      "name": "observability",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T03:18:17Z",
+      "completed_at": "2026-12-01T03:19:17Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T03:19:13.633473+00:00",
+    "duplicates": 0,
+    "engine": "OpenLineage / Parquet quality observability",
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "incidents": {
+      "duplicate_key": {
+        "expected_rule": "unique_key",
+        "failed_rules": [
+          "unique_key"
+        ],
+        "prior_release_preserved": true
+      },
+      "nonpositive_quantity": {
+        "expected_rule": "positive_decimal",
+        "failed_rules": [
+          "positive_decimal"
+        ],
+        "prior_release_preserved": true
+      },
+      "null_quantity": {
+        "expected_rule": "non_null",
+        "failed_rules": [
+          "non_null"
+        ],
+        "prior_release_preserved": true
+      },
+      "outside_utc_partition": {
+        "expected_rule": "utc_partition",
+        "failed_rules": [
+          "timestamp_consistency",
+          "utc_partition"
+        ],
+        "prior_release_preserved": true
+      },
+      "schema_drift": {
+        "expected_rule": "schema_contract",
+        "failed_rules": [
+          "schema_contract"
+        ],
+        "prior_release_preserved": true
+      },
+      "wrong_source_hash": {
+        "expected_rule": "source_identity",
+        "failed_rules": [
+          "source_identity"
+        ],
+        "prior_release_preserved": true
+      }
+    },
+    "input_rows": 1299165,
+    "lineage": {
+      "complete": 4,
+      "edges": [
+        {
+          "input": "bronze.archive",
+          "job": "normalize",
+          "output": "silver.parquet"
+        },
+        {
+          "input": "quality.report",
+          "job": "publish",
+          "output": "validated.release"
+        },
+        {
+          "input": "silver.parquet",
+          "job": "profile",
+          "output": "quality.report"
+        },
+        {
+          "input": "source.archive",
+          "job": "ingest",
+          "output": "bronze.archive"
+        }
+      ],
+      "events": 20,
+      "failed": 6,
+      "runs": [
+        {
+          "completed_at": "2026-12-01T03:18:38.532802+00:00",
+          "inputs": [
+            "source.archive"
+          ],
+          "job": "ingest",
+          "outputs": [
+            "bronze.archive"
+          ],
+          "run_id": "08432872-6e81-4768-a1b8-c76b86b21201",
+          "started_at": "2026-12-01T03:18:36.444635+00:00",
+          "status": "COMPLETE"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:09.463798+00:00",
+          "inputs": [
+            "bronze.archive"
+          ],
+          "job": "normalize",
+          "outputs": [
+            "silver.parquet"
+          ],
+          "run_id": "2ea7892e-9893-4f92-a4b7-0a27e679d521",
+          "started_at": "2026-12-01T03:18:38.535902+00:00",
+          "status": "COMPLETE"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.074587+00:00",
+          "inputs": [
+            "silver.parquet"
+          ],
+          "job": "profile",
+          "outputs": [
+            "quality.report"
+          ],
+          "run_id": "530d94ad-f5f7-4f6e-88b8-20c561bbed85",
+          "started_at": "2026-12-01T03:19:09.467545+00:00",
+          "status": "COMPLETE"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.080554+00:00",
+          "inputs": [
+            "quality.report"
+          ],
+          "job": "publish",
+          "outputs": [
+            "validated.release"
+          ],
+          "run_id": "a01e486a-99aa-47a2-949d-dad242df53b2",
+          "started_at": "2026-12-01T03:19:13.077616+00:00",
+          "status": "COMPLETE"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.092781+00:00",
+          "inputs": [
+            "fixture.schema_drift"
+          ],
+          "job": "fault.schema_drift",
+          "outputs": [],
+          "run_id": "5fac8405-e035-4381-a0ec-834e1bedb6bc",
+          "started_at": "2026-12-01T03:19:13.090244+00:00",
+          "status": "FAIL"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.100400+00:00",
+          "inputs": [
+            "fixture.null_quantity"
+          ],
+          "job": "fault.null_quantity",
+          "outputs": [],
+          "run_id": "1fb10d2a-9c14-487f-a54d-121d91a9cddb",
+          "started_at": "2026-12-01T03:19:13.095775+00:00",
+          "status": "FAIL"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.108013+00:00",
+          "inputs": [
+            "fixture.duplicate_key"
+          ],
+          "job": "fault.duplicate_key",
+          "outputs": [],
+          "run_id": "7d9209c4-59f1-420a-95ab-bd9f80eba7a9",
+          "started_at": "2026-12-01T03:19:13.103292+00:00",
+          "status": "FAIL"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.116494+00:00",
+          "inputs": [
+            "fixture.nonpositive_quantity"
+          ],
+          "job": "fault.nonpositive_quantity",
+          "outputs": [],
+          "run_id": "7014fd56-8ede-4149-b886-7fbbca3e1ddd",
+          "started_at": "2026-12-01T03:19:13.111712+00:00",
+          "status": "FAIL"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.123998+00:00",
+          "inputs": [
+            "fixture.wrong_source_hash"
+          ],
+          "job": "fault.wrong_source_hash",
+          "outputs": [],
+          "run_id": "dcf387db-eab3-4eea-95dc-ce1cbb5f8ddd",
+          "started_at": "2026-12-01T03:19:13.119366+00:00",
+          "status": "FAIL"
+        },
+        {
+          "completed_at": "2026-12-01T03:19:13.131605+00:00",
+          "inputs": [
+            "fixture.outside_utc_partition"
+          ],
+          "job": "fault.outside_utc_partition",
+          "outputs": [],
+          "run_id": "f91a60f8-441f-4973-89c4-25ff74756d55",
+          "started_at": "2026-12-01T03:19:13.126892+00:00",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "mode": "historical_batch",
+    "openlineage_version": "1.55.0",
+    "output_rows": 1299165,
+    "profile": {
+      "checks": {
+        "non_null": true,
+        "positive_decimal": true,
+        "row_accounting": true,
+        "schema_contract": true,
+        "source_identity": true,
+        "timestamp_consistency": true,
+        "trade_id_order": true,
+        "unique_key": true,
+        "utc_partition": true
+      },
+      "decimal_ranges": {
+        "price": [
+          "94392.000000000000000000",
+          "97839.500000000000000000"
+        ],
+        "quantity": [
+          "0.000010000000000000",
+          "18.890420000000000000"
+        ]
+      },
+      "distinct_keys": 1299165,
+      "end_of_day_gap_us": 320340,
+      "event_time_us_max": 1735862399679660,
+      "event_time_us_min": 1735776000113701,
+      "null_counts": {
+        "agg_trade_id": 0,
+        "archive_sha256": 0,
+        "best_price_match": 0,
+        "buyer_is_maker": 0,
+        "event_date": 0,
+        "event_time": 0,
+        "event_time_us": 0,
+        "first_trade_id": 0,
+        "ingested_at": 0,
+        "last_trade_id": 0,
+        "market_type": 0,
+        "price": 0,
+        "quantity": 0,
+        "run_id": 0,
+        "symbol": 0,
+        "venue": 0
+      },
+      "rows": 1299165,
+      "schema_fields": [
+        [
+          "venue",
+          "string"
+        ],
+        [
+          "market_type",
+          "string"
+        ],
+        [
+          "symbol",
+          "string"
+        ],
+        [
+          "agg_trade_id",
+          "int64"
+        ],
+        [
+          "price",
+          "decimal128(38, 18)"
+        ],
+        [
+          "quantity",
+          "decimal128(38, 18)"
+        ],
+        [
+          "first_trade_id",
+          "int64"
+        ],
+        [
+          "last_trade_id",
+          "int64"
+        ],
+        [
+          "event_time_us",
+          "int64"
+        ],
+        [
+          "event_time",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "event_date",
+          "date32[day]"
+        ],
+        [
+          "buyer_is_maker",
+          "bool"
+        ],
+        [
+          "best_price_match",
+          "bool"
+        ],
+        [
+          "archive_sha256",
+          "string"
+        ],
+        [
+          "ingested_at",
+          "timestamp[us, tz=UTC]"
+        ],
+        [
+          "run_id",
+          "string"
+        ]
+      ],
+      "schema_sha256": "b48739237c7c2dee02d9b50ca5cdcb0a2b584af6d0e557bf48cd480da589601c",
+      "seconds": 3.566322,
+      "violations": {
+        "nonpositive": 0,
+        "outside_day": 0,
+        "source_mismatch": 0,
+        "timestamp_mismatch": 0,
+        "trade_id_invalid": 0
+      }
+    },
+    "rejected_rows": 0,
+    "run_id": "c3fbf85131fd42d18d0eee92a157b001",
+    "schema_version": 1,
+    "scope": "Actual runtime OpenLineage SDK events from instrumented Python ingestion, Silver normalization, independent bounded Parquet scan and local quality release. Six isolated synthetic fault profiles. Historical event-time coverage is not live freshness; no automatic Airflow/Spark/dbt instrumentation, Marquez, production monitoring or cross-system atomicity.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46567518242",
+    "workflow_run_id": 46567518242,
+    "source_commit": "fecc0e38bfd648dfe2dc46d1228834f422a2d370",
+    "fixture_tests": 6
+  }
+}

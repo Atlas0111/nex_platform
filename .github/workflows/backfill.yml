@@ -1,0 +1,43 @@
+name: Multi-partition backfill and recovery
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backfill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+      NEXUS_CH_USER: nexus
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-warehouse.txt
+      - run: pip check
+      - run: python -m unittest discover -s tests -p test_backfill.py -v
+      - name: Start isolated ClickHouse
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CH_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          docker run --rm -d --name nexus-backfill -p 127.0.0.1:8123:8123 -e CLICKHOUSE_USER=nexus -e CLICKHOUSE_PASSWORD="$PASS" -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8.33.6
+      - name: Multi-partition correction fixture
+        run: python -m nexus.backfill_lab --fixture --root data/backfill_fixture --evidence data/evidence/backfill_fixture.json
+      - name: Historical multi-partition backfill
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m nexus.backfill_lab --root data/backfill_historical --evidence data/evidence/backfill.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: nexus-v11-backfill-evidence
+          path: |
+            data/evidence/backfill.json
+            data/evidence/backfill_fixture.json
+          if-no-files-found: error
+      - name: Stop ClickHouse
+        if: always()
+        run: docker rm -f nexus-backfill || true

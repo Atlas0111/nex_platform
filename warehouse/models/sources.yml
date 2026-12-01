@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: silver
+    schema: "{{ target.schema }}"
+    tables:
+      - name: fact_agg_trades
+        description: "Validated aggregate trades; one row per canonical event."
+        columns:
+          - name: agg_trade_id
+            data_tests: [not_null]
+          - name: price
+            data_tests: [not_null]
+          - name: quantity
+            data_tests: [not_null]

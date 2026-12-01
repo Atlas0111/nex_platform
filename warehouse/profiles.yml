@@ -1,0 +1,14 @@
+nexus_warehouse:
+  target: lab
+  outputs:
+    lab:
+      type: clickhouse
+      schema: "{{ env_var('NEXUS_CH_DB') }}"
+      host: "{{ env_var('NEXUS_CH_HOST', '127.0.0.1') }}"
+      port: 8123
+      user: "{{ env_var('NEXUS_CH_USER', 'nexus') }}"
+      password: "{{ env_var('NEXUS_CH_PASSWORD') }}"
+      secure: false
+      threads: 1
+      custom_settings:
+        max_threads: 2

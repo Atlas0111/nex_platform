@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46465172355,
+    "name": "Multi-partition backfill and recovery",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "ddfbdfa7ffc53d4eb5a77d0610ec04366bda84bf",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46465172355",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T16:43:32Z",
+    "updated_at": "2026-11-30T16:48:08Z"
+  },
+  "jobs": [
+    {
+      "id": 142011783965,
+      "name": "backfill",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T16:43:35Z",
+      "completed_at": "2026-11-30T16:48:07Z"
+    }
+  ],
+  "report": {
+    "builds": [
+      {
+        "models_passed": 4,
+        "phase": "initial",
+        "seconds": 7.083637,
+        "source_date": "2025-01-02",
+        "symbol": "BTCUSDT",
+        "tests_passed": 12
+      },
+      {
+        "models_passed": 4,
+        "phase": "append_1",
+        "seconds": 6.231897,
+        "source_date": "2025-01-02",
+        "symbol": "ETHUSDT",
+        "tests_passed": 12
+      },
+      {
+        "models_passed": 4,
+        "phase": "append_2",
+        "seconds": 7.586768,
+        "source_date": "2025-01-03",
+        "symbol": "BTCUSDT",
+        "tests_passed": 12
+      },
+      {
+        "models_passed": 4,
+        "phase": "recovery",
+        "seconds": 7.735718,
+        "source_date": "2025-01-02",
+        "symbol": "BTCUSDT",
+        "tests_passed": 12
+      }
+    ],
+    "clickhouse_version": "25.8.33.6",
+    "completed_at": "2026-11-30T16:48:04.889062+00:00",
+    "duration_seconds": 220.054913,
+    "engine": "ClickHouse / dbt multi-partition backfill",
+    "mode": "historical_batch",
+    "partitions": [
+      {
+        "daily_rows": 1,
+        "duplicates": 0,
+        "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+        "input_rows": 1299165,
+        "minute_rows": 1440,
+        "output_rows": 1299165,
+        "rejected_rows": 0,
+        "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+        "source_date": "2025-01-02",
+        "symbol": "BTCUSDT"
+      },
+      {
+        "daily_rows": 1,
+        "duplicates": 0,
+        "generation": "98cd96930958fbc919a5b174bf19a3d49ee2d816ade1bca7c12a5626d4735bee",
+        "input_rows": 816230,
+        "minute_rows": 1440,
+        "output_rows": 816230,
+        "rejected_rows": 0,
+        "sha256": "c84330ab192e8bdecbe0b0102082d3eacdf09bd07397bb1b18e7100f6ef482c6",
+        "source_date": "2025-01-02",
+        "symbol": "ETHUSDT"
+      },
+      {
+        "daily_rows": 1,
+        "duplicates": 0,
+        "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+        "input_rows": 1010210,
+        "minute_rows": 1440,
+        "output_rows": 1010210,
+        "rejected_rows": 0,
+        "sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218",
+        "source_date": "2025-01-03",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "refresh": {
+      "kind": "identical_source_refresh",
+      "new_generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "new_minute_rows": 1440,
+      "new_rows": 1299165,
+      "new_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "old_generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "old_minute_rows": 1440,
+      "old_rows": 1299165,
+      "old_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "unaffected_partitions": 2
+    },
+    "run_id": "bab6b0f4af4e442e85d80d266e2e4e03",
+    "schema_version": 1,
+    "scope": "Three bounded symbol/date partitions; independent Gold oracle and exact stage-to-fact typed payload equality with global key uniqueness. Controlled post-fact exception and retry; only the local validated evidence record is isolated, not concurrent readers of the mutable warehouse. Synthetic correction is fixture-only; historical refresh uses unchanged source.",
+    "status": "passed",
+    "totals": {
+      "daily_rows": 3,
+      "fact_rows": 3125605,
+      "minute_rows": 4320
+    },
+    "validation": {
+      "all_gold_metrics": true,
+      "global_key_uniqueness": true,
+      "incremental_rerun_parity": true,
+      "invalid_stage_blocked": true,
+      "partition_source_accounting": true,
+      "post_fact_failure_recovered": true,
+      "release_pointer_preserved": true,
+      "stage_fact_full_payload": true,
+      "unaffected_partitions_preserved": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46465172355",
+    "workflow_run_id": 46465172355,
+    "source_commit": "ddfbdfa7ffc53d4eb5a77d0610ec04366bda84bf",
+    "fixture_tests": 6,
+    "correction_fixture": {
+      "builds": [
+        {
+          "models_passed": 4,
+          "phase": "initial",
+          "seconds": 4.177664,
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "append_1",
+          "seconds": 3.224337,
+          "source_date": "2025-01-02",
+          "symbol": "ETHUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "append_2",
+          "seconds": 3.174023,
+          "source_date": "2025-01-03",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "recovery",
+          "seconds": 3.274202,
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        }
+      ],
+      "clickhouse_version": "25.8.33.6",
+      "completed_at": "2026-11-30T16:44:24.687343+00:00",
+      "duration_seconds": 14.240994,
+      "engine": "ClickHouse / dbt multi-partition backfill",
+      "mode": "offline_fixture",
+      "partitions": [
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "db6bbb6d5491aaf8fe8504d47fc07471133d451c1e15d4db5a3dc15f71e0f1a4",
+          "input_rows": 3,
+          "minute_rows": 3,
+          "output_rows": 3,
+          "rejected_rows": 0,
+          "sha256": "73c305eec88bcdefab219bd8e0a3690cb52cd7c1b31de0522e4640a90002ab56",
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "2b5214b5cd9f7b70ed209ecb5c9d642c3419a7cc203e805d5225cecad321a645",
+          "input_rows": 4,
+          "minute_rows": 4,
+          "output_rows": 4,
+          "rejected_rows": 0,
+          "sha256": "8301e1d214136a51b97b98cc1be04ed381caa00216cb8b18d13673066efc2db6",
+          "source_date": "2025-01-02",
+          "symbol": "ETHUSDT"
+        },
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "bf2f0343bfa984dced678f8b425f4e9ccab8a2e94458ad38624fa53336301bfb",
+          "input_rows": 4,
+          "minute_rows": 4,
+          "output_rows": 4,
+          "rejected_rows": 0,
+          "sha256": "41be8a0960a525960b4dd666cd98a8ef479e47c8788808384ed0e5bdced8dfe2",
+          "source_date": "2025-01-03",
+          "symbol": "BTCUSDT"
+        }
+      ],
+      "refresh": {
+        "kind": "synthetic_correction",
+        "new_generation": "db6bbb6d5491aaf8fe8504d47fc07471133d451c1e15d4db5a3dc15f71e0f1a4",
+        "new_minute_rows": 3,
+        "new_rows": 3,
+        "new_sha256": "73c305eec88bcdefab219bd8e0a3690cb52cd7c1b31de0522e4640a90002ab56",
+        "old_generation": "92fe0678c0ee5772ceb9e65fccb771783f2b574da8d344fc7d1a2b811270c7f7",
+        "old_minute_rows": 4,
+        "old_rows": 4,
+        "old_sha256": "048766096f500e2002e6b489712d1a82d9b6736a2a65773b547e7f1fb8b65012",
+        "unaffected_partitions": 2
+      },
+      "run_id": "e18a6b890e7b41a09bf02c4937ea731e",
+      "schema_version": 1,
+      "scope": "Three bounded symbol/date partitions; independent Gold oracle and exact stage-to-fact typed payload equality with global key uniqueness. Controlled post-fact exception and retry; only the local validated evidence record is isolated, not concurrent readers of the mutable warehouse. Synthetic correction is fixture-only; historical refresh uses unchanged source.",
+      "status": "passed",
+      "totals": {
+        "daily_rows": 3,
+        "fact_rows": 11,
+        "minute_rows": 11
+      },
+      "validation": {
+        "all_gold_metrics": true,
+        "global_key_uniqueness": true,
+        "incremental_rerun_parity": true,
+        "invalid_stage_blocked": true,
+        "partition_source_accounting": true,
+        "post_fact_failure_recovered": true,
+        "release_pointer_preserved": true,
+        "stage_fact_full_payload": true,
+        "unaffected_partitions_preserved": true
+      }
+    }
+  }
+}

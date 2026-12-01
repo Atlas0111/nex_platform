@@ -1,0 +1,145 @@
+name: NEXUS CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: nexus-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      offline: ${{ steps.scope.outputs.offline }}
+      browser: ${{ steps.scope.outputs.browser }}
+      spark: ${{ steps.scope.outputs.spark }}
+      streaming: ${{ steps.scope.outputs.streaming }}
+      warehouse: ${{ steps.scope.outputs.warehouse }}
+      iceberg: ${{ steps.scope.outputs.iceberg }}
+      reliability: ${{ steps.scope.outputs.reliability }}
+      backfill: ${{ steps.scope.outputs.backfill }}
+      cdc: ${{ steps.scope.outputs.cdc }}
+      cdc_downstream: ${{ steps.scope.outputs.cdc_downstream }}
+      observability: ${{ steps.scope.outputs.observability }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Determine CI scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/ci_scope.py --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Install offline test dependencies
+        if: steps.scope.outputs.offline == 'true'
+        run: pip install -r requirements-etl.txt
+      - name: Offline regression suite
+        if: steps.scope.outputs.offline == 'true'
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Validate public evidence and JavaScript
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nexus.reliability
+          node --check frontend/app.js
+      - name: Smoke-test actual tracked source packaging
+        if: steps.scope.outputs.offline == 'true' && hashFiles('release-manifest.json') == ''
+        run: python scripts/export_release.py --repository example/nexus-public --output data/ci-release-check.zip
+      - name: Install browser only for portal changes
+        if: steps.scope.outputs.browser == 'true'
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Browser regression checks
+        if: steps.scope.outputs.browser == 'true'
+        run: python scripts/check_portal.py
+  spark:
+    needs: verify
+    if: needs.verify.outputs.spark == 'true'
+    uses: ./.github/workflows/spark.yml
+  streaming:
+    needs: verify
+    if: needs.verify.outputs.streaming == 'true'
+    uses: ./.github/workflows/streaming.yml
+  warehouse:
+    needs: verify
+    if: needs.verify.outputs.warehouse == 'true'
+    uses: ./.github/workflows/warehouse.yml
+  iceberg:
+    needs: verify
+    if: needs.verify.outputs.iceberg == 'true'
+    uses: ./.github/workflows/iceberg.yml
+  reliability:
+    needs: verify
+    if: needs.verify.outputs.reliability == 'true'
+    uses: ./.github/workflows/reliability.yml
+  backfill:
+    needs: verify
+    if: needs.verify.outputs.backfill == 'true'
+    uses: ./.github/workflows/backfill.yml
+  cdc:
+    needs: verify
+    if: needs.verify.outputs.cdc == 'true'
+    uses: ./.github/workflows/cdc.yml
+  cdc_downstream:
+    needs: verify
+    if: needs.verify.outputs.cdc_downstream == 'true'
+    uses: ./.github/workflows/cdc_downstream.yml
+  observability:
+    needs: verify
+    if: needs.verify.outputs.observability == 'true'
+    uses: ./.github/workflows/observability.yml
+  merge-gate:
+    name: merge-gate
+    if: always()
+    needs: [verify, spark, streaming, warehouse, iceberg, reliability, backfill, cdc, cdc_downstream, observability]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require successful selected checks
+        env:
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          SPARK_EXPECTED: ${{ needs.verify.outputs.spark }}
+          SPARK_RESULT: ${{ needs.spark.result }}
+          STREAMING_EXPECTED: ${{ needs.verify.outputs.streaming }}
+          STREAMING_RESULT: ${{ needs.streaming.result }}
+          WAREHOUSE_EXPECTED: ${{ needs.verify.outputs.warehouse }}
+          WAREHOUSE_RESULT: ${{ needs.warehouse.result }}
+          ICEBERG_EXPECTED: ${{ needs.verify.outputs.iceberg }}
+          ICEBERG_RESULT: ${{ needs.iceberg.result }}
+          RELIABILITY_EXPECTED: ${{ needs.verify.outputs.reliability }}
+          RELIABILITY_RESULT: ${{ needs.reliability.result }}
+          BACKFILL_EXPECTED: ${{ needs.verify.outputs.backfill }}
+          BACKFILL_RESULT: ${{ needs.backfill.result }}
+          CDC_EXPECTED: ${{ needs.verify.outputs.cdc }}
+          CDC_RESULT: ${{ needs.cdc.result }}
+          CDC_DOWNSTREAM_EXPECTED: ${{ needs.verify.outputs.cdc_downstream }}
+          CDC_DOWNSTREAM_RESULT: ${{ needs.cdc_downstream.result }}
+          OBSERVABILITY_EXPECTED: ${{ needs.verify.outputs.observability }}
+          OBSERVABILITY_RESULT: ${{ needs.observability.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$VERIFY_RESULT" = success
+          for lab in SPARK STREAMING WAREHOUSE ICEBERG RELIABILITY BACKFILL CDC CDC_DOWNSTREAM OBSERVABILITY; do
+            expected="${lab}_EXPECTED"
+            result="${lab}_RESULT"
+            if [[ "${!expected}" == true ]]; then
+              test "${!result}" = success
+            elif [[ "${!expected}" == false ]]; then
+              test "${!result}" = skipped
+            else
+              echo "Invalid scope for $lab"
+              exit 1
+            fi
+          done
+          echo "All selected checks passed."

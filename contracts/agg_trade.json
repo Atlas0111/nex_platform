@@ -1,0 +1,11 @@
+{
+  "contract_version": "1.0.0",
+  "source": "binance_spot_daily_aggTrades",
+  "csv_columns": ["agg_trade_id", "price", "quantity", "first_trade_id", "last_trade_id", "timestamp", "buyer_is_maker", "best_price_match"],
+  "primary_key": ["venue", "market_type", "symbol", "agg_trade_id"],
+  "timestamp": {"before_2025_01_01": "milliseconds", "from_2025_01_01": "microseconds", "canonical": "UTC epoch microseconds"},
+  "decimal": {"precision": 38, "scale": 18, "positive": true},
+  "ids": "nonnegative signed int64",
+  "duplicate_policy": "identical collapse, conflicting payload fail partition",
+  "publication_policy": "fail closed on mandatory quality rule failure"
+}

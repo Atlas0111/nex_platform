@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0.0",
+  "mode": "historical_replay",
+  "topic_key": "agg_trade_id as decimal string",
+  "fields": {
+    "symbol": "string",
+    "agg_trade_id": "int64",
+    "price": "decimal(38,18) as string",
+    "quantity": "decimal(38,18) as string",
+    "first_trade_id": "int64",
+    "last_trade_id": "int64",
+    "event_time_us": "UTC epoch microseconds",
+    "buyer_is_maker": "boolean",
+    "best_price_match": "boolean",
+    "archive_sha256": "string"
+  },
+  "window": "1 minute UTC event time",
+  "watermark": "10 minutes",
+  "duplicate_policy": "source deduplicated by validated Silver; replay of the same Spark microbatch is idempotent by batch ID, not arbitrary event redelivery",
+  "sink": "transactional SQLite window upsert and batch ledger"
+}

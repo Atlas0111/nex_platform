@@ -1,0 +1,23 @@
+name: Portal browser release checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    # Playwright 1.51 supports Ubuntu 24.04; avoid floating runner OS upgrades.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/check_portal.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-portal-browser-screenshots
+          path: data/portal_screenshots/
+          if-no-files-found: error

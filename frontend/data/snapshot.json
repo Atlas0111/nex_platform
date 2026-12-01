@@ -1,0 +1,2913 @@
+{
+  "execution_mode": "historical_batch",
+  "last_completed_run": "2026-12-01T04:07:50.974849+00:00",
+  "metrics": {
+    "automated_tests": 16,
+    "pipeline_success_rate": null,
+    "quality_pass_rate": 100,
+    "records_processed": 1299165,
+    "storage_bytes": 46034745,
+    "throughput_events_per_second": 37812.9
+  },
+  "modules": [
+    {
+      "name": "Data ingestion",
+      "run_id": "manual__2025-01-02T00:00:00+00:00",
+      "status": "passed",
+      "technology": "Python / Parquet"
+    },
+    {
+      "name": "Batch processing",
+      "status": "passed",
+      "technology": "Apache Spark",
+      "run_id": "020dc9b3b0f543398544b8fb5b740ea3"
+    },
+    {
+      "name": "Stream processing",
+      "status": "passed",
+      "technology": "Apache Kafka / Spark",
+      "run_id": "dee3a8babc0044f9add064c2afc0d1fb"
+    },
+    {
+      "name": "Orchestration",
+      "run_id": "manual__2025-01-02T00:00:00+00:00",
+      "status": "passed",
+      "technology": "Apache Airflow"
+    },
+    {
+      "name": "Warehouse",
+      "status": "passed",
+      "technology": "ClickHouse / dbt",
+      "run_id": "b5e23a8f530248188dd6f8c541a77fed"
+    },
+    {
+      "name": "Lakehouse",
+      "status": "passed",
+      "technology": "Apache Iceberg",
+      "run_id": "2cccea1b7c99403595dfecf8bcca68d6"
+    }
+  ],
+  "runs": [
+    {
+      "completed_at": "2026-11-30T09:40:57.841877+00:00",
+      "duration_seconds": 34.357722,
+      "mode": "historical_batch",
+      "orchestrator": "airflow",
+      "partitions": [
+        {
+          "archive_bytes": 19186271,
+          "cache_hit": false,
+          "duplicates": 0,
+          "duration_seconds": 34.357722,
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "input_rows": 1299165,
+          "output_rows": 1299165,
+          "parquet_bytes": 26848474,
+          "quality_rules": [
+            "sha256_verified",
+            "schema",
+            "utc_date",
+            "positive_decimal",
+            "trade_id_order",
+            "unique_key",
+            "row_accounting",
+            "parquet_row_count"
+          ],
+          "rejected_rows": 0,
+          "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT"
+        }
+      ],
+      "run_id": "manual__2025-01-02T00:00:00+00:00",
+      "status": "passed",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46392654808",
+      "workflow_run_id": 46392654808,
+      "source_commit": "36032acfa04994622462182bc6d4241bfd9b3a76",
+      "ci_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46391433468"
+    },
+    {
+      "run_id": "020dc9b3b0f543398544b8fb5b740ea3",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-11-30T10:01:10.641843+00:00",
+      "engine": "Apache Spark",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730",
+      "workflow_run_id": 46395659730,
+      "source_commit": "c5073bd8c0f1d26f0327eb3a1fe6a7a7a4ae2647"
+    },
+    {
+      "run_id": "dee3a8babc0044f9add064c2afc0d1fb",
+      "mode": "historical_replay",
+      "status": "passed",
+      "completed_at": "2026-11-30T10:18:41.612576+00:00",
+      "engine": "Kafka / Spark Structured Streaming",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569",
+      "workflow_run_id": 46398536569,
+      "source_commit": "38f10805033ff90a2fcec5a7dd45694ddf239e25"
+    },
+    {
+      "run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-11-30T10:39:04.555049+00:00",
+      "engine": "ClickHouse / dbt",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291",
+      "workflow_run_id": 46401660291,
+      "source_commit": "950f5ab1fb9aad0f0736afdab13c909fe8171493"
+    },
+    {
+      "run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-11-30T10:50:48.793238+00:00",
+      "engine": "Apache Iceberg / Spark",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430",
+      "workflow_run_id": 46403398430,
+      "source_commit": "d357860f53be07aacc9665e6aa52ed5f00689aa7"
+    },
+    {
+      "run_id": "50c8cdd5871d4c5cabb38969d53e3541",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-11-30T11:15:17.211074+00:00",
+      "engine": "Airflow integrated reliability",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553",
+      "workflow_run_id": 46406302553,
+      "source_commit": "639ff1700b1956adaab60b06da497cb51b95b013"
+    },
+    {
+      "run_id": "bab6b0f4af4e442e85d80d266e2e4e03",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-11-30T16:48:04.889062+00:00",
+      "engine": "ClickHouse / dbt multi-partition backfill",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46465172355",
+      "workflow_run_id": 46465172355,
+      "source_commit": "ddfbdfa7ffc53d4eb5a77d0610ec04366bda84bf"
+    },
+    {
+      "run_id": "1273a9960a36413e8d2cadd9d41ebda4",
+      "mode": "synthetic_cdc",
+      "status": "passed",
+      "completed_at": "2026-11-30T18:01:37.070716+00:00",
+      "engine": "PostgreSQL / Debezium / Kafka / SQLite",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46479323580",
+      "workflow_run_id": 46479323580,
+      "source_commit": "7da32a0f8ae7f45fbe41f5504263736498634544"
+    },
+    {
+      "run_id": "ce8a0be5c726431b9ca84e38ac8e77d9",
+      "mode": "synthetic_cdc_downstream",
+      "status": "passed",
+      "completed_at": "2026-12-01T02:59:24.806332+00:00",
+      "engine": "Spark Structured Streaming / Iceberg / ClickHouse CDC",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46564831093",
+      "workflow_run_id": 46564831093,
+      "source_commit": "c367468d6d142610bb854bf00d565d451711836c"
+    },
+    {
+      "run_id": "c3fbf85131fd42d18d0eee92a157b001",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-12-01T03:19:13.633473+00:00",
+      "engine": "OpenLineage / Parquet quality observability",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46567518242",
+      "workflow_run_id": 46567518242,
+      "source_commit": "fecc0e38bfd648dfe2dc46d1228834f422a2d370"
+    },
+    {
+      "run_id": "1a43ccbfd0044133a633460d6786b954",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-12-01T03:54:51.731272+00:00",
+      "engine": "PyArrow Parquet storage and scan benchmark",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46571815271",
+      "workflow_run_id": 46571815271,
+      "source_commit": "f57f69d31a20c311e2de460909856a33f8d4e65f"
+    },
+    {
+      "run_id": "d6841a7b3f0645c68977ec18114e3700",
+      "mode": "historical_batch",
+      "status": "passed",
+      "completed_at": "2026-12-01T04:07:50.974849+00:00",
+      "engine": "Silo / S3 conditional object publication",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
+      "workflow_run_id": 46573385412,
+      "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389"
+    }
+  ],
+  "schema_version": 1,
+  "spark_runs": [
+    {
+      "completed_at": "2026-11-30T10:01:10.641843+00:00",
+      "duplicates": 0,
+      "engine": "Apache Spark",
+      "environment": {
+        "ansi": true,
+        "local_threads": 2,
+        "master": "local[2]",
+        "shuffle_partitions": 8,
+        "timezone": "UTC"
+      },
+      "experiments": {
+        "join": {
+          "aqe_sort_merge_32": {
+            "median_seconds": 0.519911,
+            "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2973L, quantity#2975])\n   +- AQEShuffleRead coalesced\n      +- ShuffleQueryStage 2\n         +- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=2550]\n            +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2982L, sum#2983, isEmpty#2984])\n               +- *(5) Project [quantity#2544, segment#2572L]\n                  +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n                     :- *(3) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n                     :  +- AQEShuffleRead coalesced\n                     :     +- ShuffleQueryStage 0\n                     :        +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=2450]\n                     :           +- *(1) Filter isnotnull(event_hour#2545)\n                     :              +- *(1) ColumnarToRow\n                     :                 +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n                     +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n                        +- AQEShuffleRead coalesced\n                           +- ShuffleQueryStage 1\n                              +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=2461]\n                                 +- *(2) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                                    +- *(2) Range (0, 24, step=1, splits=2)\n+- == Initial Plan ==\n   HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2973L, quantity#2975])\n   +- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=2419]\n      +- HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2982L, sum#2983, isEmpty#2984])\n         +- Project [quantity#2544, segment#2572L]\n            +- SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n               :- Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n               :  +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=2411]\n               :     +- Filter isnotnull(event_hour#2545)\n               :        +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n               +- Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n                  +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=2412]\n                     +- Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                        +- Range (0, 24, step=1, splits=2)\n",
+            "seconds": [
+              0.524564,
+              0.519911,
+              0.451047
+            ]
+          },
+          "broadcast_8": {
+            "median_seconds": 0.25135,
+            "physical_plan": "*(3) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2761L, quantity#2763])\n+- Exchange hashpartitioning(segment#2572L, 8), ENSURE_REQUIREMENTS, [plan_id=1296]\n   +- *(2) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2770L, sum#2771, isEmpty#2772])\n      +- *(2) Project [quantity#2544, segment#2572L]\n         +- *(2) BroadcastHashJoin [event_hour#2545], [event_hour#2571], Inner, BuildRight, false\n            :- *(2) Filter isnotnull(event_hour#2545)\n            :  +- *(2) ColumnarToRow\n            :     +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1290]\n               +- *(1) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                  +- *(1) Range (0, 24, step=1, splits=2)\n",
+            "seconds": [
+              0.299088,
+              0.223376,
+              0.25135
+            ]
+          },
+          "result_match": true,
+          "sort_merge_32": {
+            "median_seconds": 0.67196,
+            "physical_plan": "*(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2861L, quantity#2863])\n+- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=1723]\n   +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2870L, sum#2871, isEmpty#2872])\n      +- *(5) Project [quantity#2544, segment#2572L]\n         +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n            :- *(2) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=1708]\n            :     +- *(1) Filter isnotnull(event_hour#2545)\n            :        +- *(1) ColumnarToRow\n            :           +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=1714]\n                  +- *(3) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+            "seconds": [
+              0.672457,
+              0.667268,
+              0.67196
+            ]
+          },
+          "sort_merge_8": {
+            "median_seconds": 0.602226,
+            "physical_plan": "*(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2661L, quantity#2663])\n+- Exchange hashpartitioning(segment#2572L, 8), ENSURE_REQUIREMENTS, [plan_id=955]\n   +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2670L, sum#2671, isEmpty#2672])\n      +- *(5) Project [quantity#2544, segment#2572L]\n         +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n            :- *(2) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#2545, 8), ENSURE_REQUIREMENTS, [plan_id=940]\n            :     +- *(1) Filter isnotnull(event_hour#2545)\n            :        +- *(1) ColumnarToRow\n            :           +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#2571, 8), ENSURE_REQUIREMENTS, [plan_id=946]\n                  +- *(3) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+            "seconds": [
+              0.608255,
+              0.602226,
+              0.554911
+            ]
+          }
+        },
+        "methodology": "Three timed repetitions per strategy after one warm-up; same input within each comparison; no persisted query cache; OS/JVM caches and execution order uncontrolled. Local-mode single-host experiment.",
+        "partition_pruning": {
+          "flat": {
+            "median_seconds": 0.098501,
+            "physical_plan": "*(2) HashAggregate(keys=[], functions=[count(1), min(agg_trade_id#2542L), max(agg_trade_id#2542L), sum(quantity#2544)], output=[rows#3082L, min_id#3084L, max_id#3086L, quantity#3088])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2737]\n   +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_min(agg_trade_id#2542L), partial_max(agg_trade_id#2542L), partial_sum(quantity#2544)], output=[count#3102L, min#3103L, max#3104L, sum#3105, isEmpty#3106])\n      +- *(1) Project [agg_trade_id#2542L, quantity#2544]\n         +- *(1) Filter (isnotnull(event_hour#2545) AND (event_hour#2545 = 0))\n            +- *(1) ColumnarToRow\n               +- FileScan parquet [agg_trade_id#2542L,quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545), (event_hour#2545 = 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour), EqualTo(event_hour,0)], ReadSchema: struct<agg_trade_id:bigint,quantity:decimal(38,18),event_hour:int>\n",
+            "seconds": [
+              0.11153,
+              0.098501,
+              0.084185
+            ]
+          },
+          "partitioned": {
+            "median_seconds": 0.064539,
+            "physical_plan": "*(2) HashAggregate(keys=[], functions=[count(1), min(agg_trade_id#2550L), max(agg_trade_id#2550L), sum(quantity#2552)], output=[rows#3203L, min_id#3205L, max_id#3207L, quantity#3209])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2887]\n   +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_min(agg_trade_id#2550L), partial_max(agg_trade_id#2550L), partial_sum(quantity#2552)], output=[count#3223L, min#3224L, max#3225L, sum#3226, isEmpty#3227])\n      +- *(1) Project [agg_trade_id#2550L, quantity#2552]\n         +- *(1) ColumnarToRow\n            +- FileScan parquet [agg_trade_id#2550L,quantity#2552,event_hour#2553] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [isnotnull(event_hour#2553), (event_hour#2553 = 0)], PushedFilters: [], ReadSchema: struct<agg_trade_id:bigint,quantity:decimal(38,18)>\n",
+            "seconds": [
+              0.064539,
+              0.066703,
+              0.052349
+            ]
+          },
+          "result_match": true,
+          "selected_utc_hour": 0
+        }
+      },
+      "input_rows": 1299165,
+      "mode": "historical_batch",
+      "output_rows": 1299165,
+      "parity": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "rejected_rows": 0,
+      "run_id": "020dc9b3b0f543398544b8fb5b740ea3",
+      "schema_version": 1,
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "spark_output_bytes": 30413163,
+      "spark_output_files": 8,
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "timings": {
+        "parity_seconds": 11.16117,
+        "reference_cache_hit": false,
+        "reference_seconds": 30.553597,
+        "spark_extract_seconds": 0.262267,
+        "spark_transform_write_seconds": 18.253887
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730",
+      "workflow_run_id": 46395659730,
+      "source_commit": "c5073bd8c0f1d26f0327eb3a1fe6a7a7a4ae2647",
+      "fixture_tests": 5
+    }
+  ],
+  "stream_runs": [
+    {
+      "accepted_events": 49999,
+      "batch_parity": true,
+      "completed_at": "2026-11-30T10:18:41.612576+00:00",
+      "engine": "Kafka / Spark Structured Streaming",
+      "kafka_image": "apache/kafka:3.8.1",
+      "late_events_dropped": 1,
+      "messages_published": 50000,
+      "mode": "historical_replay",
+      "output_windows": 84,
+      "phases": [
+        {
+          "consumer": {
+            "attempt_id": "a85f4cb4-634c-4f88-8e8d-cc59ba3cf7ff",
+            "batch_ids": [
+              0,
+              1
+            ],
+            "end_offsets": {
+              "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+                "0": 12500,
+                "1": 12499
+              }
+            },
+            "input_rows": 24999,
+            "late_rows_dropped": 0,
+            "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+            "seconds": 4.538569,
+            "watermark": "2025-01-02T00:16:36.242Z"
+          },
+          "name": "initial",
+          "offsets": {
+            "0": 12500,
+            "1": 12499
+          },
+          "producer": {
+            "messages": 24999,
+            "messages_per_second": 28670.51,
+            "offsets": {
+              "0": {
+                "count": 12500,
+                "max": 12499,
+                "min": 0
+              },
+              "1": {
+                "count": 12499,
+                "max": 12498,
+                "min": 0
+              }
+            },
+            "seconds": 0.871941
+          }
+        },
+        {
+          "consumer": {
+            "attempt_id": "78365b26-24ae-4f81-9465-56ad960585b8",
+            "batch_ids": [
+              2,
+              3
+            ],
+            "end_offsets": {
+              "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+                "0": 25000,
+                "1": 24999
+              }
+            },
+            "input_rows": 25000,
+            "late_rows_dropped": 0,
+            "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+            "seconds": 1.434818,
+            "watermark": "2025-01-02T23:49:59.679Z"
+          },
+          "name": "recovery",
+          "offsets": {
+            "0": 25000,
+            "1": 24999
+          },
+          "producer": {
+            "messages": 25000,
+            "messages_per_second": 130040.27,
+            "offsets": {
+              "0": {
+                "count": 12500,
+                "max": 24999,
+                "min": 12500
+              },
+              "1": {
+                "count": 12500,
+                "max": 24998,
+                "min": 12499
+              }
+            },
+            "seconds": 0.192248
+          }
+        },
+        {
+          "consumer": {
+            "attempt_id": "68f06d78-01e0-439f-96e7-a62b6c323b65",
+            "batch_ids": [
+              4
+            ],
+            "end_offsets": {
+              "nexus-replay-dee3a8babc0044f9add064c2afc0d1fb": {
+                "0": 25001,
+                "1": 24999
+              }
+            },
+            "input_rows": 1,
+            "late_rows_dropped": 1,
+            "query_id": "b22d3070-4219-4173-9b65-e379eae52b2d",
+            "seconds": 0.917259,
+            "watermark": "2025-01-02T23:49:59.679Z"
+          },
+          "name": "late_event",
+          "offsets": {
+            "0": 25001,
+            "1": 24999
+          },
+          "producer": {
+            "messages": 1,
+            "messages_per_second": 227.37,
+            "offsets": {
+              "0": {
+                "count": 1,
+                "max": 25000,
+                "min": 25000
+              },
+              "1": {
+                "count": 0,
+                "max": null,
+                "min": null
+              }
+            },
+            "seconds": 0.004398
+          }
+        }
+      ],
+      "recovery": {
+        "checkpoint_resume": true,
+        "failed_batch_id": 2,
+        "injected_fault": "after sink commit, before checkpoint commit",
+        "recovery_seconds": 1.434835,
+        "replayed_batch_attempts": 1,
+        "same_query_id": true,
+        "sink_parity_after_restart": true
+      },
+      "run_id": "dee3a8babc0044f9add064c2afc0d1fb",
+      "schema_version": 1,
+      "scope": "Bounded historical replay; one broker and local Spark. Producer acknowledgement throughput and finite catch-up duration, not live latency or general exactly-once delivery.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "sink_ledger": [
+        {
+          "batch_id": 0,
+          "output_rows": 27,
+          "replay_attempts": 0
+        },
+        {
+          "batch_id": 1,
+          "output_rows": 0,
+          "replay_attempts": 0
+        },
+        {
+          "batch_id": 2,
+          "output_rows": 57,
+          "replay_attempts": 1
+        },
+        {
+          "batch_id": 3,
+          "output_rows": 0,
+          "replay_attempts": 0
+        },
+        {
+          "batch_id": 4,
+          "output_rows": 0,
+          "replay_attempts": 0
+        }
+      ],
+      "source_date": "2025-01-02",
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "topic_partitions": 2,
+      "watermark_minutes": 10,
+      "window_seconds": 60,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569",
+      "workflow_run_id": 46398536569,
+      "source_commit": "38f10805033ff90a2fcec5a7dd45694ddf239e25",
+      "fixture_tests": 4
+    }
+  ],
+  "warehouse_runs": [
+    {
+      "benchmark": {
+        "methodology": "One warm-up and three timed HTTP queries per strategy, equivalent count and quantity; single-node, cache and run order uncontrolled.",
+        "result_match": true,
+        "strategies": {
+          "fact_scan": {
+            "median_seconds": 0.010387,
+            "seconds": [
+              0.010395,
+              0.00893,
+              0.010387
+            ]
+          },
+          "minute_mart": {
+            "median_seconds": 0.003107,
+            "seconds": [
+              0.02589,
+              0.003107,
+              0.002734
+            ]
+          }
+        }
+      },
+      "clickhouse_version": "25.8.33.6",
+      "completed_at": "2026-11-30T10:39:04.555049+00:00",
+      "daily_rows": 1,
+      "dbt": {
+        "incremental_results": [
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_agg_trade_id",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_price",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_quantity",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_fact_key",
+            "status": "pass"
+          },
+          {
+            "kind": "model",
+            "name": "stg_agg_trades",
+            "status": "success"
+          },
+          {
+            "kind": "model",
+            "name": "dim_market",
+            "status": "success"
+          },
+          {
+            "kind": "model",
+            "name": "mart_market_1m",
+            "status": "success"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_dim_market_symbol",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_mart_market_1m_minute_us",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "positive_and_balanced",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "relationships_mart_market_1m_symbol__symbol__ref_dim_market_",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_minute_key",
+            "status": "pass"
+          },
+          {
+            "kind": "model",
+            "name": "mart_market_daily",
+            "status": "success"
+          },
+          {
+            "kind": "test",
+            "name": "daily_count_reconciliation",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_mart_market_daily_event_date",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_daily_key",
+            "status": "pass"
+          }
+        ],
+        "initial_results": [
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_agg_trade_id",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_price",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "source_not_null_silver_fact_agg_trades_quantity",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_fact_key",
+            "status": "pass"
+          },
+          {
+            "kind": "model",
+            "name": "stg_agg_trades",
+            "status": "success"
+          },
+          {
+            "kind": "model",
+            "name": "dim_market",
+            "status": "success"
+          },
+          {
+            "kind": "model",
+            "name": "mart_market_1m",
+            "status": "success"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_dim_market_symbol",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_mart_market_1m_minute_us",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "positive_and_balanced",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "relationships_mart_market_1m_symbol__symbol__ref_dim_market_",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_minute_key",
+            "status": "pass"
+          },
+          {
+            "kind": "model",
+            "name": "mart_market_daily",
+            "status": "success"
+          },
+          {
+            "kind": "test",
+            "name": "daily_count_reconciliation",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "not_null_mart_market_daily_event_date",
+            "status": "pass"
+          },
+          {
+            "kind": "test",
+            "name": "unique_daily_key",
+            "status": "pass"
+          }
+        ],
+        "models": [
+          {
+            "depends_on": [
+              "model.nexus_warehouse.mart_market_1m"
+            ],
+            "materialization": "incremental",
+            "name": "mart_market_daily"
+          },
+          {
+            "depends_on": [
+              "model.nexus_warehouse.stg_agg_trades"
+            ],
+            "materialization": "table",
+            "name": "dim_market"
+          },
+          {
+            "depends_on": [
+              "model.nexus_warehouse.stg_agg_trades"
+            ],
+            "materialization": "incremental",
+            "name": "mart_market_1m"
+          },
+          {
+            "depends_on": [
+              "source.nexus_warehouse.silver.fact_agg_trades"
+            ],
+            "materialization": "view",
+            "name": "stg_agg_trades"
+          }
+        ]
+      },
+      "dbt_version": "1.10.15",
+      "engine": "ClickHouse / dbt",
+      "fact_rows": 1299165,
+      "input_rows": 1299165,
+      "minute_rows": 1440,
+      "mode": "historical_batch",
+      "run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "schema_version": 1,
+      "scope": "Disposable single-node warehouse; one nonempty partition, exact count/decimal Gold parity and identical-source rerun. Not a production SLA or cross-table atomic release.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "status": "passed",
+      "storage": [
+        {
+          "bytes": 447,
+          "parts": 1,
+          "rows": 1,
+          "table": "dim_market"
+        },
+        {
+          "bytes": 35371080,
+          "parts": 4,
+          "rows": 1299165,
+          "table": "fact_agg_trades"
+        },
+        {
+          "bytes": 154879,
+          "parts": 1,
+          "rows": 1440,
+          "table": "mart_market_1m"
+        },
+        {
+          "bytes": 1772,
+          "parts": 1,
+          "rows": 1,
+          "table": "mart_market_daily"
+        }
+      ],
+      "symbol": "BTCUSDT",
+      "timings": {
+        "dbt_incremental_seconds": 6.983202,
+        "dbt_initial_seconds": 7.378728,
+        "reload_and_oracle_seconds": 19.703045,
+        "replace_seconds": 0.008097,
+        "stage_load_and_oracle_seconds": 19.514269
+      },
+      "validation": {
+        "fact_count_unique_quantity_notional": true,
+        "gold_full_metric_parity": true,
+        "idempotent_partition_replace": true,
+        "incremental_gold_parity": true,
+        "invalid_stage_blocked": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291",
+      "workflow_run_id": 46401660291,
+      "source_commit": "950f5ab1fb9aad0f0736afdab13c909fe8171493",
+      "fixture_tests": 4
+    }
+  ],
+  "iceberg_runs": [
+    {
+      "appended_rows": 838441,
+      "catalog": "HadoopCatalog / local filesystem",
+      "compaction": {
+        "after": [
+          {
+            "bytes": 25464072,
+            "files": 24,
+            "rows": 1299165,
+            "spec_id": 1
+          }
+        ],
+        "before": [
+          {
+            "bytes": 13638725,
+            "files": 4,
+            "rows": 460724,
+            "spec_id": 0
+          },
+          {
+            "bytes": 15174003,
+            "files": 48,
+            "rows": 838441,
+            "spec_id": 1
+          }
+        ],
+        "procedure_results": [
+          {
+            "added_data_files_count": 24,
+            "failed_data_files_count": 0,
+            "rewritten_bytes_count": 28812728,
+            "rewritten_data_files_count": 52
+          }
+        ]
+      },
+      "completed_at": "2026-11-30T10:50:48.793238+00:00",
+      "engine": "Apache Iceberg / Spark",
+      "history": [
+        {
+          "is_current_ancestor": true,
+          "made_current_at": "2026-11-30T10:49:43.854000Z",
+          "snapshot_id": "3708109291322433272"
+        },
+        {
+          "is_current_ancestor": true,
+          "made_current_at": "2026-11-30T10:49:54.276000Z",
+          "snapshot_id": "7717469683698076851"
+        },
+        {
+          "is_current_ancestor": false,
+          "made_current_at": "2026-11-30T10:50:11.596000Z",
+          "snapshot_id": "5929620805030927356"
+        },
+        {
+          "is_current_ancestor": true,
+          "made_current_at": "2026-11-30T10:50:21.551000Z",
+          "snapshot_id": "7717469683698076851"
+        },
+        {
+          "is_current_ancestor": true,
+          "made_current_at": "2026-11-30T10:50:35.699000Z",
+          "snapshot_id": "342021554994137377"
+        }
+      ],
+      "iceberg_version": "1.8.1",
+      "initial_rows": 460724,
+      "input_rows": 1299165,
+      "mode": "historical_batch",
+      "output_rows": 1299165,
+      "parity": {
+        "reference_only": 0,
+        "spark_only": 0,
+        "status": "passed"
+      },
+      "partition_evolution": {
+        "evolved": "event_date + hours(event_time)",
+        "initial": "event_date",
+        "specs_after_append": [
+          {
+            "bytes": 13638725,
+            "files": 4,
+            "rows": 460724,
+            "spec_id": 0
+          },
+          {
+            "bytes": 15174003,
+            "files": 48,
+            "rows": 838441,
+            "spec_id": 1
+          }
+        ],
+        "specs_before_evolution": [
+          {
+            "bytes": 13638725,
+            "files": 4,
+            "rows": 460724,
+            "spec_id": 0
+          }
+        ]
+      },
+      "run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+      "schema_evolution": {
+        "added_column": "review_tag",
+        "new_rows_tagged": 838441,
+        "old_rows_null": 460724
+      },
+      "schema_version": 1,
+      "scope": "Ephemeral HadoopCatalog on one host. Metadata-only synthetic correction, real historical canonical rows. File rewrite is measured, not assumed to reduce file count; no distributed ACID, object-store concurrency or durability claim.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "snapshot_refs": {
+        "appended": "7717469683698076851",
+        "compacted": "342021554994137377",
+        "initial": "3708109291322433272",
+        "merged": "5929620805030927356",
+        "rolled_back_to": "7717469683698076851"
+      },
+      "snapshots": [
+        {
+          "committed_at": "2026-11-30T10:49:43.854000Z",
+          "operation": "append",
+          "parent_id": null,
+          "snapshot_id": "3708109291322433272"
+        },
+        {
+          "committed_at": "2026-11-30T10:49:54.276000Z",
+          "operation": "append",
+          "parent_id": "3708109291322433272",
+          "snapshot_id": "7717469683698076851"
+        },
+        {
+          "committed_at": "2026-11-30T10:50:11.596000Z",
+          "operation": "overwrite",
+          "parent_id": "7717469683698076851",
+          "snapshot_id": "5929620805030927356"
+        },
+        {
+          "committed_at": "2026-11-30T10:50:35.699000Z",
+          "operation": "replace",
+          "parent_id": "7717469683698076851",
+          "snapshot_id": "342021554994137377"
+        }
+      ],
+      "source_date": "2025-01-02",
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "timings": {
+        "append_commit": 3.817853,
+        "append_parity": 10.359687,
+        "final_parity": 9.146539,
+        "initial_commit": 3.649198,
+        "merge_commit": 2.615931,
+        "rewrite_data_files": 4.252902,
+        "rollback": 0.096417,
+        "rollback_parity": 9.242385,
+        "schema_and_partition_evolution": 0.202574,
+        "time_travel_parity": 3.432095
+      },
+      "validation": {
+        "append_parity": true,
+        "initial_snapshot_parity": true,
+        "metadata_merge": true,
+        "partition_evolution": true,
+        "prior_snapshots_readable": true,
+        "rewrite_parity": true,
+        "rollback": true,
+        "schema_evolution": true,
+        "time_travel": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430",
+      "workflow_run_id": 46403398430,
+      "source_commit": "d357860f53be07aacc9665e6aa52ed5f00689aa7"
+    }
+  ],
+  "reliability_runs": [
+    {
+      "checks": [
+        {
+          "rule": "silver_accounting",
+          "status": "passed"
+        },
+        {
+          "rule": "silver_contract",
+          "status": "passed"
+        },
+        {
+          "rule": "required_engines",
+          "status": "passed"
+        },
+        {
+          "rule": "spark_source_identity",
+          "status": "passed"
+        },
+        {
+          "rule": "stream_source_identity",
+          "status": "passed"
+        },
+        {
+          "rule": "warehouse_source_identity",
+          "status": "passed"
+        },
+        {
+          "rule": "iceberg_source_identity",
+          "status": "passed"
+        },
+        {
+          "rule": "spark_exact_parity",
+          "status": "passed"
+        },
+        {
+          "rule": "warehouse_exact_gold",
+          "status": "passed"
+        },
+        {
+          "rule": "dbt_initial_results",
+          "status": "passed"
+        },
+        {
+          "rule": "dbt_incremental_results",
+          "status": "passed"
+        },
+        {
+          "rule": "warehouse_benchmark_parity",
+          "status": "passed"
+        },
+        {
+          "rule": "iceberg_exact_parity",
+          "status": "passed"
+        },
+        {
+          "rule": "iceberg_snapshot_lineage",
+          "status": "passed"
+        },
+        {
+          "rule": "iceberg_file_accounting",
+          "status": "passed"
+        },
+        {
+          "rule": "stream_sample_accounting",
+          "status": "passed"
+        },
+        {
+          "rule": "stream_checkpoint_recovery",
+          "status": "passed"
+        },
+        {
+          "rule": "stream_offsets",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-11-30T11:15:17.211074+00:00",
+      "engine": "Airflow integrated reliability",
+      "engines": [
+        {
+          "mode": "historical_batch",
+          "name": "spark",
+          "rows": 1299165,
+          "run_id": "9fd87fd03e7047109f9524b27dc417b3",
+          "status": "passed"
+        },
+        {
+          "mode": "historical_replay",
+          "name": "stream",
+          "rows": 50000,
+          "run_id": "66a94e00218f456993b483f2eebb3612",
+          "status": "passed"
+        },
+        {
+          "mode": "historical_batch",
+          "name": "warehouse",
+          "rows": 1299165,
+          "run_id": "0434c8cd0ace43ec8166e8793bf63f03",
+          "status": "passed"
+        },
+        {
+          "mode": "historical_batch",
+          "name": "iceberg",
+          "rows": 1299165,
+          "run_id": "adaccc2898884161a15d3a392dcdd621",
+          "status": "passed"
+        }
+      ],
+      "faults": {
+        "backfill_bounds": true,
+        "cached_parquet_corruption_blocked": true,
+        "conflicting_duplicate_blocked": true,
+        "corrected_generation": true,
+        "corrupt_archive_blocked": true,
+        "exact_duplicate_collapse": true,
+        "interrupted_pointer_recovered": true,
+        "missing_archive_blocked": true,
+        "three_identical_reruns": true
+      },
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "input_rows": 1299165,
+      "mode": "historical_batch",
+      "output_rows": 1299165,
+      "run_id": "50c8cdd5871d4c5cabb38969d53e3541",
+      "schema_version": 1,
+      "scope": "One historical symbol/day, sequential Airflow tasks reuse verified Silver on local disk. Engine-specific parity reports checked against common source identity; streaming is a bounded sample. Fault scenarios use isolated synthetic archives. Not a distributed transaction or production SLA.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "task_seconds": {
+        "fault_lab": 0.037011,
+        "iceberg": 100.606736,
+        "silver": 56.51353,
+        "spark": 67.987234,
+        "stream": 33.015254,
+        "warehouse": 128.181638
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553",
+      "workflow_run_id": 46406302553,
+      "source_commit": "639ff1700b1956adaab60b06da497cb51b95b013",
+      "fixture_tests": 7
+    }
+  ],
+  "backfill_runs": [
+    {
+      "builds": [
+        {
+          "models_passed": 4,
+          "phase": "initial",
+          "seconds": 7.083637,
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "append_1",
+          "seconds": 6.231897,
+          "source_date": "2025-01-02",
+          "symbol": "ETHUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "append_2",
+          "seconds": 7.586768,
+          "source_date": "2025-01-03",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        },
+        {
+          "models_passed": 4,
+          "phase": "recovery",
+          "seconds": 7.735718,
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT",
+          "tests_passed": 12
+        }
+      ],
+      "clickhouse_version": "25.8.33.6",
+      "completed_at": "2026-11-30T16:48:04.889062+00:00",
+      "duration_seconds": 220.054913,
+      "engine": "ClickHouse / dbt multi-partition backfill",
+      "mode": "historical_batch",
+      "partitions": [
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "input_rows": 1299165,
+          "minute_rows": 1440,
+          "output_rows": 1299165,
+          "rejected_rows": 0,
+          "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "98cd96930958fbc919a5b174bf19a3d49ee2d816ade1bca7c12a5626d4735bee",
+          "input_rows": 816230,
+          "minute_rows": 1440,
+          "output_rows": 816230,
+          "rejected_rows": 0,
+          "sha256": "c84330ab192e8bdecbe0b0102082d3eacdf09bd07397bb1b18e7100f6ef482c6",
+          "source_date": "2025-01-02",
+          "symbol": "ETHUSDT"
+        },
+        {
+          "daily_rows": 1,
+          "duplicates": 0,
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "input_rows": 1010210,
+          "minute_rows": 1440,
+          "output_rows": 1010210,
+          "rejected_rows": 0,
+          "sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218",
+          "source_date": "2025-01-03",
+          "symbol": "BTCUSDT"
+        }
+      ],
+      "refresh": {
+        "kind": "identical_source_refresh",
+        "new_generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+        "new_minute_rows": 1440,
+        "new_rows": 1299165,
+        "new_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+        "old_generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+        "old_minute_rows": 1440,
+        "old_rows": 1299165,
+        "old_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+        "unaffected_partitions": 2
+      },
+      "run_id": "bab6b0f4af4e442e85d80d266e2e4e03",
+      "schema_version": 1,
+      "scope": "Three bounded symbol/date partitions; independent Gold oracle and exact stage-to-fact typed payload equality with global key uniqueness. Controlled post-fact exception and retry; only the local validated evidence record is isolated, not concurrent readers of the mutable warehouse. Synthetic correction is fixture-only; historical refresh uses unchanged source.",
+      "status": "passed",
+      "totals": {
+        "daily_rows": 3,
+        "fact_rows": 3125605,
+        "minute_rows": 4320
+      },
+      "validation": {
+        "all_gold_metrics": true,
+        "global_key_uniqueness": true,
+        "incremental_rerun_parity": true,
+        "invalid_stage_blocked": true,
+        "partition_source_accounting": true,
+        "post_fact_failure_recovered": true,
+        "release_pointer_preserved": true,
+        "stage_fact_full_payload": true,
+        "unaffected_partitions_preserved": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46465172355",
+      "workflow_run_id": 46465172355,
+      "source_commit": "ddfbdfa7ffc53d4eb5a77d0610ec04366bda84bf",
+      "fixture_tests": 6,
+      "correction_fixture": {
+        "builds": [
+          {
+            "models_passed": 4,
+            "phase": "initial",
+            "seconds": 4.177664,
+            "source_date": "2025-01-02",
+            "symbol": "BTCUSDT",
+            "tests_passed": 12
+          },
+          {
+            "models_passed": 4,
+            "phase": "append_1",
+            "seconds": 3.224337,
+            "source_date": "2025-01-02",
+            "symbol": "ETHUSDT",
+            "tests_passed": 12
+          },
+          {
+            "models_passed": 4,
+            "phase": "append_2",
+            "seconds": 3.174023,
+            "source_date": "2025-01-03",
+            "symbol": "BTCUSDT",
+            "tests_passed": 12
+          },
+          {
+            "models_passed": 4,
+            "phase": "recovery",
+            "seconds": 3.274202,
+            "source_date": "2025-01-02",
+            "symbol": "BTCUSDT",
+            "tests_passed": 12
+          }
+        ],
+        "clickhouse_version": "25.8.33.6",
+        "completed_at": "2026-11-30T16:44:24.687343+00:00",
+        "duration_seconds": 14.240994,
+        "engine": "ClickHouse / dbt multi-partition backfill",
+        "mode": "offline_fixture",
+        "partitions": [
+          {
+            "daily_rows": 1,
+            "duplicates": 0,
+            "generation": "db6bbb6d5491aaf8fe8504d47fc07471133d451c1e15d4db5a3dc15f71e0f1a4",
+            "input_rows": 3,
+            "minute_rows": 3,
+            "output_rows": 3,
+            "rejected_rows": 0,
+            "sha256": "73c305eec88bcdefab219bd8e0a3690cb52cd7c1b31de0522e4640a90002ab56",
+            "source_date": "2025-01-02",
+            "symbol": "BTCUSDT"
+          },
+          {
+            "daily_rows": 1,
+            "duplicates": 0,
+            "generation": "2b5214b5cd9f7b70ed209ecb5c9d642c3419a7cc203e805d5225cecad321a645",
+            "input_rows": 4,
+            "minute_rows": 4,
+            "output_rows": 4,
+            "rejected_rows": 0,
+            "sha256": "8301e1d214136a51b97b98cc1be04ed381caa00216cb8b18d13673066efc2db6",
+            "source_date": "2025-01-02",
+            "symbol": "ETHUSDT"
+          },
+          {
+            "daily_rows": 1,
+            "duplicates": 0,
+            "generation": "bf2f0343bfa984dced678f8b425f4e9ccab8a2e94458ad38624fa53336301bfb",
+            "input_rows": 4,
+            "minute_rows": 4,
+            "output_rows": 4,
+            "rejected_rows": 0,
+            "sha256": "41be8a0960a525960b4dd666cd98a8ef479e47c8788808384ed0e5bdced8dfe2",
+            "source_date": "2025-01-03",
+            "symbol": "BTCUSDT"
+          }
+        ],
+        "refresh": {
+          "kind": "synthetic_correction",
+          "new_generation": "db6bbb6d5491aaf8fe8504d47fc07471133d451c1e15d4db5a3dc15f71e0f1a4",
+          "new_minute_rows": 3,
+          "new_rows": 3,
+          "new_sha256": "73c305eec88bcdefab219bd8e0a3690cb52cd7c1b31de0522e4640a90002ab56",
+          "old_generation": "92fe0678c0ee5772ceb9e65fccb771783f2b574da8d344fc7d1a2b811270c7f7",
+          "old_minute_rows": 4,
+          "old_rows": 4,
+          "old_sha256": "048766096f500e2002e6b489712d1a82d9b6736a2a65773b547e7f1fb8b65012",
+          "unaffected_partitions": 2
+        },
+        "run_id": "e18a6b890e7b41a09bf02c4937ea731e",
+        "schema_version": 1,
+        "scope": "Three bounded symbol/date partitions; independent Gold oracle and exact stage-to-fact typed payload equality with global key uniqueness. Controlled post-fact exception and retry; only the local validated evidence record is isolated, not concurrent readers of the mutable warehouse. Synthetic correction is fixture-only; historical refresh uses unchanged source.",
+        "status": "passed",
+        "totals": {
+          "daily_rows": 3,
+          "fact_rows": 11,
+          "minute_rows": 11
+        },
+        "validation": {
+          "all_gold_metrics": true,
+          "global_key_uniqueness": true,
+          "incremental_rerun_parity": true,
+          "invalid_stage_blocked": true,
+          "partition_source_accounting": true,
+          "post_fact_failure_recovered": true,
+          "release_pointer_preserved": true,
+          "stage_fact_full_payload": true,
+          "unaffected_partitions_preserved": true
+        }
+      }
+    }
+  ],
+  "cdc_runs": [
+    {
+      "completed_at": "2026-11-30T18:01:37.070716+00:00",
+      "connect_version": "3.7.0",
+      "debezium_version": "2.7.4.Final",
+      "engine": "PostgreSQL / Debezium / Kafka / SQLite",
+      "final_rows": 3,
+      "initial_rows": 3,
+      "kafka_image": "apache/kafka:3.8.1",
+      "mode": "synthetic_cdc",
+      "phases": [
+        {
+          "name": "snapshot",
+          "next_offset": 3,
+          "seconds": 0.721368,
+          "state_rows": 3
+        },
+        {
+          "name": "mutations",
+          "next_offset": 7,
+          "seconds": 1.997581,
+          "state_rows": 3
+        },
+        {
+          "name": "restart",
+          "next_offset": 11,
+          "seconds": 9.486244,
+          "state_rows": 3
+        }
+      ],
+      "postgres_version": "16.6 (Debian 16.6-1.pgdg120+1)",
+      "restart": {
+        "offline_transactions_committed": 1,
+        "seconds": 9.486244,
+        "snapshot_reads_after_restart": 0
+      },
+      "run_id": "1273a9960a36413e8d2cadd9d41ebda4",
+      "schema_version": 1,
+      "scope": "Actual WAL capture of a controlled synthetic mutable table; one topic/partition, graceful Connect stop/start and durable SQLite offset/state replay. No historical market correction, production latency, cross-partition ordering or exactly-once connector guarantee.",
+      "sink": {
+        "logical_duplicates": 0,
+        "next_offset": 11,
+        "offset_replays": 1,
+        "operations": {
+          "c": 2,
+          "d": 2,
+          "r": 3,
+          "t": 2,
+          "u": 2
+        },
+        "records": 11,
+        "wal_lsn_max": 26747240,
+        "wal_lsn_min": 26467664
+      },
+      "sink_only": 0,
+      "source_only": 0,
+      "status": "passed",
+      "topic_partitions": 1,
+      "validation": {
+        "committed_mutations_parity": true,
+        "connector_restart": true,
+        "delete_tombstones": true,
+        "final_source_sink_parity": true,
+        "initial_snapshot_parity": true,
+        "logical_replication_slot": true,
+        "no_resnapshot": true,
+        "offline_writes_recovered": true,
+        "offset_accounting": true,
+        "offset_replay_idempotent": true,
+        "rollback_not_captured": true,
+        "wal_provenance": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46479323580",
+      "workflow_run_id": 46479323580,
+      "source_commit": "7da32a0f8ae7f45fbe41f5504263736498634544",
+      "fixture_tests": 8
+    }
+  ],
+  "cdc_downstream_runs": [
+    {
+      "batches": [
+        {
+          "batch_id": 0,
+          "end_offset": 2,
+          "records": 3,
+          "start_offset": 0
+        },
+        {
+          "batch_id": 1,
+          "end_offset": 5,
+          "records": 3,
+          "start_offset": 3
+        },
+        {
+          "batch_id": 2,
+          "end_offset": 8,
+          "records": 3,
+          "start_offset": 6
+        },
+        {
+          "batch_id": 3,
+          "end_offset": 10,
+          "records": 2,
+          "start_offset": 9
+        }
+      ],
+      "clickhouse_duplicate_version_rows": 3,
+      "clickhouse_rows_written": 12,
+      "clickhouse_version": "25.8.33.6",
+      "completed_at": "2026-12-01T02:59:24.806332+00:00",
+      "consumed_offsets": 11,
+      "engine": "Spark Structured Streaming / Iceberg / ClickHouse CDC",
+      "final_rows": {
+        "clickhouse": 3,
+        "iceberg": 3,
+        "postgres": 3,
+        "sqlite": 3
+      },
+      "iceberg_version": "1.8.1",
+      "mode": "synthetic_cdc_downstream",
+      "recovery": {
+        "checkpoint_commit_missing_at_failure": true,
+        "checkpoint_commit_present_after_retry": true,
+        "failed_batch_id": 1,
+        "failed_batch_records": 3,
+        "replayed_batch_attempts": 1,
+        "same_query_id": true,
+        "seconds": 4.05244
+      },
+      "run_id": "ce8a0be5c726431b9ca84e38ac8e77d9",
+      "schema_version": 1,
+      "scope": "Real Debezium Kafka topic from a controlled synthetic PostgreSQL table; bounded single-partition Spark microbatches, Iceberg physical deletes, ClickHouse versioned logical deletes. Controlled failure after Iceberg commit before ClickHouse write; same-checkpoint retry. No cross-sink atomicity, arbitrary out-of-order input, process crash, or distributed exactly-once claim.",
+      "source_cdc": {
+        "completed_at": "2026-12-01T02:58:59.024119+00:00",
+        "connect_version": "3.7.0",
+        "debezium_version": "2.7.4.Final",
+        "engine": "PostgreSQL / Debezium / Kafka / SQLite",
+        "final_rows": 3,
+        "initial_rows": 3,
+        "kafka_image": "apache/kafka:3.8.1",
+        "mode": "synthetic_cdc",
+        "phases": [
+          {
+            "name": "snapshot",
+            "next_offset": 3,
+            "seconds": 0.748679,
+            "state_rows": 3
+          },
+          {
+            "name": "mutations",
+            "next_offset": 7,
+            "seconds": 1.002392,
+            "state_rows": 3
+          },
+          {
+            "name": "restart",
+            "next_offset": 11,
+            "seconds": 9.876995,
+            "state_rows": 3
+          }
+        ],
+        "postgres_version": "16.6 (Debian 16.6-1.pgdg120+1)",
+        "restart": {
+          "offline_transactions_committed": 1,
+          "seconds": 9.876995,
+          "snapshot_reads_after_restart": 0
+        },
+        "run_id": "ec3471ea80f2485f981741da054c4b51",
+        "schema_version": 1,
+        "scope": "Actual WAL capture of a controlled synthetic mutable table; one topic/partition, graceful Connect stop/start and durable SQLite offset/state replay. No historical market correction, production latency, cross-partition ordering or exactly-once connector guarantee.",
+        "sink": {
+          "logical_duplicates": 0,
+          "next_offset": 11,
+          "offset_replays": 1,
+          "operations": {
+            "c": 2,
+            "d": 2,
+            "r": 3,
+            "t": 2,
+            "u": 2
+          },
+          "records": 11,
+          "wal_lsn_max": 26747296,
+          "wal_lsn_min": 26467664
+        },
+        "sink_only": 0,
+        "source_only": 0,
+        "status": "passed",
+        "topic_partitions": 1,
+        "validation": {
+          "committed_mutations_parity": true,
+          "connector_restart": true,
+          "delete_tombstones": true,
+          "final_source_sink_parity": true,
+          "initial_snapshot_parity": true,
+          "logical_replication_slot": true,
+          "no_resnapshot": true,
+          "offline_writes_recovered": true,
+          "offset_accounting": true,
+          "offset_replay_idempotent": true,
+          "rollback_not_captured": true,
+          "wal_provenance": true
+        }
+      },
+      "source_records": 11,
+      "spark_version": "3.5.5",
+      "sqlite_offset_replays": 3,
+      "state_differences": {
+        "clickhouse": 0,
+        "iceberg": 0,
+        "sqlite": 0
+      },
+      "status": "passed",
+      "validation": {
+        "batch_replay_idempotency": true,
+        "checkpoint_resume": true,
+        "clickhouse_duplicate_version_idempotency": true,
+        "clickhouse_versioned_state": true,
+        "delete_state_parity": true,
+        "iceberg_upsert_delete": true,
+        "offset_coverage": true,
+        "partial_sink_failure_observed": true,
+        "real_cdc_source": true,
+        "source_sqlite_iceberg_clickhouse_parity": true,
+        "strict_event_normalization": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46564831093",
+      "workflow_run_id": 46564831093,
+      "source_commit": "c367468d6d142610bb854bf00d565d451711836c",
+      "fixture_tests": 4
+    }
+  ],
+  "observability_runs": [
+    {
+      "completed_at": "2026-12-01T03:19:13.633473+00:00",
+      "duplicates": 0,
+      "engine": "OpenLineage / Parquet quality observability",
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "incidents": {
+        "duplicate_key": {
+          "expected_rule": "unique_key",
+          "failed_rules": [
+            "unique_key"
+          ],
+          "prior_release_preserved": true
+        },
+        "nonpositive_quantity": {
+          "expected_rule": "positive_decimal",
+          "failed_rules": [
+            "positive_decimal"
+          ],
+          "prior_release_preserved": true
+        },
+        "null_quantity": {
+          "expected_rule": "non_null",
+          "failed_rules": [
+            "non_null"
+          ],
+          "prior_release_preserved": true
+        },
+        "outside_utc_partition": {
+          "expected_rule": "utc_partition",
+          "failed_rules": [
+            "timestamp_consistency",
+            "utc_partition"
+          ],
+          "prior_release_preserved": true
+        },
+        "schema_drift": {
+          "expected_rule": "schema_contract",
+          "failed_rules": [
+            "schema_contract"
+          ],
+          "prior_release_preserved": true
+        },
+        "wrong_source_hash": {
+          "expected_rule": "source_identity",
+          "failed_rules": [
+            "source_identity"
+          ],
+          "prior_release_preserved": true
+        }
+      },
+      "input_rows": 1299165,
+      "lineage": {
+        "complete": 4,
+        "edges": [
+          {
+            "input": "bronze.archive",
+            "job": "normalize",
+            "output": "silver.parquet"
+          },
+          {
+            "input": "quality.report",
+            "job": "publish",
+            "output": "validated.release"
+          },
+          {
+            "input": "silver.parquet",
+            "job": "profile",
+            "output": "quality.report"
+          },
+          {
+            "input": "source.archive",
+            "job": "ingest",
+            "output": "bronze.archive"
+          }
+        ],
+        "events": 20,
+        "failed": 6,
+        "runs": [
+          {
+            "completed_at": "2026-12-01T03:18:38.532802+00:00",
+            "inputs": [
+              "source.archive"
+            ],
+            "job": "ingest",
+            "outputs": [
+              "bronze.archive"
+            ],
+            "run_id": "08432872-6e81-4768-a1b8-c76b86b21201",
+            "started_at": "2026-12-01T03:18:36.444635+00:00",
+            "status": "COMPLETE"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:09.463798+00:00",
+            "inputs": [
+              "bronze.archive"
+            ],
+            "job": "normalize",
+            "outputs": [
+              "silver.parquet"
+            ],
+            "run_id": "2ea7892e-9893-4f92-a4b7-0a27e679d521",
+            "started_at": "2026-12-01T03:18:38.535902+00:00",
+            "status": "COMPLETE"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.074587+00:00",
+            "inputs": [
+              "silver.parquet"
+            ],
+            "job": "profile",
+            "outputs": [
+              "quality.report"
+            ],
+            "run_id": "530d94ad-f5f7-4f6e-88b8-20c561bbed85",
+            "started_at": "2026-12-01T03:19:09.467545+00:00",
+            "status": "COMPLETE"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.080554+00:00",
+            "inputs": [
+              "quality.report"
+            ],
+            "job": "publish",
+            "outputs": [
+              "validated.release"
+            ],
+            "run_id": "a01e486a-99aa-47a2-949d-dad242df53b2",
+            "started_at": "2026-12-01T03:19:13.077616+00:00",
+            "status": "COMPLETE"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.092781+00:00",
+            "inputs": [
+              "fixture.schema_drift"
+            ],
+            "job": "fault.schema_drift",
+            "outputs": [],
+            "run_id": "5fac8405-e035-4381-a0ec-834e1bedb6bc",
+            "started_at": "2026-12-01T03:19:13.090244+00:00",
+            "status": "FAIL"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.100400+00:00",
+            "inputs": [
+              "fixture.null_quantity"
+            ],
+            "job": "fault.null_quantity",
+            "outputs": [],
+            "run_id": "1fb10d2a-9c14-487f-a54d-121d91a9cddb",
+            "started_at": "2026-12-01T03:19:13.095775+00:00",
+            "status": "FAIL"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.108013+00:00",
+            "inputs": [
+              "fixture.duplicate_key"
+            ],
+            "job": "fault.duplicate_key",
+            "outputs": [],
+            "run_id": "7d9209c4-59f1-420a-95ab-bd9f80eba7a9",
+            "started_at": "2026-12-01T03:19:13.103292+00:00",
+            "status": "FAIL"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.116494+00:00",
+            "inputs": [
+              "fixture.nonpositive_quantity"
+            ],
+            "job": "fault.nonpositive_quantity",
+            "outputs": [],
+            "run_id": "7014fd56-8ede-4149-b886-7fbbca3e1ddd",
+            "started_at": "2026-12-01T03:19:13.111712+00:00",
+            "status": "FAIL"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.123998+00:00",
+            "inputs": [
+              "fixture.wrong_source_hash"
+            ],
+            "job": "fault.wrong_source_hash",
+            "outputs": [],
+            "run_id": "dcf387db-eab3-4eea-95dc-ce1cbb5f8ddd",
+            "started_at": "2026-12-01T03:19:13.119366+00:00",
+            "status": "FAIL"
+          },
+          {
+            "completed_at": "2026-12-01T03:19:13.131605+00:00",
+            "inputs": [
+              "fixture.outside_utc_partition"
+            ],
+            "job": "fault.outside_utc_partition",
+            "outputs": [],
+            "run_id": "f91a60f8-441f-4973-89c4-25ff74756d55",
+            "started_at": "2026-12-01T03:19:13.126892+00:00",
+            "status": "FAIL"
+          }
+        ]
+      },
+      "mode": "historical_batch",
+      "openlineage_version": "1.55.0",
+      "output_rows": 1299165,
+      "profile": {
+        "checks": {
+          "non_null": true,
+          "positive_decimal": true,
+          "row_accounting": true,
+          "schema_contract": true,
+          "source_identity": true,
+          "timestamp_consistency": true,
+          "trade_id_order": true,
+          "unique_key": true,
+          "utc_partition": true
+        },
+        "decimal_ranges": {
+          "price": [
+            "94392.000000000000000000",
+            "97839.500000000000000000"
+          ],
+          "quantity": [
+            "0.000010000000000000",
+            "18.890420000000000000"
+          ]
+        },
+        "distinct_keys": 1299165,
+        "end_of_day_gap_us": 320340,
+        "event_time_us_max": 1735862399679660,
+        "event_time_us_min": 1735776000113701,
+        "null_counts": {
+          "agg_trade_id": 0,
+          "archive_sha256": 0,
+          "best_price_match": 0,
+          "buyer_is_maker": 0,
+          "event_date": 0,
+          "event_time": 0,
+          "event_time_us": 0,
+          "first_trade_id": 0,
+          "ingested_at": 0,
+          "last_trade_id": 0,
+          "market_type": 0,
+          "price": 0,
+          "quantity": 0,
+          "run_id": 0,
+          "symbol": 0,
+          "venue": 0
+        },
+        "rows": 1299165,
+        "schema_fields": [
+          [
+            "venue",
+            "string"
+          ],
+          [
+            "market_type",
+            "string"
+          ],
+          [
+            "symbol",
+            "string"
+          ],
+          [
+            "agg_trade_id",
+            "int64"
+          ],
+          [
+            "price",
+            "decimal128(38, 18)"
+          ],
+          [
+            "quantity",
+            "decimal128(38, 18)"
+          ],
+          [
+            "first_trade_id",
+            "int64"
+          ],
+          [
+            "last_trade_id",
+            "int64"
+          ],
+          [
+            "event_time_us",
+            "int64"
+          ],
+          [
+            "event_time",
+            "timestamp[us, tz=UTC]"
+          ],
+          [
+            "event_date",
+            "date32[day]"
+          ],
+          [
+            "buyer_is_maker",
+            "bool"
+          ],
+          [
+            "best_price_match",
+            "bool"
+          ],
+          [
+            "archive_sha256",
+            "string"
+          ],
+          [
+            "ingested_at",
+            "timestamp[us, tz=UTC]"
+          ],
+          [
+            "run_id",
+            "string"
+          ]
+        ],
+        "schema_sha256": "b48739237c7c2dee02d9b50ca5cdcb0a2b584af6d0e557bf48cd480da589601c",
+        "seconds": 3.566322,
+        "violations": {
+          "nonpositive": 0,
+          "outside_day": 0,
+          "source_mismatch": 0,
+          "timestamp_mismatch": 0,
+          "trade_id_invalid": 0
+        }
+      },
+      "rejected_rows": 0,
+      "run_id": "c3fbf85131fd42d18d0eee92a157b001",
+      "schema_version": 1,
+      "scope": "Actual runtime OpenLineage SDK events from instrumented Python ingestion, Silver normalization, independent bounded Parquet scan and local quality release. Six isolated synthetic fault profiles. Historical event-time coverage is not live freshness; no automatic Airflow/Spark/dbt instrumentation, Marquez, production monitoring or cross-system atomicity.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46567518242",
+      "workflow_run_id": 46567518242,
+      "source_commit": "fecc0e38bfd648dfe2dc46d1228834f422a2d370",
+      "fixture_tests": 6
+    }
+  ],
+  "storage_benchmark_runs": [
+    {
+      "completed_at": "2026-12-01T03:54:51.731272+00:00",
+      "duplicates": 0,
+      "engine": "PyArrow Parquet storage and scan benchmark",
+      "environment": {
+        "logical_cpus": 4,
+        "process_peak_rss_kib": 556316,
+        "pyarrow_version": "19.0.1",
+        "python_version": "3.11.18"
+      },
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "input_rows": 1299165,
+      "mode": "historical_batch",
+      "projection": [
+        "agg_trade_id",
+        "event_time_us",
+        "price",
+        "quantity"
+      ],
+      "random_seed": 42,
+      "rejected_rows": 0,
+      "run_id": "1a43ccbfd0044133a633460d6786b954",
+      "scales": [
+        {
+          "exact_payload_parity": true,
+          "layouts": [
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 1,
+              "eligible_rows": 16384,
+              "file_bytes": 1840965,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.012680012000004126,
+                  "median_wall_seconds": 0.0055649340000059055,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.012989430999994056,
+                      "wall_seconds": 0.005893180999990477
+                    },
+                    {
+                      "cpu_seconds": 0.012381114999996612,
+                      "wall_seconds": 0.005401107000011507
+                    },
+                    {
+                      "cpu_seconds": 0.012680012000004126,
+                      "wall_seconds": 0.0055649340000059055
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.002650181999996448,
+                  "median_wall_seconds": 0.002588621999990437,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.0027637110000000575,
+                      "wall_seconds": 0.00268955099998891
+                    },
+                    {
+                      "cpu_seconds": 0.002650181999996448,
+                      "wall_seconds": 0.002588621999990437
+                    },
+                    {
+                      "cpu_seconds": 0.0025018729999999323,
+                      "wall_seconds": 0.0024431899999939333
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 7,
+              "write": {
+                "cpu_seconds": 0.02372535299999612,
+                "wall_seconds": 0.023725696999989054
+              }
+            },
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 1,
+              "eligible_rows": 100000,
+              "file_bytes": 1775185,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.008540611000000808,
+                  "median_wall_seconds": 0.00848273600000482,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.008540611000000808,
+                      "wall_seconds": 0.00848273600000482
+                    },
+                    {
+                      "cpu_seconds": 0.00958743700000042,
+                      "wall_seconds": 0.00953594599999974
+                    },
+                    {
+                      "cpu_seconds": 0.008395149000001823,
+                      "wall_seconds": 0.008344787999988057
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.008717841999995812,
+                  "median_wall_seconds": 0.00865676099999746,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.012696765000001164,
+                      "wall_seconds": 0.012641784999999572
+                    },
+                    {
+                      "cpu_seconds": 0.00854686400000304,
+                      "wall_seconds": 0.008494087000002537
+                    },
+                    {
+                      "cpu_seconds": 0.008717841999995812,
+                      "wall_seconds": 0.00865676099999746
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 1,
+              "write": {
+                "cpu_seconds": 0.024415000999994163,
+                "wall_seconds": 0.02441248099999882
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 1,
+              "eligible_rows": 16384,
+              "file_bytes": 1251382,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.012226484999999343,
+                  "median_wall_seconds": 0.00533567800000867,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.012226484999999343,
+                      "wall_seconds": 0.005343194999994694
+                    },
+                    {
+                      "cpu_seconds": 0.012120257000006518,
+                      "wall_seconds": 0.00480017499999974
+                    },
+                    {
+                      "cpu_seconds": 0.013641180000000475,
+                      "wall_seconds": 0.00533567800000867
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.002501340999998547,
+                  "median_wall_seconds": 0.002450934000009397,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.0024977640000045653,
+                      "wall_seconds": 0.00243210899999724
+                    },
+                    {
+                      "cpu_seconds": 0.0026026909999998793,
+                      "wall_seconds": 0.002546902999995382
+                    },
+                    {
+                      "cpu_seconds": 0.002501340999998547,
+                      "wall_seconds": 0.002450934000009397
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 7,
+              "write": {
+                "cpu_seconds": 0.0268046059999989,
+                "wall_seconds": 0.026812619999986964
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 1,
+              "eligible_rows": 100000,
+              "file_bytes": 1175895,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.008893780000001072,
+                  "median_wall_seconds": 0.008850222999996049,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.008893780000001072,
+                      "wall_seconds": 0.008850222999996049
+                    },
+                    {
+                      "cpu_seconds": 0.008788684999998964,
+                      "wall_seconds": 0.00873911600000099
+                    },
+                    {
+                      "cpu_seconds": 0.009346256000000608,
+                      "wall_seconds": 0.009298311999998532
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.00927487199999888,
+                  "median_wall_seconds": 0.009226856000012162,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.00927487199999888,
+                      "wall_seconds": 0.009226856000012162
+                    },
+                    {
+                      "cpu_seconds": 0.009620437999998899,
+                      "wall_seconds": 0.009564929999996252
+                    },
+                    {
+                      "cpu_seconds": 0.008546973999997931,
+                      "wall_seconds": 0.00846251800000175
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 1,
+              "write": {
+                "cpu_seconds": 0.02529396300000286,
+                "wall_seconds": 0.025291715000008708
+              }
+            }
+          ],
+          "predicate": {
+            "lower_us": 1735778412057433,
+            "result_rows": 5007,
+            "upper_exclusive_us": 1735778650316828
+          },
+          "rows": 100000
+        },
+        {
+          "exact_payload_parity": true,
+          "layouts": [
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 2,
+              "eligible_rows": 32768,
+              "file_bytes": 9167287,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.06406468699999834,
+                  "median_wall_seconds": 0.01928684400000691,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.06558396399999822,
+                      "wall_seconds": 0.02038548000000162
+                    },
+                    {
+                      "cpu_seconds": 0.06400542899999806,
+                      "wall_seconds": 0.018711337999988586
+                    },
+                    {
+                      "cpu_seconds": 0.06406468699999834,
+                      "wall_seconds": 0.01928684400000691
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.00491744400000016,
+                  "median_wall_seconds": 0.0035431259999967324,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.006332118000003106,
+                      "wall_seconds": 0.004278491999997414
+                    },
+                    {
+                      "cpu_seconds": 0.00491744400000016,
+                      "wall_seconds": 0.0035431259999967324
+                    },
+                    {
+                      "cpu_seconds": 0.004853777000001003,
+                      "wall_seconds": 0.003525213000003191
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 31,
+              "write": {
+                "cpu_seconds": 0.11968922000000504,
+                "wall_seconds": 0.11970424300000104
+              }
+            },
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 2,
+              "eligible_rows": 262144,
+              "file_bytes": 8793500,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.057133400000005,
+                  "median_wall_seconds": 0.017890310999987946,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.057133400000005,
+                      "wall_seconds": 0.017890310999987946
+                    },
+                    {
+                      "cpu_seconds": 0.05716130500000105,
+                      "wall_seconds": 0.01790549099999339
+                    },
+                    {
+                      "cpu_seconds": 0.056563645000004215,
+                      "wall_seconds": 0.01767530399999373
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.021043974000001242,
+                  "median_wall_seconds": 0.011776256000004537,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.021043974000001242,
+                      "wall_seconds": 0.011776256000004537
+                    },
+                    {
+                      "cpu_seconds": 0.020786936000000367,
+                      "wall_seconds": 0.011576923999996325
+                    },
+                    {
+                      "cpu_seconds": 0.03171457499999519,
+                      "wall_seconds": 0.017126998999998477
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 4,
+              "write": {
+                "cpu_seconds": 0.13146651699999978,
+                "wall_seconds": 0.1314862099999914
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 2,
+              "eligible_rows": 32768,
+              "file_bytes": 6142913,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.06024938200000207,
+                  "median_wall_seconds": 0.018169885999995472,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.06062998099999817,
+                      "wall_seconds": 0.018169885999995472
+                    },
+                    {
+                      "cpu_seconds": 0.05520940599999591,
+                      "wall_seconds": 0.01944401900000514
+                    },
+                    {
+                      "cpu_seconds": 0.06024938200000207,
+                      "wall_seconds": 0.017970378999990544
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.006128056000001436,
+                  "median_wall_seconds": 0.004122180000010189,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.006128056000001436,
+                      "wall_seconds": 0.004122180000010189
+                    },
+                    {
+                      "cpu_seconds": 0.005907152999995446,
+                      "wall_seconds": 0.003945900999994478
+                    },
+                    {
+                      "cpu_seconds": 0.006185672999997394,
+                      "wall_seconds": 0.004202731000006565
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 31,
+              "write": {
+                "cpu_seconds": 0.14495591200000035,
+                "wall_seconds": 0.14499707499999204
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 2,
+              "eligible_rows": 262144,
+              "file_bytes": 5907265,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.05499895400000554,
+                  "median_wall_seconds": 0.017224647000006144,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.05499895400000554,
+                      "wall_seconds": 0.016864022999996564
+                    },
+                    {
+                      "cpu_seconds": 0.055228591000002325,
+                      "wall_seconds": 0.017224647000006144
+                    },
+                    {
+                      "cpu_seconds": 0.0539961610000006,
+                      "wall_seconds": 0.017360842000002208
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.021202200999994147,
+                  "median_wall_seconds": 0.011706563000004166,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.025452809999997328,
+                      "wall_seconds": 0.014977966000003562
+                    },
+                    {
+                      "cpu_seconds": 0.021202200999994147,
+                      "wall_seconds": 0.011626035999995565
+                    },
+                    {
+                      "cpu_seconds": 0.021174830999996175,
+                      "wall_seconds": 0.011706563000004166
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 4,
+              "write": {
+                "cpu_seconds": 0.14233462700000388,
+                "wall_seconds": 0.14233410599999274
+              }
+            }
+          ],
+          "predicate": {
+            "lower_us": 1735797226536655,
+            "result_rows": 25001,
+            "upper_exclusive_us": 1735800160224407
+          },
+          "rows": 500000
+        },
+        {
+          "exact_payload_parity": true,
+          "layouts": [
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 5,
+              "eligible_rows": 81920,
+              "file_bytes": 23792596,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.16507182300000522,
+                  "median_wall_seconds": 0.047249437000004946,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.16507182300000522,
+                      "wall_seconds": 0.050915008000004036
+                    },
+                    {
+                      "cpu_seconds": 0.16333235499999432,
+                      "wall_seconds": 0.04710985699999526
+                    },
+                    {
+                      "cpu_seconds": 0.16571983800000112,
+                      "wall_seconds": 0.047249437000004946
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.014048049000003004,
+                  "median_wall_seconds": 0.00735335400000281,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.012705130999997039,
+                      "wall_seconds": 0.007168569000000957
+                    },
+                    {
+                      "cpu_seconds": 0.01454077700000056,
+                      "wall_seconds": 0.007480110999992462
+                    },
+                    {
+                      "cpu_seconds": 0.014048049000003004,
+                      "wall_seconds": 0.00735335400000281
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 80,
+              "write": {
+                "cpu_seconds": 0.2745225319999989,
+                "wall_seconds": 0.27452957900000285
+              }
+            },
+            {
+              "codec": "snappy",
+              "eligible_row_groups": 2,
+              "eligible_rows": 262144,
+              "file_bytes": 22570864,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.138110128000001,
+                  "median_wall_seconds": 0.04316390500000011,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.13864761099999612,
+                      "wall_seconds": 0.043507907999995155
+                    },
+                    {
+                      "cpu_seconds": 0.1367936250000028,
+                      "wall_seconds": 0.04316390500000011
+                    },
+                    {
+                      "cpu_seconds": 0.138110128000001,
+                      "wall_seconds": 0.043106797999996616
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.021500267000000406,
+                  "median_wall_seconds": 0.012328238999998575,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.021500267000000406,
+                      "wall_seconds": 0.012328238999998575
+                    },
+                    {
+                      "cpu_seconds": 0.021878383999997197,
+                      "wall_seconds": 0.01287714600000811
+                    },
+                    {
+                      "cpu_seconds": 0.02100926100000322,
+                      "wall_seconds": 0.012106294000005846
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 10,
+              "write": {
+                "cpu_seconds": 0.29936571000000356,
+                "wall_seconds": 0.2993782669999945
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 5,
+              "eligible_rows": 81920,
+              "file_bytes": 16097453,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.15484262500000057,
+                  "median_wall_seconds": 0.04434086599999887,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.15446144300000242,
+                      "wall_seconds": 0.04438454200000308
+                    },
+                    {
+                      "cpu_seconds": 0.15484262500000057,
+                      "wall_seconds": 0.04434086599999887
+                    },
+                    {
+                      "cpu_seconds": 0.15511118199999885,
+                      "wall_seconds": 0.043698695999992765
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.013708153999999695,
+                  "median_wall_seconds": 0.007173116000004143,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.013602005999999278,
+                      "wall_seconds": 0.007043465000009519
+                    },
+                    {
+                      "cpu_seconds": 0.013845500999998706,
+                      "wall_seconds": 0.007173116000004143
+                    },
+                    {
+                      "cpu_seconds": 0.013708153999999695,
+                      "wall_seconds": 0.007177666000004024
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 16384,
+              "row_groups": 80,
+              "write": {
+                "cpu_seconds": 0.3439362499999987,
+                "wall_seconds": 0.34395221900000195
+              }
+            },
+            {
+              "codec": "zstd",
+              "eligible_row_groups": 2,
+              "eligible_rows": 262144,
+              "file_bytes": 15078296,
+              "queries": {
+                "post_filter": {
+                  "median_cpu_seconds": 0.13569361000000413,
+                  "median_wall_seconds": 0.04292594000000349,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.1449080420000044,
+                      "wall_seconds": 0.04728583499999672
+                    },
+                    {
+                      "cpu_seconds": 0.13391566300000335,
+                      "wall_seconds": 0.04253889499999275
+                    },
+                    {
+                      "cpu_seconds": 0.13569361000000413,
+                      "wall_seconds": 0.04292594000000349
+                    }
+                  ]
+                },
+                "predicate_pushdown": {
+                  "median_cpu_seconds": 0.021468427000002066,
+                  "median_wall_seconds": 0.01211109300000146,
+                  "trials": [
+                    {
+                      "cpu_seconds": 0.021468427000002066,
+                      "wall_seconds": 0.01211109300000146
+                    },
+                    {
+                      "cpu_seconds": 0.02185995899999682,
+                      "wall_seconds": 0.01237641000000167
+                    },
+                    {
+                      "cpu_seconds": 0.021426337999997713,
+                      "wall_seconds": 0.012073061999998913
+                    }
+                  ]
+                }
+              },
+              "row_group_size": 131072,
+              "row_groups": 10,
+              "write": {
+                "cpu_seconds": 0.3495856890000013,
+                "wall_seconds": 0.34960526300000083
+              }
+            }
+          ],
+          "predicate": {
+            "lower_us": 1735829174604300,
+            "result_rows": 64969,
+            "upper_exclusive_us": 1735830787974478
+          },
+          "rows": 1299165
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Single Linux runner, four-column projection sorted by event time and trade ID. Nested historical prefix scales, four codec/row-group layouts, exact ordered payload parity, same predicate result, one warm-up and three interleaved seeded trials. Warm/mixed OS cache, no cache flushing; row-group eligibility is a metadata estimate, not measured disk I/O. Process peak RSS is whole-process high water, not per-query memory. No cluster-scale or production latency claim.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "source_rows": 1299165,
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "trials_per_query": 3,
+      "warmups_per_query": 1,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46571815271",
+      "workflow_run_id": 46571815271,
+      "source_commit": "f57f69d31a20c311e2de460909856a33f8d4e65f"
+    }
+  ],
+  "governance_catalog": {
+    "schema_version": 1,
+    "source_run_id": "c3fbf85131fd42d18d0eee92a157b001",
+    "source_workflow_run_id": 46567518242,
+    "source_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "contract_version": "1.0.0",
+    "schema_sha256": "b48739237c7c2dee02d9b50ca5cdcb0a2b584af6d0e557bf48cd480da589601c",
+    "datasets": [
+      {
+        "name": "source.archive",
+        "layer": "Source",
+        "classification": "source_data",
+        "steward": "Source ingestion",
+        "retention": "Upstream managed",
+        "publication": "metadata_only",
+        "upstream": [],
+        "downstream": [
+          "bronze.archive"
+        ],
+        "observed_rows": null
+      },
+      {
+        "name": "bronze.archive",
+        "layer": "Bronze",
+        "classification": "source_data",
+        "steward": "Data engineering",
+        "retention": "Ephemeral lab workspace",
+        "publication": "metadata_only",
+        "upstream": [
+          "source.archive"
+        ],
+        "downstream": [
+          "silver.parquet"
+        ],
+        "observed_rows": null
+      },
+      {
+        "name": "silver.parquet",
+        "layer": "Silver",
+        "classification": "derived_data",
+        "steward": "Data engineering",
+        "retention": "Ephemeral lab workspace",
+        "publication": "metadata_only",
+        "upstream": [
+          "bronze.archive"
+        ],
+        "downstream": [
+          "quality.report"
+        ],
+        "observed_rows": 1299165
+      },
+      {
+        "name": "quality.report",
+        "layer": "Quality",
+        "classification": "publication_metadata",
+        "steward": "Data quality",
+        "retention": "Reviewed evidence snapshot",
+        "publication": "validated_metadata_only",
+        "upstream": [
+          "silver.parquet"
+        ],
+        "downstream": [
+          "validated.release"
+        ],
+        "observed_rows": null
+      },
+      {
+        "name": "validated.release",
+        "layer": "Release",
+        "classification": "publication_metadata",
+        "steward": "Release engineering",
+        "retention": "Reviewed evidence snapshot",
+        "publication": "validated_metadata_only",
+        "upstream": [
+          "quality.report"
+        ],
+        "downstream": [],
+        "observed_rows": null
+      }
+    ],
+    "edges": [
+      {
+        "input": "bronze.archive",
+        "job": "normalize",
+        "output": "silver.parquet"
+      },
+      {
+        "input": "quality.report",
+        "job": "publish",
+        "output": "validated.release"
+      },
+      {
+        "input": "silver.parquet",
+        "job": "profile",
+        "output": "quality.report"
+      },
+      {
+        "input": "source.archive",
+        "job": "ingest",
+        "output": "bronze.archive"
+      }
+    ],
+    "scope": "Derived metadata catalog from verified OpenLineage events and declared local policy. Steward labels and retention are design declarations, not organizational assignments or enforced IAM, retention or compliance controls."
+  },
+  "object_storage_runs": [
+    {
+      "completed_at": "2026-12-01T04:07:50.974849+00:00",
+      "duplicates": 0,
+      "engine": "Silo / S3 conditional object publication",
+      "fixture": {
+        "checksum_rejections": 1,
+        "new_generation": "e22ebe55afdeb56b22a7a6fa8cb2679bbf5785e27bfceae5d75f1115503741c5",
+        "new_manifest": "a868b175706248600f93e5510aa52fdc66f538d2de369bab03a9739e0459a8fe",
+        "new_rows": 1,
+        "old_generation": "e4a2927b71d6efa85dfbaa4b2b03f5d99207b075d2a59a4f886953b53eac74ea",
+        "old_manifest": "580e007552ca11c614cbe7c451638729e153796c629e551860a491fac835460b",
+        "old_rows": 1,
+        "stale_writer_conflicts": 1
+      },
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "input_rows": 1299165,
+      "manifest_sha256": "50cf68e40fdf25fa045afb50b5a9e4f051c0c704d1761f0ce81027db5c7e143e",
+      "mode": "historical_batch",
+      "objects": {
+        "bronze": {
+          "bytes": 19186271,
+          "created": true,
+          "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+        },
+        "silver": {
+          "bytes": 26848474,
+          "created": true,
+          "sha256": "c33c23fb25aa4d9985d81904f48e0eb2f04478cc0ec1620350dd933a5d6b3201"
+        }
+      },
+      "output_rows": 1299165,
+      "rejected_rows": 0,
+      "run_id": "d6841a7b3f0645c68977ec18114e3700",
+      "schema_version": 1,
+      "scope": "Disposable single-node Silo (maintained MinIO fork) using actual S3 API conditional PUTs and SHA-256 verified round trips. Historical Bronze/Silver bytes are unchanged; correction, stale writer and corruption are isolated synthetic fixtures. Content-addressed objects and one conditional manifest pointer only; no AWS deployment, bucket policy immutability, multi-object atomicity, distributed durability or production SLA.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "source_date": "2025-01-02",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "validation": {
+        "checksum_failure_blocked": true,
+        "corrected_generation": true,
+        "historical_roundtrip": true,
+        "immutable_retry": true,
+        "initial_pointer": true,
+        "interrupted_publication_preserved": true,
+        "pointer_retry_idempotent": true,
+        "prior_generation_readable": true,
+        "stale_writer_blocked": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
+      "workflow_run_id": 46573385412,
+      "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389"
+    }
+  ],
+  "release_index": {
+    "schema_version": 1,
+    "target_version": "2.0.0",
+    "stage": "candidate",
+    "capabilities": [
+      {
+        "id": "ingestion",
+        "name": "Ingestion & canonical Silver",
+        "domain": "Historical data",
+        "report_key": "etl",
+        "guide": "docs/V0.2_ETL.md",
+        "run_id": "manual__2025-01-02T00:00:00+00:00",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46392654808,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46392654808",
+        "source_commit": "36032acfa04994622462182bc6d4241bfd9b3a76",
+        "completed_at": "2026-11-30T09:40:57.841877+00:00"
+      },
+      {
+        "id": "spark",
+        "name": "Spark batch processing",
+        "domain": "Batch",
+        "report_key": "spark_runs",
+        "guide": "docs/V0.3_SPARK.md",
+        "run_id": "020dc9b3b0f543398544b8fb5b740ea3",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46395659730,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730",
+        "source_commit": "c5073bd8c0f1d26f0327eb3a1fe6a7a7a4ae2647",
+        "completed_at": "2026-11-30T10:01:10.641843+00:00"
+      },
+      {
+        "id": "streaming",
+        "name": "Kafka replay & checkpoint recovery",
+        "domain": "Streaming",
+        "report_key": "stream_runs",
+        "guide": "docs/V0.4_STREAMING.md",
+        "run_id": "dee3a8babc0044f9add064c2afc0d1fb",
+        "mode": "historical_replay",
+        "status": "passed",
+        "workflow_run_id": 46398536569,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569",
+        "source_commit": "38f10805033ff90a2fcec5a7dd45694ddf239e25",
+        "completed_at": "2026-11-30T10:18:41.612576+00:00"
+      },
+      {
+        "id": "warehouse",
+        "name": "ClickHouse & dbt models",
+        "domain": "Warehouse",
+        "report_key": "warehouse_runs",
+        "guide": "docs/V0.5_WAREHOUSE.md",
+        "run_id": "b5e23a8f530248188dd6f8c541a77fed",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46401660291,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291",
+        "source_commit": "950f5ab1fb9aad0f0736afdab13c909fe8171493",
+        "completed_at": "2026-11-30T10:39:04.555049+00:00"
+      },
+      {
+        "id": "iceberg",
+        "name": "Iceberg snapshot lifecycle",
+        "domain": "Lakehouse",
+        "report_key": "iceberg_runs",
+        "guide": "docs/V0.6_ICEBERG.md",
+        "run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46403398430,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430",
+        "source_commit": "d357860f53be07aacc9665e6aa52ed5f00689aa7",
+        "completed_at": "2026-11-30T10:50:48.793238+00:00"
+      },
+      {
+        "id": "orchestration",
+        "name": "Integrated Airflow reliability",
+        "domain": "Orchestration",
+        "report_key": "reliability_runs",
+        "guide": "docs/V0.7_RELIABILITY.md",
+        "run_id": "50c8cdd5871d4c5cabb38969d53e3541",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46406302553,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553",
+        "source_commit": "639ff1700b1956adaab60b06da497cb51b95b013",
+        "completed_at": "2026-11-30T11:15:17.211074+00:00"
+      },
+      {
+        "id": "backfill",
+        "name": "Multi-partition backfill",
+        "domain": "Warehouse",
+        "report_key": "backfill_runs",
+        "guide": "docs/V1.1_BACKFILL.md",
+        "run_id": "bab6b0f4af4e442e85d80d266e2e4e03",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46465172355,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46465172355",
+        "source_commit": "ddfbdfa7ffc53d4eb5a77d0610ec04366bda84bf",
+        "completed_at": "2026-11-30T16:48:04.889062+00:00"
+      },
+      {
+        "id": "cdc",
+        "name": "PostgreSQL WAL capture",
+        "domain": "CDC",
+        "report_key": "cdc_runs",
+        "guide": "docs/V1.2_CDC.md",
+        "run_id": "1273a9960a36413e8d2cadd9d41ebda4",
+        "mode": "synthetic_cdc",
+        "status": "passed",
+        "workflow_run_id": 46479323580,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46479323580",
+        "source_commit": "7da32a0f8ae7f45fbe41f5504263736498634544",
+        "completed_at": "2026-11-30T18:01:37.070716+00:00"
+      },
+      {
+        "id": "cdc_downstream",
+        "name": "CDC downstream materialization",
+        "domain": "CDC",
+        "report_key": "cdc_downstream_runs",
+        "guide": "docs/V1.2.1_CDC_DOWNSTREAM.md",
+        "run_id": "ce8a0be5c726431b9ca84e38ac8e77d9",
+        "mode": "synthetic_cdc_downstream",
+        "status": "passed",
+        "workflow_run_id": 46564831093,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46564831093",
+        "source_commit": "c367468d6d142610bb854bf00d565d451711836c",
+        "completed_at": "2026-12-01T02:59:24.806332+00:00"
+      },
+      {
+        "id": "observability",
+        "name": "Runtime lineage & independent quality",
+        "domain": "Observability",
+        "report_key": "observability_runs",
+        "guide": "docs/V1.3_OBSERVABILITY.md",
+        "run_id": "c3fbf85131fd42d18d0eee92a157b001",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46567518242,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46567518242",
+        "source_commit": "fecc0e38bfd648dfe2dc46d1228834f422a2d370",
+        "completed_at": "2026-12-01T03:19:13.633473+00:00"
+      },
+      {
+        "id": "storage_benchmark",
+        "name": "Controlled Parquet benchmark",
+        "domain": "Performance",
+        "report_key": "storage_benchmark_runs",
+        "guide": "docs/V1.4_PERFORMANCE.md",
+        "run_id": "1a43ccbfd0044133a633460d6786b954",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46571815271,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46571815271",
+        "source_commit": "f57f69d31a20c311e2de460909856a33f8d4e65f",
+        "completed_at": "2026-12-01T03:54:51.731272+00:00"
+      },
+      {
+        "id": "object_storage",
+        "name": "S3 conditional object publication",
+        "domain": "Object storage",
+        "report_key": "object_storage_runs",
+        "guide": "docs/V1.5_OBJECT_STORAGE.md",
+        "run_id": "d6841a7b3f0645c68977ec18114e3700",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46573385412,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
+        "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389",
+        "completed_at": "2026-12-01T04:07:50.974849+00:00"
+      }
+    ],
+    "governance": {
+      "source_run_id": "c3fbf85131fd42d18d0eee92a157b001",
+      "datasets": 5,
+      "edges": 4,
+      "guide": "docs/V1.6_GOVERNANCE.md"
+    },
+    "scope": "A candidate index of reviewed experiments, not a service-health dashboard, published version tag or verified deployment."
+  }
+}

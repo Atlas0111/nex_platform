@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "dataset": "silver.parquet",
+  "primary_key": [
+    "venue",
+    "market_type",
+    "symbol",
+    "agg_trade_id"
+  ],
+  "fields": [
+    {
+      "name": "venue",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "market_type",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "symbol",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "agg_trade_id",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "price",
+      "type": "decimal128(38, 18)",
+      "nullable": false
+    },
+    {
+      "name": "quantity",
+      "type": "decimal128(38, 18)",
+      "nullable": false
+    },
+    {
+      "name": "first_trade_id",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "last_trade_id",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "event_time_us",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "event_time",
+      "type": "timestamp[us, tz=UTC]",
+      "nullable": false
+    },
+    {
+      "name": "event_date",
+      "type": "date32[day]",
+      "nullable": false
+    },
+    {
+      "name": "buyer_is_maker",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "best_price_match",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "archive_sha256",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "ingested_at",
+      "type": "timestamp[us, tz=UTC]",
+      "nullable": false
+    },
+    {
+      "name": "run_id",
+      "type": "string",
+      "nullable": false
+    }
+  ],
+  "timestamp_unit": "microseconds",
+  "timezone": "UTC"
+}

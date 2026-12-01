@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46406302553,
+    "name": "Integrated reliability and release gate",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "639ff1700b1956adaab60b06da497cb51b95b013",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T11:07:14Z",
+    "updated_at": "2026-11-30T11:15:22Z"
+  },
+  "jobs": [
+    {
+      "id": 141805431014,
+      "name": "reliability",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T11:07:17Z",
+      "completed_at": "2026-11-30T11:15:21Z"
+    }
+  ],
+  "report": {
+    "checks": [
+      {
+        "rule": "silver_accounting",
+        "status": "passed"
+      },
+      {
+        "rule": "silver_contract",
+        "status": "passed"
+      },
+      {
+        "rule": "required_engines",
+        "status": "passed"
+      },
+      {
+        "rule": "spark_source_identity",
+        "status": "passed"
+      },
+      {
+        "rule": "stream_source_identity",
+        "status": "passed"
+      },
+      {
+        "rule": "warehouse_source_identity",
+        "status": "passed"
+      },
+      {
+        "rule": "iceberg_source_identity",
+        "status": "passed"
+      },
+      {
+        "rule": "spark_exact_parity",
+        "status": "passed"
+      },
+      {
+        "rule": "warehouse_exact_gold",
+        "status": "passed"
+      },
+      {
+        "rule": "dbt_initial_results",
+        "status": "passed"
+      },
+      {
+        "rule": "dbt_incremental_results",
+        "status": "passed"
+      },
+      {
+        "rule": "warehouse_benchmark_parity",
+        "status": "passed"
+      },
+      {
+        "rule": "iceberg_exact_parity",
+        "status": "passed"
+      },
+      {
+        "rule": "iceberg_snapshot_lineage",
+        "status": "passed"
+      },
+      {
+        "rule": "iceberg_file_accounting",
+        "status": "passed"
+      },
+      {
+        "rule": "stream_sample_accounting",
+        "status": "passed"
+      },
+      {
+        "rule": "stream_checkpoint_recovery",
+        "status": "passed"
+      },
+      {
+        "rule": "stream_offsets",
+        "status": "passed"
+      }
+    ],
+    "completed_at": "2026-11-30T11:15:17.211074+00:00",
+    "engine": "Airflow integrated reliability",
+    "engines": [
+      {
+        "mode": "historical_batch",
+        "name": "spark",
+        "rows": 1299165,
+        "run_id": "9fd87fd03e7047109f9524b27dc417b3",
+        "status": "passed"
+      },
+      {
+        "mode": "historical_replay",
+        "name": "stream",
+        "rows": 50000,
+        "run_id": "66a94e00218f456993b483f2eebb3612",
+        "status": "passed"
+      },
+      {
+        "mode": "historical_batch",
+        "name": "warehouse",
+        "rows": 1299165,
+        "run_id": "0434c8cd0ace43ec8166e8793bf63f03",
+        "status": "passed"
+      },
+      {
+        "mode": "historical_batch",
+        "name": "iceberg",
+        "rows": 1299165,
+        "run_id": "adaccc2898884161a15d3a392dcdd621",
+        "status": "passed"
+      }
+    ],
+    "faults": {
+      "backfill_bounds": true,
+      "cached_parquet_corruption_blocked": true,
+      "conflicting_duplicate_blocked": true,
+      "corrected_generation": true,
+      "corrupt_archive_blocked": true,
+      "exact_duplicate_collapse": true,
+      "interrupted_pointer_recovered": true,
+      "missing_archive_blocked": true,
+      "three_identical_reruns": true
+    },
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "input_rows": 1299165,
+    "mode": "historical_batch",
+    "output_rows": 1299165,
+    "run_id": "50c8cdd5871d4c5cabb38969d53e3541",
+    "schema_version": 1,
+    "scope": "One historical symbol/day, sequential Airflow tasks reuse verified Silver on local disk. Engine-specific parity reports checked against common source identity; streaming is a bounded sample. Fault scenarios use isolated synthetic archives. Not a distributed transaction or production SLA.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "task_seconds": {
+      "fault_lab": 0.037011,
+      "iceberg": 100.606736,
+      "silver": 56.51353,
+      "spark": 67.987234,
+      "stream": 33.015254,
+      "warehouse": 128.181638
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553",
+    "workflow_run_id": 46406302553,
+    "source_commit": "639ff1700b1956adaab60b06da497cb51b95b013",
+    "fixture_tests": 7
+  }
+}

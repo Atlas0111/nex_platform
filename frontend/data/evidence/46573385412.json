@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46573385412,
+    "name": "S3-compatible object storage and publication",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T04:06:51Z",
+    "updated_at": "2026-12-01T04:07:57Z"
+  },
+  "jobs": [
+    {
+      "id": 142389752042,
+      "name": "object-storage",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:06:54Z",
+      "completed_at": "2026-12-01T04:07:56Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T04:07:50.974849+00:00",
+    "duplicates": 0,
+    "engine": "Silo / S3 conditional object publication",
+    "fixture": {
+      "checksum_rejections": 1,
+      "new_generation": "e22ebe55afdeb56b22a7a6fa8cb2679bbf5785e27bfceae5d75f1115503741c5",
+      "new_manifest": "a868b175706248600f93e5510aa52fdc66f538d2de369bab03a9739e0459a8fe",
+      "new_rows": 1,
+      "old_generation": "e4a2927b71d6efa85dfbaa4b2b03f5d99207b075d2a59a4f886953b53eac74ea",
+      "old_manifest": "580e007552ca11c614cbe7c451638729e153796c629e551860a491fac835460b",
+      "old_rows": 1,
+      "stale_writer_conflicts": 1
+    },
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+    "input_rows": 1299165,
+    "manifest_sha256": "50cf68e40fdf25fa045afb50b5a9e4f051c0c704d1761f0ce81027db5c7e143e",
+    "mode": "historical_batch",
+    "objects": {
+      "bronze": {
+        "bytes": 19186271,
+        "created": true,
+        "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+      },
+      "silver": {
+        "bytes": 26848474,
+        "created": true,
+        "sha256": "c33c23fb25aa4d9985d81904f48e0eb2f04478cc0ec1620350dd933a5d6b3201"
+      }
+    },
+    "output_rows": 1299165,
+    "rejected_rows": 0,
+    "run_id": "d6841a7b3f0645c68977ec18114e3700",
+    "schema_version": 1,
+    "scope": "Disposable single-node Silo (maintained MinIO fork) using actual S3 API conditional PUTs and SHA-256 verified round trips. Historical Bronze/Silver bytes are unchanged; correction, stale writer and corruption are isolated synthetic fixtures. Content-addressed objects and one conditional manifest pointer only; no AWS deployment, bucket policy immutability, multi-object atomicity, distributed durability or production SLA.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "validation": {
+      "checksum_failure_blocked": true,
+      "corrected_generation": true,
+      "historical_roundtrip": true,
+      "immutable_retry": true,
+      "initial_pointer": true,
+      "interrupted_publication_preserved": true,
+      "pointer_retry_idempotent": true,
+      "prior_generation_readable": true,
+      "stale_writer_blocked": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
+    "workflow_run_id": 46573385412,
+    "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46392654808,
+    "name": "ETL and Airflow evidence",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "36032acfa04994622462182bc6d4241bfd9b3a76",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46392654808",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T09:39:50Z",
+    "updated_at": "2026-11-30T09:41:01Z"
+  },
+  "jobs": [
+    {
+      "id": 141758706928,
+      "name": "historical",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:39:53Z",
+      "completed_at": "2026-11-30T09:41:01Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-11-30T09:40:57.841877+00:00",
+    "duration_seconds": 34.357722,
+    "mode": "historical_batch",
+    "orchestrator": "airflow",
+    "partitions": [
+      {
+        "archive_bytes": 19186271,
+        "cache_hit": false,
+        "duplicates": 0,
+        "duration_seconds": 34.357722,
+        "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+        "input_rows": 1299165,
+        "output_rows": 1299165,
+        "parquet_bytes": 26848474,
+        "quality_rules": [
+          "sha256_verified",
+          "schema",
+          "utc_date",
+          "positive_decimal",
+          "trade_id_order",
+          "unique_key",
+          "row_accounting",
+          "parquet_row_count"
+        ],
+        "rejected_rows": 0,
+        "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+        "source_date": "2025-01-02",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "status": "passed",
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46392654808",
+    "workflow_run_id": 46392654808,
+    "source_commit": "36032acfa04994622462182bc6d4241bfd9b3a76",
+    "ci_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46391433468"
+  }
+}

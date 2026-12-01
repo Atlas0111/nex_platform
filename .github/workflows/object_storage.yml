@@ -1,0 +1,34 @@
+name: S3-compatible object storage and publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  object-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-object-storage.txt
+      - name: Start disposable object store
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "MINIO_ROOT_USER=nexus" >> "$GITHUB_ENV"
+          echo "MINIO_ROOT_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          docker run --rm -d --name nexus-minio -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=nexus -e MINIO_ROOT_PASSWORD="$PASS" docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329 server /data
+      - name: Execute actual S3 round trip and publication faults
+        run: python -m nexus.object_storage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v15-object-storage-evidence
+          path: data/evidence/object_storage.json
+          if-no-files-found: error
+      - name: Remove disposable object store
+        if: always()
+        run: docker rm -f nexus-minio || true

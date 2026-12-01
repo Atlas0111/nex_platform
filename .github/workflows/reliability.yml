@@ -1,0 +1,77 @@
+name: Integrated reliability and release gate
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+      AIRFLOW_HOME: ${{ github.workspace }}/data/airflow_integrated
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/orchestration/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      NEXUS_INTEGRATED_ROOT: ${{ github.workspace }}/data/integrated
+      NEXUS_PUBLIC_SNAPSHOT: ${{ github.workspace }}/frontend/data/snapshot.json
+      NEXUS_VENV_SPARK: ${{ github.workspace }}/data/venv-spark
+      NEXUS_VENV_WAREHOUSE: ${{ github.workspace }}/data/venv-warehouse
+      NEXUS_CH_USER: nexus
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Airflow and ETL
+        run: |
+          pip install "apache-airflow==2.11.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.11.txt"
+          pip install -r requirements-etl.txt
+          pip check
+      - name: Validate Airflow DAG imports
+        run: |
+          python -c 'from airflow.models import DagBag; b=DagBag(include_examples=False); assert not b.import_errors, b.import_errors; assert "integrated_reliability" in b.dags'
+      - name: Validate public evidence and fault fixtures
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m unittest discover -s tests -p test_reliability.py -v
+          python -m nexus.reliability
+      - uses: actions/setup-java@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Isolate Spark and warehouse dependencies
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m venv "$NEXUS_VENV_SPARK"
+          "$NEXUS_VENV_SPARK/bin/pip" install -r requirements-stream.txt
+          "$NEXUS_VENV_SPARK/bin/pip" check
+          python -m venv "$NEXUS_VENV_WAREHOUSE"
+          "$NEXUS_VENV_WAREHOUSE/bin/pip" install -r requirements-warehouse.txt
+          "$NEXUS_VENV_WAREHOUSE/bin/pip" check
+      - name: Start disposable services
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CH_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          docker run --rm -d --name nexus-kafka -p 127.0.0.1:9092:9092 -e KAFKA_HEAP_OPTS="-Xms256m -Xmx512m" apache/kafka:3.8.1
+          docker run --rm -d --name nexus-clickhouse -p 127.0.0.1:8123:8123 -e CLICKHOUSE_USER=nexus -e CLICKHOUSE_PASSWORD="$PASS" -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8
+      - name: Execute integrated Airflow DAG
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          airflow db migrate
+          airflow dags test integrated_reliability 2025-01-02
+          test -s data/integrated/evidence/integrated.json
+          python -c 'import json; s=json.load(open("data/integrated/evidence/integrated.json")); assert s["status"]=="passed"; print("NEXUS_RELIABILITY_EVIDENCE_BEGIN"); print(json.dumps(s,sort_keys=True)); print("NEXUS_RELIABILITY_EVIDENCE_END")'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: nexus-v07-reliability-evidence
+          path: data/integrated/evidence/integrated.json
+          if-no-files-found: error
+      - name: Stop disposable services
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: docker rm -f nexus-kafka nexus-clickhouse || true

@@ -1,0 +1,54 @@
+name: ClickHouse and dbt warehouse lab
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: Binance Spot symbol
+        required: true
+        default: BTCUSDT
+      source_date:
+        description: Complete UTC source date
+        required: true
+        default: '2025-01-02'
+permissions:
+  contents: read
+jobs:
+  warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      SOURCE_SYMBOL: ${{ inputs.symbol }}
+      SOURCE_DATE: ${{ inputs.source_date }}
+      NEXUS_CH_USER: nexus
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-warehouse.txt
+      - run: pip check
+      - name: Exact fixed-point oracle tests
+        run: python -m unittest discover -s tests -p test_warehouse_oracle.py -v
+      - name: Start isolated ClickHouse
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CH_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          docker run --rm -d --name nexus-clickhouse -p 127.0.0.1:8123:8123 -e CLICKHOUSE_USER=nexus -e CLICKHOUSE_PASSWORD="$PASS" -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8
+      - name: Warehouse integration fixture
+        if: github.event_name == 'pull_request'
+        run: python -m nexus.warehouse --fixture --evidence data/evidence/warehouse_fixture.json
+      - name: Historical warehouse and dbt incremental build
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m nexus.warehouse --symbol "$SOURCE_SYMBOL" --date "$SOURCE_DATE"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: nexus-v05-warehouse-evidence
+          path: data/evidence/warehouse.json
+          if-no-files-found: error
+      - name: Stop ClickHouse
+        if: always()
+        run: docker rm -f nexus-clickhouse || true

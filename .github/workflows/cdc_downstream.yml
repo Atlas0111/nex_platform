@@ -1,0 +1,48 @@
+name: CDC downstream Iceberg and ClickHouse
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  downstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      SPARK_LOCAL_IP: 127.0.0.1
+      NEXUS_CH_USER: nexus
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-cdc-downstream.txt
+      - run: pip check
+      - run: python -m unittest discover -s tests -p test_cdc_downstream.py -v
+      - name: Configure disposable credentials
+        run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CDC_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "NEXUS_CH_PASSWORD=$PASS" >> "$GITHUB_ENV"
+      - name: Start isolated services
+        run: |
+          docker compose -f infra/cdc/compose.yml up -d
+          docker run --rm -d --name nexus-cdc-warehouse -p 127.0.0.1:8123:8123 -e CLICKHOUSE_USER=nexus -e CLICKHOUSE_PASSWORD="$NEXUS_CH_PASSWORD" -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8.33.6
+      - name: Execute real CDC downstream and checkpoint recovery
+        run: python -m nexus.cdc_downstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v121-cdc-downstream-evidence
+          path: data/evidence/cdc_downstream.json
+          if-no-files-found: error
+      - name: Stop disposable services
+        if: always()
+        run: |
+          docker rm -f nexus-cdc-warehouse || true
+          docker compose -f infra/cdc/compose.yml down -v --remove-orphans

@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: stg_agg_trades
+    description: "Canonical fact projection with exact scale-36 quote notional."
+  - name: dim_market
+    description: "Distinct market identity; not a historical slowly changing dimension."
+    columns:
+      - name: symbol
+        data_tests: [not_null]
+  - name: mart_market_1m
+    description: "Observed UTC minute grain; absent minutes are not zero-filled."
+    columns:
+      - name: minute_us
+        data_tests: [not_null]
+      - name: symbol
+        data_tests:
+          - relationships:
+              to: ref('dim_market')
+              field: symbol
+  - name: mart_market_daily
+    description: "Daily OHLC and exact quantities derived from minute facts."
+    columns:
+      - name: event_date
+        data_tests: [not_null]

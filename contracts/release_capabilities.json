@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ingestion",
+    "name": "Ingestion & canonical Silver",
+    "domain": "Historical data",
+    "report_key": "etl",
+    "guide": "docs/V0.2_ETL.md"
+  },
+  {
+    "id": "spark",
+    "name": "Spark batch processing",
+    "domain": "Batch",
+    "report_key": "spark_runs",
+    "guide": "docs/V0.3_SPARK.md"
+  },
+  {
+    "id": "streaming",
+    "name": "Kafka replay & checkpoint recovery",
+    "domain": "Streaming",
+    "report_key": "stream_runs",
+    "guide": "docs/V0.4_STREAMING.md"
+  },
+  {
+    "id": "warehouse",
+    "name": "ClickHouse & dbt models",
+    "domain": "Warehouse",
+    "report_key": "warehouse_runs",
+    "guide": "docs/V0.5_WAREHOUSE.md"
+  },
+  {
+    "id": "iceberg",
+    "name": "Iceberg snapshot lifecycle",
+    "domain": "Lakehouse",
+    "report_key": "iceberg_runs",
+    "guide": "docs/V0.6_ICEBERG.md"
+  },
+  {
+    "id": "orchestration",
+    "name": "Integrated Airflow reliability",
+    "domain": "Orchestration",
+    "report_key": "reliability_runs",
+    "guide": "docs/V0.7_RELIABILITY.md"
+  },
+  {
+    "id": "backfill",
+    "name": "Multi-partition backfill",
+    "domain": "Warehouse",
+    "report_key": "backfill_runs",
+    "guide": "docs/V1.1_BACKFILL.md"
+  },
+  {
+    "id": "cdc",
+    "name": "PostgreSQL WAL capture",
+    "domain": "CDC",
+    "report_key": "cdc_runs",
+    "guide": "docs/V1.2_CDC.md"
+  },
+  {
+    "id": "cdc_downstream",
+    "name": "CDC downstream materialization",
+    "domain": "CDC",
+    "report_key": "cdc_downstream_runs",
+    "guide": "docs/V1.2.1_CDC_DOWNSTREAM.md"
+  },
+  {
+    "id": "observability",
+    "name": "Runtime lineage & independent quality",
+    "domain": "Observability",
+    "report_key": "observability_runs",
+    "guide": "docs/V1.3_OBSERVABILITY.md"
+  },
+  {
+    "id": "storage_benchmark",
+    "name": "Controlled Parquet benchmark",
+    "domain": "Performance",
+    "report_key": "storage_benchmark_runs",
+    "guide": "docs/V1.4_PERFORMANCE.md"
+  },
+  {
+    "id": "object_storage",
+    "name": "S3 conditional object publication",
+    "domain": "Object storage",
+    "report_key": "object_storage_runs",
+    "guide": "docs/V1.5_OBJECT_STORAGE.md"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "classification": [
+    "source_data",
+    "derived_data",
+    "publication_metadata"
+  ],
+  "datasets": [
+    {
+      "name": "source.archive",
+      "layer": "Source",
+      "classification": "source_data",
+      "steward": "Source ingestion",
+      "retention": "Upstream managed",
+      "publication": "metadata_only"
+    },
+    {
+      "name": "bronze.archive",
+      "layer": "Bronze",
+      "classification": "source_data",
+      "steward": "Data engineering",
+      "retention": "Ephemeral lab workspace",
+      "publication": "metadata_only"
+    },
+    {
+      "name": "silver.parquet",
+      "layer": "Silver",
+      "classification": "derived_data",
+      "steward": "Data engineering",
+      "retention": "Ephemeral lab workspace",
+      "publication": "metadata_only"
+    },
+    {
+      "name": "quality.report",
+      "layer": "Quality",
+      "classification": "publication_metadata",
+      "steward": "Data quality",
+      "retention": "Reviewed evidence snapshot",
+      "publication": "validated_metadata_only"
+    },
+    {
+      "name": "validated.release",
+      "layer": "Release",
+      "classification": "publication_metadata",
+      "steward": "Release engineering",
+      "retention": "Reviewed evidence snapshot",
+      "publication": "validated_metadata_only"
+    }
+  ]
+}

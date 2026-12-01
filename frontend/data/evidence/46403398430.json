@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46403398430,
+    "name": "Iceberg lakehouse and snapshot lab",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "d357860f53be07aacc9665e6aa52ed5f00689aa7",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T10:48:17Z",
+    "updated_at": "2026-11-30T10:50:54Z"
+  },
+  "jobs": [
+    {
+      "id": 141795387452,
+      "name": "iceberg",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T10:48:20Z",
+      "completed_at": "2026-11-30T10:50:54Z"
+    }
+  ],
+  "report": {
+    "appended_rows": 838441,
+    "catalog": "HadoopCatalog / local filesystem",
+    "compaction": {
+      "after": [
+        {
+          "bytes": 25464072,
+          "files": 24,
+          "rows": 1299165,
+          "spec_id": 1
+        }
+      ],
+      "before": [
+        {
+          "bytes": 13638725,
+          "files": 4,
+          "rows": 460724,
+          "spec_id": 0
+        },
+        {
+          "bytes": 15174003,
+          "files": 48,
+          "rows": 838441,
+          "spec_id": 1
+        }
+      ],
+      "procedure_results": [
+        {
+          "added_data_files_count": 24,
+          "failed_data_files_count": 0,
+          "rewritten_bytes_count": 28812728,
+          "rewritten_data_files_count": 52
+        }
+      ]
+    },
+    "completed_at": "2026-11-30T10:50:48.793238+00:00",
+    "engine": "Apache Iceberg / Spark",
+    "history": [
+      {
+        "is_current_ancestor": true,
+        "made_current_at": "2026-11-30T10:49:43.854000Z",
+        "snapshot_id": "3708109291322433272"
+      },
+      {
+        "is_current_ancestor": true,
+        "made_current_at": "2026-11-30T10:49:54.276000Z",
+        "snapshot_id": "7717469683698076851"
+      },
+      {
+        "is_current_ancestor": false,
+        "made_current_at": "2026-11-30T10:50:11.596000Z",
+        "snapshot_id": "5929620805030927356"
+      },
+      {
+        "is_current_ancestor": true,
+        "made_current_at": "2026-11-30T10:50:21.551000Z",
+        "snapshot_id": "7717469683698076851"
+      },
+      {
+        "is_current_ancestor": true,
+        "made_current_at": "2026-11-30T10:50:35.699000Z",
+        "snapshot_id": "342021554994137377"
+      }
+    ],
+    "iceberg_version": "1.8.1",
+    "initial_rows": 460724,
+    "input_rows": 1299165,
+    "mode": "historical_batch",
+    "output_rows": 1299165,
+    "parity": {
+      "reference_only": 0,
+      "spark_only": 0,
+      "status": "passed"
+    },
+    "partition_evolution": {
+      "evolved": "event_date + hours(event_time)",
+      "initial": "event_date",
+      "specs_after_append": [
+        {
+          "bytes": 13638725,
+          "files": 4,
+          "rows": 460724,
+          "spec_id": 0
+        },
+        {
+          "bytes": 15174003,
+          "files": 48,
+          "rows": 838441,
+          "spec_id": 1
+        }
+      ],
+      "specs_before_evolution": [
+        {
+          "bytes": 13638725,
+          "files": 4,
+          "rows": 460724,
+          "spec_id": 0
+        }
+      ]
+    },
+    "run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+    "schema_evolution": {
+      "added_column": "review_tag",
+      "new_rows_tagged": 838441,
+      "old_rows_null": 460724
+    },
+    "schema_version": 1,
+    "scope": "Ephemeral HadoopCatalog on one host. Metadata-only synthetic correction, real historical canonical rows. File rewrite is measured, not assumed to reduce file count; no distributed ACID, object-store concurrency or durability claim.",
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "snapshot_refs": {
+      "appended": "7717469683698076851",
+      "compacted": "342021554994137377",
+      "initial": "3708109291322433272",
+      "merged": "5929620805030927356",
+      "rolled_back_to": "7717469683698076851"
+    },
+    "snapshots": [
+      {
+        "committed_at": "2026-11-30T10:49:43.854000Z",
+        "operation": "append",
+        "parent_id": null,
+        "snapshot_id": "3708109291322433272"
+      },
+      {
+        "committed_at": "2026-11-30T10:49:54.276000Z",
+        "operation": "append",
+        "parent_id": "3708109291322433272",
+        "snapshot_id": "7717469683698076851"
+      },
+      {
+        "committed_at": "2026-11-30T10:50:11.596000Z",
+        "operation": "overwrite",
+        "parent_id": "7717469683698076851",
+        "snapshot_id": "5929620805030927356"
+      },
+      {
+        "committed_at": "2026-11-30T10:50:35.699000Z",
+        "operation": "replace",
+        "parent_id": "7717469683698076851",
+        "snapshot_id": "342021554994137377"
+      }
+    ],
+    "source_date": "2025-01-02",
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "timings": {
+      "append_commit": 3.817853,
+      "append_parity": 10.359687,
+      "final_parity": 9.146539,
+      "initial_commit": 3.649198,
+      "merge_commit": 2.615931,
+      "rewrite_data_files": 4.252902,
+      "rollback": 0.096417,
+      "rollback_parity": 9.242385,
+      "schema_and_partition_evolution": 0.202574,
+      "time_travel_parity": 3.432095
+    },
+    "validation": {
+      "append_parity": true,
+      "initial_snapshot_parity": true,
+      "metadata_merge": true,
+      "partition_evolution": true,
+      "prior_snapshots_readable": true,
+      "rewrite_parity": true,
+      "rollback": true,
+      "schema_evolution": true,
+      "time_travel": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430",
+    "workflow_run_id": 46403398430,
+    "source_commit": "d357860f53be07aacc9665e6aa52ed5f00689aa7"
+  }
+}

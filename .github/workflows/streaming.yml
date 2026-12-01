@@ -1,0 +1,56 @@
+name: Kafka and Spark streaming recovery lab
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: Binance Spot symbol
+        required: true
+        default: BTCUSDT
+      source_date:
+        description: Complete UTC source date
+        required: true
+        default: '2025-01-02'
+permissions:
+  contents: read
+jobs:
+  streaming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      SPARK_LOCAL_IP: 127.0.0.1
+      SOURCE_SYMBOL: ${{ inputs.symbol }}
+      SOURCE_DATE: ${{ inputs.source_date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-stream.txt
+      - name: Sink and oracle fixtures
+        run: python -m unittest discover -s tests -p test_stream_state.py -v
+      - name: Start isolated Kafka broker
+        run: docker run --rm -d --name nexus-kafka -p 127.0.0.1:9092:9092 -e KAFKA_HEAP_OPTS="-Xms256m -Xmx512m" apache/kafka:3.8.1
+      - name: Broker and Spark recovery fixture
+        if: github.event_name == 'pull_request'
+        run: python -m nexus.streaming --fixture --evidence data/evidence/stream_fixture.json
+      - name: Historical event replay and checkpoint recovery
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m nexus.streaming --symbol "$SOURCE_SYMBOL" --date "$SOURCE_DATE"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: nexus-v04-stream-evidence
+          path: data/evidence/stream.json
+          if-no-files-found: error
+      - name: Broker diagnostics on failure
+        if: failure()
+        run: docker logs --tail 100 nexus-kafka || true
+      - name: Stop Kafka
+        if: always()
+        run: docker rm -f nexus-kafka || true

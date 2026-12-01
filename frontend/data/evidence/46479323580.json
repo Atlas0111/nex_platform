@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46479323580,
+    "name": "PostgreSQL Debezium CDC and restart lab",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "7da32a0f8ae7f45fbe41f5504263736498634544",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46479323580",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T17:59:16Z",
+    "updated_at": "2026-11-30T18:01:45Z"
+  },
+  "jobs": [
+    {
+      "id": 142062045175,
+      "name": "cdc",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T17:59:20Z",
+      "completed_at": "2026-11-30T18:01:44Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-11-30T18:01:37.070716+00:00",
+    "connect_version": "3.7.0",
+    "debezium_version": "2.7.4.Final",
+    "engine": "PostgreSQL / Debezium / Kafka / SQLite",
+    "final_rows": 3,
+    "initial_rows": 3,
+    "kafka_image": "apache/kafka:3.8.1",
+    "mode": "synthetic_cdc",
+    "phases": [
+      {
+        "name": "snapshot",
+        "next_offset": 3,
+        "seconds": 0.721368,
+        "state_rows": 3
+      },
+      {
+        "name": "mutations",
+        "next_offset": 7,
+        "seconds": 1.997581,
+        "state_rows": 3
+      },
+      {
+        "name": "restart",
+        "next_offset": 11,
+        "seconds": 9.486244,
+        "state_rows": 3
+      }
+    ],
+    "postgres_version": "16.6 (Debian 16.6-1.pgdg120+1)",
+    "restart": {
+      "offline_transactions_committed": 1,
+      "seconds": 9.486244,
+      "snapshot_reads_after_restart": 0
+    },
+    "run_id": "1273a9960a36413e8d2cadd9d41ebda4",
+    "schema_version": 1,
+    "scope": "Actual WAL capture of a controlled synthetic mutable table; one topic/partition, graceful Connect stop/start and durable SQLite offset/state replay. No historical market correction, production latency, cross-partition ordering or exactly-once connector guarantee.",
+    "sink": {
+      "logical_duplicates": 0,
+      "next_offset": 11,
+      "offset_replays": 1,
+      "operations": {
+        "c": 2,
+        "d": 2,
+        "r": 3,
+        "t": 2,
+        "u": 2
+      },
+      "records": 11,
+      "wal_lsn_max": 26747240,
+      "wal_lsn_min": 26467664
+    },
+    "sink_only": 0,
+    "source_only": 0,
+    "status": "passed",
+    "topic_partitions": 1,
+    "validation": {
+      "committed_mutations_parity": true,
+      "connector_restart": true,
+      "delete_tombstones": true,
+      "final_source_sink_parity": true,
+      "initial_snapshot_parity": true,
+      "logical_replication_slot": true,
+      "no_resnapshot": true,
+      "offline_writes_recovered": true,
+      "offset_accounting": true,
+      "offset_replay_idempotent": true,
+      "rollback_not_captured": true,
+      "wal_provenance": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46479323580",
+    "workflow_run_id": 46479323580,
+    "source_commit": "7da32a0f8ae7f45fbe41f5504263736498634544",
+    "fixture_tests": 8
+  }
+}

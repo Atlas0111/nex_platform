@@ -1,0 +1,49 @@
+name: ETL and Airflow evidence
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: Binance Spot symbol
+        required: true
+        default: BTCUSDT
+      source_date:
+        description: Complete UTC date (YYYY-MM-DD)
+        required: true
+        default: '2025-01-02'
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+      AIRFLOW_HOME: ${{ github.workspace }}/data/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/orchestration/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      NEXUS_DATA_ROOT: ${{ github.workspace }}/data
+      SOURCE_SYMBOL: ${{ inputs.symbol }}
+      SOURCE_DATE: ${{ inputs.source_date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded lab dependencies
+        run: |
+          pip install "apache-airflow==2.11.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.11.txt"
+          pip install -r requirements-etl.txt
+          pip check
+      - name: Initialize disposable metadata database
+        run: airflow db migrate
+      - name: Test Airflow DAG on historical data
+        run: |
+          CONF=$(python -c 'import os,json; print(json.dumps({"symbol":os.environ["SOURCE_SYMBOL"],"source_date":os.environ["SOURCE_DATE"]}))')
+          airflow dags test market_daily "$SOURCE_DATE" --conf "$CONF"
+          test -s data/evidence/snapshot.json
+          python -m json.tool data/evidence/snapshot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v02-evidence
+          path: data/evidence/snapshot.json
+          if-no-files-found: error

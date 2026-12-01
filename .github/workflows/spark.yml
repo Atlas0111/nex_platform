@@ -1,0 +1,46 @@
+name: Spark batch and performance lab
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: Binance Spot symbol
+        required: true
+        default: BTCUSDT
+      source_date:
+        description: Complete UTC date (YYYY-MM-DD)
+        required: true
+        default: '2025-01-02'
+permissions:
+  contents: read
+jobs:
+  spark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      SPARK_LOCAL_IP: 127.0.0.1
+      SOURCE_SYMBOL: ${{ inputs.symbol }}
+      SOURCE_DATE: ${{ inputs.source_date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-spark.txt
+      - name: Spark contract fixtures
+        run: python -m unittest discover -s tests -p test_spark_batch.py -v
+      - name: Historical Spark pipeline and benchmarks
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m nexus.spark_batch --symbol "$SOURCE_SYMBOL" --date "$SOURCE_DATE" --threads 2
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: nexus-v03-spark-evidence
+          path: data/evidence/spark.json
+          if-no-files-found: error

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46395659730,
+    "name": "Spark batch and performance lab",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "c5073bd8c0f1d26f0327eb3a1fe6a7a7a4ae2647",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T09:59:04Z",
+    "updated_at": "2026-11-30T10:01:16Z"
+  },
+  "jobs": [
+    {
+      "id": 141768918675,
+      "name": "spark",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:59:08Z",
+      "completed_at": "2026-11-30T10:01:16Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-11-30T10:01:10.641843+00:00",
+    "duplicates": 0,
+    "engine": "Apache Spark",
+    "environment": {
+      "ansi": true,
+      "local_threads": 2,
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "timezone": "UTC"
+    },
+    "experiments": {
+      "join": {
+        "aqe_sort_merge_32": {
+          "median_seconds": 0.519911,
+          "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2973L, quantity#2975])\n   +- AQEShuffleRead coalesced\n      +- ShuffleQueryStage 2\n         +- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=2550]\n            +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2982L, sum#2983, isEmpty#2984])\n               +- *(5) Project [quantity#2544, segment#2572L]\n                  +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n                     :- *(3) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n                     :  +- AQEShuffleRead coalesced\n                     :     +- ShuffleQueryStage 0\n                     :        +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=2450]\n                     :           +- *(1) Filter isnotnull(event_hour#2545)\n                     :              +- *(1) ColumnarToRow\n                     :                 +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n                     +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n                        +- AQEShuffleRead coalesced\n                           +- ShuffleQueryStage 1\n                              +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=2461]\n                                 +- *(2) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                                    +- *(2) Range (0, 24, step=1, splits=2)\n+- == Initial Plan ==\n   HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2973L, quantity#2975])\n   +- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=2419]\n      +- HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2982L, sum#2983, isEmpty#2984])\n         +- Project [quantity#2544, segment#2572L]\n            +- SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n               :- Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n               :  +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=2411]\n               :     +- Filter isnotnull(event_hour#2545)\n               :        +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n               +- Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n                  +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=2412]\n                     +- Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                        +- Range (0, 24, step=1, splits=2)\n",
+          "seconds": [
+            0.524564,
+            0.519911,
+            0.451047
+          ]
+        },
+        "broadcast_8": {
+          "median_seconds": 0.25135,
+          "physical_plan": "*(3) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2761L, quantity#2763])\n+- Exchange hashpartitioning(segment#2572L, 8), ENSURE_REQUIREMENTS, [plan_id=1296]\n   +- *(2) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2770L, sum#2771, isEmpty#2772])\n      +- *(2) Project [quantity#2544, segment#2572L]\n         +- *(2) BroadcastHashJoin [event_hour#2545], [event_hour#2571], Inner, BuildRight, false\n            :- *(2) Filter isnotnull(event_hour#2545)\n            :  +- *(2) ColumnarToRow\n            :     +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1290]\n               +- *(1) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                  +- *(1) Range (0, 24, step=1, splits=2)\n",
+          "seconds": [
+            0.299088,
+            0.223376,
+            0.25135
+          ]
+        },
+        "result_match": true,
+        "sort_merge_32": {
+          "median_seconds": 0.67196,
+          "physical_plan": "*(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2861L, quantity#2863])\n+- Exchange hashpartitioning(segment#2572L, 32), ENSURE_REQUIREMENTS, [plan_id=1723]\n   +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2870L, sum#2871, isEmpty#2872])\n      +- *(5) Project [quantity#2544, segment#2572L]\n         +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n            :- *(2) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#2545, 32), ENSURE_REQUIREMENTS, [plan_id=1708]\n            :     +- *(1) Filter isnotnull(event_hour#2545)\n            :        +- *(1) ColumnarToRow\n            :           +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#2571, 32), ENSURE_REQUIREMENTS, [plan_id=1714]\n                  +- *(3) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+          "seconds": [
+            0.672457,
+            0.667268,
+            0.67196
+          ]
+        },
+        "sort_merge_8": {
+          "median_seconds": 0.602226,
+          "physical_plan": "*(6) HashAggregate(keys=[segment#2572L], functions=[count(1), sum(quantity#2544)], output=[segment#2572L, rows#2661L, quantity#2663])\n+- Exchange hashpartitioning(segment#2572L, 8), ENSURE_REQUIREMENTS, [plan_id=955]\n   +- *(5) HashAggregate(keys=[segment#2572L], functions=[partial_count(1), partial_sum(quantity#2544)], output=[segment#2572L, count#2670L, sum#2671, isEmpty#2672])\n      +- *(5) Project [quantity#2544, segment#2572L]\n         +- *(5) SortMergeJoin [event_hour#2545], [event_hour#2571], Inner\n            :- *(2) Sort [event_hour#2545 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#2545, 8), ENSURE_REQUIREMENTS, [plan_id=940]\n            :     +- *(1) Filter isnotnull(event_hour#2545)\n            :        +- *(1) ColumnarToRow\n            :           +- FileScan parquet [quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour)], ReadSchema: struct<quantity:decimal(38,18),event_hour:int>\n            +- *(4) Sort [event_hour#2571 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#2571, 8), ENSURE_REQUIREMENTS, [plan_id=946]\n                  +- *(3) Project [cast(id#2569L as int) AS event_hour#2571, (id#2569L % 4) AS segment#2572L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+          "seconds": [
+            0.608255,
+            0.602226,
+            0.554911
+          ]
+        }
+      },
+      "methodology": "Three timed repetitions per strategy after one warm-up; same input within each comparison; no persisted query cache; OS/JVM caches and execution order uncontrolled. Local-mode single-host experiment.",
+      "partition_pruning": {
+        "flat": {
+          "median_seconds": 0.098501,
+          "physical_plan": "*(2) HashAggregate(keys=[], functions=[count(1), min(agg_trade_id#2542L), max(agg_trade_id#2542L), sum(quantity#2544)], output=[rows#3082L, min_id#3084L, max_id#3086L, quantity#3088])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2737]\n   +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_min(agg_trade_id#2542L), partial_max(agg_trade_id#2542L), partial_sum(quantity#2544)], output=[count#3102L, min#3103L, max#3104L, sum#3105, isEmpty#3106])\n      +- *(1) Project [agg_trade_id#2542L, quantity#2544]\n         +- *(1) Filter (isnotnull(event_hour#2545) AND (event_hour#2545 = 0))\n            +- *(1) ColumnarToRow\n               +- FileScan parquet [agg_trade_id#2542L,quantity#2544,event_hour#2545] Batched: true, DataFilters: [isnotnull(event_hour#2545), (event_hour#2545 = 0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [IsNotNull(event_hour), EqualTo(event_hour,0)], ReadSchema: struct<agg_trade_id:bigint,quantity:decimal(38,18),event_hour:int>\n",
+          "seconds": [
+            0.11153,
+            0.098501,
+            0.084185
+          ]
+        },
+        "partitioned": {
+          "median_seconds": 0.064539,
+          "physical_plan": "*(2) HashAggregate(keys=[], functions=[count(1), min(agg_trade_id#2550L), max(agg_trade_id#2550L), sum(quantity#2552)], output=[rows#3203L, min_id#3205L, max_id#3207L, quantity#3209])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2887]\n   +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_min(agg_trade_id#2550L), partial_max(agg_trade_id#2550L), partial_sum(quantity#2552)], output=[count#3223L, min#3224L, max#3225L, sum#3226, isEmpty#3227])\n      +- *(1) Project [agg_trade_id#2550L, quantity#2552]\n         +- *(1) ColumnarToRow\n            +- FileScan parquet [agg_trade_id#2550L,quantity#2552,event_hour#2553] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [isnotnull(event_hour#2553), (event_hour#2553 = 0)], PushedFilters: [], ReadSchema: struct<agg_trade_id:bigint,quantity:decimal(38,18)>\n",
+          "seconds": [
+            0.064539,
+            0.066703,
+            0.052349
+          ]
+        },
+        "result_match": true,
+        "selected_utc_hour": 0
+      }
+    },
+    "input_rows": 1299165,
+    "mode": "historical_batch",
+    "output_rows": 1299165,
+    "parity": {
+      "reference_only": 0,
+      "spark_only": 0,
+      "status": "passed"
+    },
+    "rejected_rows": 0,
+    "run_id": "020dc9b3b0f543398544b8fb5b740ea3",
+    "schema_version": 1,
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "spark_output_bytes": 30413163,
+    "spark_output_files": 8,
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "timings": {
+      "parity_seconds": 11.16117,
+      "reference_cache_hit": false,
+      "reference_seconds": 30.553597,
+      "spark_extract_seconds": 0.262267,
+      "spark_transform_write_seconds": 18.253887
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730",
+    "workflow_run_id": 46395659730,
+    "source_commit": "c5073bd8c0f1d26f0327eb3a1fe6a7a7a4ae2647",
+    "fixture_tests": 5
+  }
+}

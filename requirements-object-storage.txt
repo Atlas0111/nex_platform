@@ -1,0 +1,2 @@
+-r requirements-etl.txt
+boto3==1.38.46
