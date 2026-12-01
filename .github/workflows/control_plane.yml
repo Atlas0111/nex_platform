@@ -1,0 +1,29 @@
+name: Bounded control plane and worker recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: control-plane
+  cancel-in-progress: false
+jobs:
+  control-plane:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Exercise bounded DAG and actual subprocess interruption
+        run: python -m nexus.control_plane verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v52-control-plane
+          path: data/evidence/control_plane.json
+          if-no-files-found: error
+          retention-days: 7

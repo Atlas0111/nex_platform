@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46604629533,
+    "name": "Iceberg pruning lifecycle and write conflicts",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "167243e6bbd3c9056851cdc50a46b12402cc6da7",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46604629533",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T08:11:03Z",
+    "updated_at": "2026-12-01T08:12:39Z"
+  },
+  "jobs": [
+    {
+      "id": 142494171277,
+      "name": "lakehouse",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T08:11:06Z",
+      "completed_at": "2026-12-01T08:12:38Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T08:12:32.713149+00:00",
+    "conflicts": {
+      "base_rows": 4,
+      "conflict_rejected": true,
+      "fresh_commit": true,
+      "parity": {
+        "only_actual": 0,
+        "only_expected": 0
+      },
+      "recovered_rows": 6,
+      "scope": "Deterministic interleaving of real Iceberg transactions on a synthetic six-row table; stale overwrite is rejected and a new overwrite preserves winning append. Not simultaneous worker threads or distributed stress testing.",
+      "winner_preserved": true,
+      "winning_rows": 6
+    },
+    "engine": "Iceberg / S3FileIO / JDBC catalog maintenance",
+    "hadoop_version": "3.3.4",
+    "iceberg_version": "1.8.1",
+    "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+    "lifecycle": {
+      "active_files_preserved": true,
+      "active_parity": {
+        "only_actual": 0,
+        "only_expected": 0
+      },
+      "active_rows": 4,
+      "expired_snapshot_absent": true,
+      "orphan_absent": true,
+      "orphan_candidates": 1,
+      "orphans_removed": 1,
+      "scope": "Disposable synthetic table; explicit old snapshot ID, dedicated orphan prefix, Iceberg Action candidate discovery with no-op deletion, exact allowlist before single S3 DELETE. Future cutoff is for this isolated fixture only, not production retention.",
+      "snapshots_after": 1,
+      "snapshots_before": 2
+    },
+    "mode": "synthetic_lakehouse_maintenance",
+    "postgres_driver": "42.7.5",
+    "pruning": {
+      "all_files": 4,
+      "candidate_files": 1,
+      "candidate_subset": true,
+      "matched_rows": 6,
+      "parity": {
+        "only_expected": 0,
+        "only_filtered": 0
+      },
+      "rows": 24,
+      "scope": "Synthetic four-partition fixture; Java Iceberg scan plan file counts, not measured physical I/O or speedup."
+    },
+    "run_id": "ba1559a481b74248a69b72e2de143b0b",
+    "schema_version": 1,
+    "scope": "Three isolated synthetic experiments in a single disposable S3/JDBC/Spark runtime. No historical source rows, latency benchmark, production deletion policy or multi-node stress test.",
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46604629533",
+    "workflow_run_id": 46604629533,
+    "source_commit": "167243e6bbd3c9056851cdc50a46b12402cc6da7"
+  }
+}

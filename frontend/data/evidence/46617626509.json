@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46617626509,
+    "name": "Terraform disposable infrastructure lifecycle",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "2af1fee6f0a7e3f5bbc365d1fa4da6275f301364",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46617626509",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T09:33:19Z",
+    "updated_at": "2026-12-01T09:34:11Z"
+  },
+  "jobs": [
+    {
+      "id": 142538755484,
+      "name": "infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T09:33:23Z",
+      "completed_at": "2026-12-01T09:34:10Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T09:34:07.800358+00:00",
+    "containers_removed": 2,
+    "create_actions": {
+      "docker_container.kafka": "create",
+      "docker_container.postgres": "create",
+      "docker_image.kafka": "create",
+      "docker_image.postgres": "create",
+      "docker_network.lab": "create"
+    },
+    "destroy_actions": {
+      "docker_container.kafka": "delete",
+      "docker_container.postgres": "delete",
+      "docker_image.kafka": "delete",
+      "docker_image.postgres": "delete",
+      "docker_network.lab": "delete"
+    },
+    "docker_provider_version": "3.6.2",
+    "engine": "Terraform local Docker infrastructure",
+    "kafka_observed": [
+      "alpha",
+      "beta",
+      "gamma"
+    ],
+    "mode": "synthetic_terraform_lifecycle",
+    "networks_removed": 1,
+    "postgres_observed": [
+      "1|alpha",
+      "2|beta"
+    ],
+    "published_ports": 0,
+    "run_id": "ac1614e5f7af4c06b4ff132dbeabfba7",
+    "schema_version": 1,
+    "scope": "Disposable local Docker provider lifecycle: five managed resources, two actual service probes, zero-change repeat plan, verified destroy. Images deliberately retained in local cache. No cloud account, remote state, high availability, production networking or cloud deployment claim.",
+    "second_plan_exit_code": 0,
+    "state_after_apply": [
+      "docker_container.kafka",
+      "docker_container.postgres",
+      "docker_image.kafka",
+      "docker_image.postgres",
+      "docker_network.lab"
+    ],
+    "state_after_destroy": [],
+    "status": "passed",
+    "terraform_version": "1.11.4",
+    "validation": {
+      "applied_resources": true,
+      "empty_state_after_destroy": true,
+      "exact_create_plan": true,
+      "exact_destroy_plan": true,
+      "isolated_resources_removed": true,
+      "kafka_roundtrip": true,
+      "no_published_ports": true,
+      "pinned_runtime": true,
+      "postgres_sql": true,
+      "second_plan_no_changes": true,
+      "validated_configuration": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46617626509",
+    "workflow_run_id": 46617626509,
+    "source_commit": "2af1fee6f0a7e3f5bbc365d1fa4da6275f301364"
+  }
+}

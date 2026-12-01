@@ -49,6 +49,12 @@ def allowed(path):
         return False
     if len(p.parts)==3 and p.parts[:2]==(".github","workflows"):
         return p.suffix in (".yml",".yaml")
+    if p.parts[:2]==("infra","api"):
+        return path=="infra/api/Dockerfile"
+    if p.parts[:2]==("infra","terraform"):
+        return path=="infra/terraform/main.tf"
+    if p.parts[:2]==("src","flink"):
+        return path=="src/flink/pom.xml" or (p.parts[:5]==("src","flink","src","main","java") and p.suffix==".java")
     return len(p.parts)>1 and p.parts[0] in DIRECTORIES and p.suffix in EXTENSIONS
 
 
@@ -84,6 +90,14 @@ def source_files(commit):
     return files
 
 
+def version_of(files):
+    snapshot=json.loads(files["frontend/data/snapshot.json"])
+    version=snapshot["release_index"]["target_version"]
+    require(isinstance(version,str) and re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)",version)
+            is not None,"invalid release version")
+    return version
+
+
 def export(files,commit,repository,output):
     require(re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+",repository) is not None
             and repository.rsplit("/",1)[1] not in (".",".."),"repository owner/name required")
@@ -94,7 +108,7 @@ def export(files,commit,repository,output):
         inspect_file(path,data)
     require(sum(map(len,files.values()))<=MAX_TOTAL,"release total exceeds limit")
     files[CONFIG]=dump({"schema_version":1,"repository":"https://github.com/"+repository,"original_workflow_links":False})
-    manifest={"schema_version":1,"target_version":"2.0.0","stage":"candidate","source_commit":commit,
+    manifest={"schema_version":1,"target_version":version_of(files),"stage":"candidate","source_commit":commit,
               "public_repository":"https://github.com/"+repository,
               "transformed_files":[CONFIG],"excluded_development_files":sorted(EXCLUDED),
               "files":{p:{"sha256":sha(v),"bytes":len(v)} for p,v in sorted(files.items())},
@@ -121,7 +135,7 @@ def verify_bundle(path,validate_code=False):
         require(all(i.file_size<=MAX_FILE and not i.is_dir() for i in z.infolist())
                 and sum(i.file_size for i in z.infolist())<=MAX_TOTAL+MAX_FILE,"archive limits")
         m=json.loads(z.read(MANIFEST))
-        require(m["schema_version"]==1 and m["target_version"]=="2.0.0" and m["stage"]=="candidate"
+        require(m["schema_version"]==1 and m["target_version"]==version_of({"frontend/data/snapshot.json":z.read("frontend/data/snapshot.json")}) and m["stage"]=="candidate"
                 and re.fullmatch(r"[a-f0-9]{40}",m["source_commit"]) is not None,"archive identity")
         require(set(m["files"])==set(names)-{MANIFEST},"archive manifest coverage")
         for p,rec in m["files"].items():
@@ -148,7 +162,7 @@ def verify_bundle(path,validate_code=False):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--repository",help="Destination public repository owner/name")
-    p.add_argument("--output",type=Path,default=ROOT/"data/nexus-v2.0.0-candidate.zip")
+    p.add_argument("--output",type=Path)
     p.add_argument("--verify",type=Path,help="Verify existing bundle without executing bundled code")
     a=p.parse_args()
     if a.verify:
@@ -156,10 +170,12 @@ def main():
     else:
         require(a.repository is not None,"--repository required")
         commit=git("rev-parse","HEAD").decode().strip()
-        m=export(source_files(commit),commit,a.repository,a.output)
-        verify_bundle(a.output,validate_code=True)
-        print("Bundle SHA-256:",sha(a.output.read_bytes()))
-    print(json.dumps({"stage":m["stage"],"source_commit":m["source_commit"],"files":len(m["files"])},sort_keys=True))
+        files=source_files(commit)
+        output=a.output or ROOT/"data"/f"nexus-v{version_of(files)}-candidate.zip"
+        m=export(files,commit,a.repository,output)
+        verify_bundle(output,validate_code=True)
+        print("Bundle SHA-256:",sha(output.read_bytes()))
+    print(json.dumps({"stage":m["stage"],"version":m["target_version"],"source_commit":m["source_commit"],"files":len(m["files"])},sort_keys=True))
 
 
 if __name__=="__main__":

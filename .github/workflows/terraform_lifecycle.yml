@@ -1,0 +1,33 @@
+name: Terraform disposable infrastructure lifecycle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: terraform-lifecycle
+  cancel-in-progress: false
+jobs:
+  infrastructure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.11.4'
+          terraform_wrapper: false
+      - run: pip install -r requirements-etl.txt
+      - name: Validate actual plan apply service probes and destroy
+        run: python -m nexus.terraform_lab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v24-terraform-lifecycle-evidence
+          path: data/evidence/terraform_lifecycle.json
+          if-no-files-found: error
+          retention-days: 7

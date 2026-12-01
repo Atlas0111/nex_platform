@@ -53,6 +53,11 @@ def check():
                         }""")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (
                             f"page overflow {width} {name}: {overflow}")
+                        if name in ("Architecture","Data Platform","Reliability"):
+                            expect(page.get_by_role("heading",name="Trino federation and semantic parity",exact=True)).to_be_visible()
+                            expect(page.get_by_role("heading",name="Direct object-store lakehouse",exact=True)).to_be_visible()
+                        if name in ("Performance","Data Platform","Reliability"):
+                            expect(page.get_by_role("heading",name="Iceberg maintenance and conflict recovery",exact=True)).to_be_visible()
                         if name in ("Data Platform","Developer Hub"):
                             catalog=page.get_by_role("heading",name="Evidence-backed dataset catalog",exact=True)
                             if catalog.count():
@@ -60,18 +65,50 @@ def check():
                                 assert page.evaluate("""() => [...document.querySelectorAll('.panel .tablewrap')].every(
                                     e => e.getBoundingClientRect().right <= innerWidth + 1)"""), "table wrapper overflow"
                         assert "undefined" not in page.locator("#content").inner_text(),name
+                        if name in ("Pipelines","Reliability","Data Platform"):
+                            expect(page.get_by_role("heading",name="Flink event-time and late data",exact=True)).to_be_visible()
+                            expect(page.get_by_role("heading",name="Flink checkpoint and keyed-state recovery",exact=True)).to_be_visible()
+                            expect(page.get_by_role("heading",name="Flink KafkaSource offset replay",exact=True)).to_be_visible()
                         if name in ("Overview","Pipelines"):
                             search=page.get_by_role("searchbox",name="Search evidence")
                             expect(search).to_be_visible()
                             mode=page.get_by_role("combobox",name="Evidence mode")
-                            expect(page.get_by_text("12 of 12 verified capability groups",exact=True)).to_be_visible()
+                            expect(page.get_by_text("26 of 26 verified capability groups",exact=True)).to_be_visible()
                             search.fill("S3 conditional")
-                            expect(page.get_by_text("1 of 12 verified capability groups",exact=True)).to_be_visible()
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            search.fill("Direct S3 lakehouse")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            search.fill("Trino federation")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
                             search.fill("no-such-evidence")
                             expect(page.get_by_text("No matching evidence.",exact=True)).to_be_visible()
                             search.fill("")
                             mode.select_option("synthetic_cdc")
-                            expect(page.get_by_text("1 of 12 verified capability groups",exact=True)).to_be_visible()
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_lakehouse_maintenance")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_flink_event_time")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_flink_recovery")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_flink_kafka")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_terraform_lifecycle")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_partition_recovery")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_targeted_compaction")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_snapshot_recovery")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_evidence_api")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_source_adapters")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_api_container")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
+                            mode.select_option("synthetic_control_acceptance")
+                            expect(page.get_by_text("1 of 26 verified capability groups",exact=True)).to_be_visible()
                             mode.select_option("all")
                             archive=page.get_by_role("link",name="Archived evidence",exact=True).first
                             expect(archive).to_be_visible()

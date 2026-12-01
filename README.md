@@ -1,48 +1,55 @@
 # NEXUS — Data Engineering Platform
 
-**Reproducible data engineering, from source integrity to verified release.**
+**An evidence-driven data engineering portfolio, from source integrity to reproducible release.**
 
-NEXUS is an independent engineering portfolio with an integrated Airflow workflow and a static, evidence-driven console. It runs bounded historical Binance Spot aggregate-trade workloads using disposable compute rather than operating a continuous production service.
+**Development candidate: V5.5.0 · 26 verified capability groups · 26 archived execution records.** The stable public distribution is reviewed separately. NEXUS uses bounded historical market data and isolated synthetic integration labs; it is not a live production service.
 
-## Verified outcomes
+## Engineering highlights
 
-The published experiments use BTCUSDT for 2025-01-02 UTC. Counts refer to aggregate-trade events, not individual executions. The same 1,299,165 canonical rows are reused across batch engines; do not sum them as unique events.
+| Area | Implementation and verified evidence |
+|---|---|
+| Ingestion & batch | Python, Airflow, Spark, typed Parquet; 1,299,165 canonical aggregate-trade rows in the original historical partition, exact Python/Spark parity |
+| Streaming & CDC | Kafka, Spark Structured Streaming, Flink, PostgreSQL WAL and Debezium; event-time, checkpoints, bounded replay, downstream reconciliation |
+| Warehouse & serving | ClickHouse, dbt, Trino; partition-scoped backfill, exact decimal reconciliation, cross-engine serving and federation |
+| Lakehouse & storage | Iceberg, S3-compatible storage, PostgreSQL JDBC catalog; pruning, compaction, conflict recovery, snapshot rollback/restoration and exact Spark/Trino parity |
+| Quality & governance | Runtime OpenLineage, independent data profiling, schema contracts, source-scoped IDs, fail-closed quarantine and archived provenance |
+| Platform & infrastructure | Terraform lifecycle, isolated Docker API, request telemetry, deterministic resource admission, SQLite leases, worker recovery and hash-linked local audit |
 
-| Capability | Measured evidence | Execution |
-|---|---|---|
-| Python / Airflow ETL | 1,299,165 rows; 0 duplicates or rejects in this archive | [ETL](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46392654808) |
-| Spark batch | Zero canonical differences against independent Python reference | [Spark](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46395659730) |
-| Kafka / Spark streaming | 50,000 messages, 1 intentional late drop, exact window parity, 1.435 s checkpoint recovery | [Streaming](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46398536569) |
-| ClickHouse / dbt | 4 models and 12 tests in each build; 10.387 vs 3.107 ms median equivalent aggregation | [Warehouse](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46401660291) |
-| Iceberg | Four snapshots; 52 to 24 active data files; zero canonical differences | [Lakehouse](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46403398430) |
-| Integrated Airflow | Seven tasks, 18 evidence checks, nine isolated fault scenarios | [Reliability](https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46406302553) |
+### Selected measured results
 
-All performance figures are historical single-host experiments, not production service levels. See the runbooks for timing scopes, repeat counts and caveats. The public evidence is versioned in [snapshot.json](frontend/data/snapshot.json).
+- Historical batch: 1,299,165 canonical rows; zero duplicates or rejects in the original BTCUSDT archive for 2025-01-02 UTC. The same rows reused across engines are not additive unique events.
+- Historical warehouse backfill: 3,125,605 canonical rows across three symbol/date partitions.
+- Bounded Kafka replay: 50,000 messages, one intentional late drop, exact window parity.
+- Synthetic Iceberg targeted compaction: four target files reduced to one, with unaffected partition files preserved and exact current/prior snapshot parity.
+- Synthetic control plane: 11 recovery checks, 10 admission/audit checks and three joint checks passed in one required CI execution.
+
+Each result has a specific run scope and reproduction guide. These are historical single-host or bounded synthetic experiments, not production throughput, uptime or recovery guarantees.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Binance ZIP and checksum] --> B[Immutable Bronze]
-    B --> C[Python Silver Parquet and manifest]
-    C --> D[Spark batch parity and benchmarks]
-    C --> E[Kafka replay and Spark streaming]
-    C --> F[ClickHouse facts and dbt Gold]
-    C --> G[Iceberg snapshots and evolution]
-    D --> H[Integrated release gate]
+    A[Verified historical archive] --> B[Immutable Bronze]
+    B --> C[Canonical Silver Parquet]
+    C --> D[Spark batch]
+    C --> E[Kafka replay / streaming]
+    C --> F[ClickHouse / dbt]
+    C --> G[Iceberg / Trino]
+    D --> H[Integrated Airflow evidence gate]
     E --> H
     F --> H
     G --> H
-    I[Isolated fault laboratory] --> H
-    H --> J[Reviewed evidence JSON]
-    J --> K[Static NEXUS console]
+    I[Separate CDC / Flink / storage labs] --> J[Validated evidence registry]
+    K[Separate API / infrastructure / control-plane labs] --> J
+    H --> J
+    J --> L[Static seven-page console]
 ```
 
-Airflow invokes the engines sequentially in separate Python environments, using a shared verified Silver source. The diagram shows data dependencies, not a continuous service or a direct Iceberg-to-ClickHouse load.
+Arrows describe data or evidence dependencies, not continuous service connectivity. Later labs are independently scoped experiments rather than one continuously deployed end-to-end cluster.
 
-## Quick start
+## Review and reproduce
 
-Linux or WSL2, Python 3.11. The static console requires no backend or JavaScript build step.
+Linux or WSL2, Python 3.11. Review the console locally without cloud accounts or heavy engines:
 
 ```bash
 python -m venv .venv
@@ -53,70 +60,46 @@ PYTHONPATH=src python -m nexus.reliability
 python -m http.server 8000 --directory frontend
 ```
 
-Open http://localhost:8000. Deploy only `frontend/` to a static host such as Cloudflare Pages, without a build command. The deployment is independent of repository CI.
+Open http://localhost:8000. The static frontend has seven pages, including architecture, pipeline, performance, reliability and evidence details. Inspect [snapshot.json](frontend/data/snapshot.json), [archived receipts](frontend/data/evidence/) and the [capability registry](contracts/release_capabilities.json). No backend or JavaScript build is required. Original run links may become inaccessible if the development repository becomes private; archived receipts retain the original provenance and are unsigned copies, not GitHub attestations.
 
-## Reproduce historical execution
+For a fresh historical experiment, use the documented GitHub Actions workflow and its bounded parameters. Do not repeat every historical engine merely to review the portfolio.
 
-Use GitHub Actions, select **Integrated reliability and release gate**, and dispatch from main. The integrated run uses a fixed, complete UTC partition and installs Airflow, Spark/Kafka and dbt in isolated environments. Independent module workflows support their documented inputs. GitHub Actions downloads the actual archive and verifies its published checksum. No long-running cluster, paid cloud service or secret supplied by the owner is required.
+## Verified capability index
 
-| Path | Purpose |
+| Capability | Reproduction guide |
 |---|---|
-| `src/nexus/` | Ingestion, normalization, engine labs, validation |
-| `contracts/` | Canonical and streaming contracts |
-| `orchestration/dags/` | Airflow orchestration |
-| `warehouse/` | dbt profiles, SQL models and data tests |
-| `tests/` | Offline contract and reliability checks |
-| `frontend/` | Seven-page static evidence console |
-| `.github/workflows/` | Reproducible CI and historical experiments |
-| `docs/` | Architecture, runbooks, limits and release checklist |
+| Ingestion & canonical Silver | [Guide](docs/V0.2_ETL.md) |
+| Spark batch processing | [Guide](docs/V0.3_SPARK.md) |
+| Kafka replay & checkpoint recovery | [Guide](docs/V0.4_STREAMING.md) |
+| ClickHouse & dbt models | [Guide](docs/V0.5_WAREHOUSE.md) |
+| Iceberg snapshot lifecycle | [Guide](docs/V0.6_ICEBERG.md) |
+| Integrated Airflow reliability | [Guide](docs/V0.7_RELIABILITY.md) |
+| Multi-partition backfill | [Guide](docs/V1.1_BACKFILL.md) |
+| PostgreSQL WAL capture | [Guide](docs/V1.2_CDC.md) |
+| CDC downstream materialization | [Guide](docs/V1.2.1_CDC_DOWNSTREAM.md) |
+| Runtime lineage & independent quality | [Guide](docs/V1.3_OBSERVABILITY.md) |
+| Controlled Parquet benchmark | [Guide](docs/V1.4_PERFORMANCE.md) |
+| S3 conditional object publication | [Guide](docs/V1.5_OBJECT_STORAGE.md) |
+| Direct S3 lakehouse & JDBC catalog | [Guide](docs/V2.1_REMOTE_LAKEHOUSE.md) |
+| Iceberg pruning, lifecycle & conflict recovery | [Guide](docs/V2.1_CONFLICTS.md) |
+| Trino federation & semantic contract | [Guide](docs/V2.2_TRINO_SERVING.md) |
+| Flink event-time windows & late data | [Guide](docs/V2.3_FLINK_EVENT_TIME.md) |
+| Flink checkpoint & keyed-state recovery | [Guide](docs/V2.3_FLINK_RECOVERY.md) |
+| Flink KafkaSource bounded offset replay | [Guide](docs/V2.3_FLINK_KAFKA.md) |
+| Terraform disposable infrastructure lifecycle | [Guide](docs/V2.4_TERRAFORM.md) |
+| Spark/Iceberg multi-partition correction & Trino snapshot parity | [Guide](docs/V3.1_PARTITION_RECOVERY.md) |
+| Iceberg targeted compaction & cross-engine parity | [Guide](docs/V3.2_TARGETED_COMPACTION.md) |
+| Iceberg main snapshot rollback & restoration | [Guide](docs/V3.3_SNAPSHOT_RECOVERY.md) |
+| Validated read-only evidence API & HTTP telemetry | [Guide](docs/V4.1_EVIDENCE_API.md) |
+| Multi-source adapters & fail-closed quarantine | [Guide](docs/V4.2_SOURCE_ADAPTERS.md) |
+| Isolated API container deployment & replacement | [Guide](docs/V4.3_CONTAINER_DEPLOYMENT.md) |
+| Bounded control-plane recovery & audited execution | [Guide](docs/V5.5_RELEASE_ACCEPTANCE.md) |
 
-## Engineering guides
+## Release and scope
 
-- [System design](docs/SYSTEM_DESIGN.md)
-- [ETL and Airflow](docs/V0.2_ETL.md)
-- [Spark batch](docs/V0.3_SPARK.md)
-- [Kafka and streaming recovery](docs/V0.4_STREAMING.md)
-- [ClickHouse and dbt](docs/V0.5_WAREHOUSE.md)
-- [Apache Iceberg](docs/V0.6_ICEBERG.md)
-- [Integrated reliability](docs/V0.7_RELIABILITY.md)
-- [Release scope, verification and troubleshooting](docs/RELEASE.md)
+- [System design](docs/SYSTEM_DESIGN.md): original target architecture; actual implementation is narrower.
+- [Development history](docs/DEVELOPMENT_HISTORY.md): preserved historical milestone details.
+- [V5 joint acceptance](docs/V5.5_RELEASE_ACCEPTANCE.md), [safe upgrade](docs/V5.6_RELEASE_UPGRADE.md) and [distribution rehearsal](docs/V5.7_DISTRIBUTION_REHEARSAL.md).
+- [Portable distribution](docs/V2.0_DISTRIBUTION.md): reviewed source snapshot, evidence continuity and public acceptance.
 
-## Boundaries
-
-The validated workload is one historical symbol/day with bounded streaming replay and isolated synthetic fault tests. The release gate checks independent engine evidence; it is not a direct cross-engine row join or distributed transaction. No uptime, live latency, production SLA, multiwriter durability, or general exactly-once claim. Raw market archives and credentials are not distributed. Consult the upstream source terms before redistributing data.
-
-## v1.1 development
-
-Multi-partition warehouse backfill and incremental recovery have verified historical and isolated synthetic fixture evidence: 3,125,605 canonical rows, three symbol/date partitions, 4,320 minute rows, four successful dbt builds and nine validation checks per experiment. The synthetic correction removed one target minute while preserving two unaffected partitions. Historical source values remained unchanged. See [v1.1 backfill](docs/V1.1_BACKFILL.md). The v1.0 evidence above remains unchanged.
-
-## v1.2 development
-
-PostgreSQL WAL / Debezium CDC and durable SQLite materialization have verified integration evidence: 11 Kafka records, 12/12 validations, 8/8 offline tests, zero final source/sink differences, and a 9.486-second controlled connector restart and catch-up interval. The controlled synthetic table is distinct from historical market data. See [v1.2 CDC](docs/V1.2_CDC.md).
-
-## v1.2.1 development
-
-Actual Debezium Kafka records feed a bounded Spark Structured Streaming lab with Iceberg and ClickHouse current-state materialization. Verified downstream integration: eleven actual Kafka records across four Spark microbatches, eleven downstream validations and four offline tests passed; a controlled post-Iceberg/pre-ClickHouse failure recovered in 4.052 seconds with zero final state differences across PostgreSQL, SQLite, Iceberg and ClickHouse. See [CDC downstream materialization](docs/V1.2.1_CDC_DOWNSTREAM.md).
-
-## v1.3 development
-
-Verified runtime OpenLineage and independent Silver profiling: 1,299,165 historical rows and distinct keys, nine quality rules, 20 SDK events, four successful lineage edges, six isolated rejected fault scenarios, six offline tests, and 3.566 seconds of independent profiling. See [runtime lineage and quality](docs/V1.3_OBSERVABILITY.md). Synthetic fault incidents are separated from historical quality results.
-
-## v1.4 development
-
-A bounded Parquet storage benchmark compares compression and row-group size across nested historical scales, with exact payload parity and repeated interleaved scans. Historical benchmark verified: 12 layouts, three historical prefix scales up to 1,299,165 rows, exact typed result parity, repeated interleaved trials. See [performance benchmark](docs/V1.4_PERFORMANCE.md).
-
-## v1.5 development
-
-Verified S3-compatible content-addressed Bronze/Silver storage on the actual pinned Silo instance: 1,299,165 rows, nine validation checks, stale ETag writer and corrupted candidate rejected. See [object storage](docs/V1.5_OBJECT_STORAGE.md). The original MinIO pull failed before integration; use the pinned maintained Silo image.
-
-## v1.6 development
-
-Evidence-backed dataset catalog, classification and strict proposed-contract compatibility checks. See [governance and metadata](docs/V1.6_GOVERNANCE.md). Policy declarations are not runtime access or retention enforcement.
-
-## v2.0 release candidate
-
-Twelve verified experimental capability groups, a searchable evidence registry, and an evidence-backed local dataset catalog. See [candidate scope and release boundaries](docs/V2.0_RELEASE_CANDIDATE.md). The registry is validated against source reports; it is not a formal release tag or deployment certification. Run `PYTHONPATH=src python -m nexus.release_index` to validate.
-
-## Portable distribution
-
-[Release engineering and evidence continuity](docs/V2.0_DISTRIBUTION.md) documents the history-free source snapshot, local unsigned evidence receipts and independent public CI/deployment acceptance. The original execution timestamps and provenance are retained. This is a release candidate, not an asserted formal tag or successful deployment.
+No paid infrastructure, always-on services, production SLA, authenticated IAM, externally immutable audit log, distributed scheduler, or general exactly-once guarantee. Raw source archives and credentials are excluded. Formal release tagging, public import and deployed asset verification are distinct from development CI.

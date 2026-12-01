@@ -1,0 +1,47 @@
+name: Flink checkpoint and keyed state recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flink-recovery
+  cancel-in-progress: false
+jobs:
+  flink:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-etl.txt
+      - name: Compile pinned Flink Java job
+        run: mvn -B -ntp -f src/flink/pom.xml compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+      - name: Execute bounded Flink checkpoint recovery job
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/flink-recovery
+          cp="src/flink/target/classes:$(cat src/flink/target/classpath.txt)"
+          java -Xmx3g -cp "$cp" nexus.CheckpointRecoveryLab data/flink-recovery/checkpoints > data/flink-recovery/recovery.log 2>&1 || {
+            tail -n 100 data/flink-recovery/recovery.log
+            exit 1
+          }
+          grep -E '^NEXUS_RECOVERY_(INJECTED|RESTORED)\|' data/flink-recovery/recovery.log
+          sed -n '/^NEXUS_RECOVERY_RAW_BEGIN$/,/^NEXUS_RECOVERY_RAW_END$/p' data/flink-recovery/recovery.log
+      - name: Validate actual output and publish report
+        run: python -m nexus.flink_recovery --log data/flink-recovery/recovery.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v23-flink-recovery-evidence
+          path: data/evidence/flink_recovery.json
+          if-no-files-found: error
+          retention-days: 7

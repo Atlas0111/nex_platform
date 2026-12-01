@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "contract_version": "1.0.0",
+  "source_grain": [
+    "venue",
+    "market_type",
+    "symbol",
+    "agg_trade_id"
+  ],
+  "group_dimensions": [
+    "venue",
+    "market_type",
+    "symbol",
+    "event_date",
+    "buyer_is_maker"
+  ],
+  "timezone": "UTC",
+  "measures": [
+    {
+      "name": "aggregate_trade_count",
+      "operation": "count_rows",
+      "unit": "aggregate trade events"
+    },
+    {
+      "name": "distinct_aggregate_trade_ids",
+      "operation": "count_distinct_agg_trade_id",
+      "unit": "aggregate trade IDs within venue/market/symbol/day/maker"
+    },
+    {
+      "name": "base_quantity",
+      "operation": "sum_quantity",
+      "unit": "base asset units",
+      "type": "decimal(38,18)"
+    },
+    {
+      "name": "min_price",
+      "operation": "min_price",
+      "unit": "quote asset per base asset",
+      "type": "decimal(38,18)"
+    },
+    {
+      "name": "max_price",
+      "operation": "max_price",
+      "unit": "quote asset per base asset",
+      "type": "decimal(38,18)"
+    }
+  ],
+  "dimension_join": {
+    "key": "buyer_is_maker",
+    "cardinality": "many_to_one",
+    "coverage": "complete",
+    "labels": {
+      "true": "buyer_maker",
+      "false": "buyer_taker"
+    }
+  },
+  "scope": "One verified UTC symbol/day partition; aggregate trade rows are not underlying individual trade count; buyer-is-maker is not buy/sell direction."
+}

@@ -1,6 +1,6 @@
 {
   "execution_mode": "historical_batch",
-  "last_completed_run": "2026-12-01T04:07:50.974849+00:00",
+  "last_completed_run": "2026-12-01T10:30:00.232508+00:00",
   "metrics": {
     "automated_tests": 16,
     "pipeline_success_rate": null,
@@ -45,6 +45,12 @@
       "status": "passed",
       "technology": "Apache Iceberg",
       "run_id": "2cccea1b7c99403595dfecf8bcca68d6"
+    },
+    {
+      "name": "Infrastructure lifecycle",
+      "technology": "Terraform / Docker",
+      "status": "passed",
+      "run_id": "ac1614e5f7af4c06b4ff132dbeabfba7"
     }
   ],
   "runs": [
@@ -195,6 +201,146 @@
       "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
       "workflow_run_id": 46573385412,
       "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389"
+    },
+    {
+      "run_id": "37fb1efe68b54710b7d58bc836ef8eed",
+      "mode": "historical_batch",
+      "status": "passed",
+      "workflow_run_id": 46597540958,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46597540958",
+      "source_commit": "6a64edb982465c4850f16f46deb80b43ac5284c5",
+      "completed_at": "2026-12-01T07:24:18.311146+00:00",
+      "engine": "Spark S3A / Iceberg S3FileIO / PostgreSQL JDBC catalog"
+    },
+    {
+      "run_id": "ba1559a481b74248a69b72e2de143b0b",
+      "mode": "synthetic_lakehouse_maintenance",
+      "status": "passed",
+      "workflow_run_id": 46604629533,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46604629533",
+      "source_commit": "167243e6bbd3c9056851cdc50a46b12402cc6da7",
+      "completed_at": "2026-12-01T08:12:32.713149+00:00",
+      "engine": "Iceberg / S3FileIO / JDBC catalog maintenance"
+    },
+    {
+      "run_id": "453806532bc14a78b885d2645ac68000",
+      "mode": "historical_batch",
+      "status": "passed",
+      "workflow_run_id": 46609063616,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46609063616",
+      "source_commit": "a8d3f7174fda64827568162d56f30be4a08900d5",
+      "completed_at": "2026-12-01T08:43:00.482849+00:00",
+      "engine": "Trino / Spark / Iceberg / PostgreSQL federation"
+    },
+    {
+      "run_id": "5b9da602236940b19a1363647346eb22",
+      "mode": "synthetic_flink_event_time",
+      "status": "passed",
+      "workflow_run_id": 46612732357,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46612732357",
+      "source_commit": "b4574546d7d9582c07ac07c262bbc7d2ed8bf88a",
+      "completed_at": "2026-12-01T09:04:09.240266+00:00",
+      "engine": "Apache Flink Java DataStream"
+    },
+    {
+      "run_id": "e792b50c5aff4dcf9ac3de79f8eac619",
+      "mode": "synthetic_flink_recovery",
+      "status": "passed",
+      "workflow_run_id": 46614080306,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46614080306",
+      "source_commit": "e60ac9220b00a2f58aaa51cb455ff5390f84e589",
+      "completed_at": "2026-12-01T09:12:27.179798+00:00",
+      "engine": "Apache Flink checkpoint and keyed-state recovery"
+    },
+    {
+      "run_id": "4ad8daceda604628b5c8864665364ac0",
+      "mode": "synthetic_flink_kafka",
+      "status": "passed",
+      "workflow_run_id": 46615308596,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46615308596",
+      "source_commit": "6c80a333788a49f1e58764f50904699dbc184e1d",
+      "completed_at": "2026-12-01T09:20:09.846914+00:00",
+      "engine": "Apache Flink KafkaSource bounded replay"
+    },
+    {
+      "run_id": "ac1614e5f7af4c06b4ff132dbeabfba7",
+      "mode": "synthetic_terraform_lifecycle",
+      "status": "passed",
+      "workflow_run_id": 46617626509,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46617626509",
+      "source_commit": "2af1fee6f0a7e3f5bbc365d1fa4da6275f301364",
+      "completed_at": "2026-12-01T09:34:07.800358+00:00",
+      "engine": "Terraform local Docker infrastructure"
+    },
+    {
+      "run_id": "6f5195c357ab41b1bb373c92e77cfef8",
+      "mode": "synthetic_partition_recovery",
+      "status": "passed",
+      "workflow_run_id": 46619531491,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46619531491",
+      "source_commit": "bfa2d714c39f28ff19023aabc8c4ca996d5186ad",
+      "completed_at": "2026-12-01T09:46:13.982503+00:00",
+      "engine": "Spark / Iceberg / Trino multi-partition recovery"
+    },
+    {
+      "run_id": "332d826c07574c1ab4461362b48c0bcf",
+      "mode": "synthetic_targeted_compaction",
+      "status": "passed",
+      "workflow_run_id": 46620922317,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46620922317",
+      "source_commit": "8e638f451fc55f1cd9191e98f60e8f14a5887d2a",
+      "completed_at": "2026-12-01T09:54:28.974164+00:00",
+      "engine": "Spark / Iceberg targeted compaction / Trino"
+    },
+    {
+      "run_id": "eb04a4491c1b45d9ae05cec36aa577c5",
+      "mode": "synthetic_snapshot_recovery",
+      "status": "passed",
+      "workflow_run_id": 46622011671,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46622011671",
+      "source_commit": "af58ea10a1a46a86d01844ace909a1cceba259e3",
+      "completed_at": "2026-12-01T10:01:03.745580+00:00",
+      "engine": "Iceberg main snapshot recovery / Spark / Trino"
+    },
+    {
+      "run_id": "b5c3f9e5d245492e92a28caa5fd4a0e0",
+      "mode": "synthetic_evidence_api",
+      "status": "passed",
+      "workflow_run_id": 46623280520,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46623280520",
+      "source_commit": "c49dfc5150f01a4a3c84e7644baf0d1adab8efd9",
+      "completed_at": "2026-12-01T10:07:10.480186+00:00",
+      "engine": "Python loopback HTTP evidence API"
+    },
+    {
+      "run_id": "8ae3bfc9563248e2b70c2ae2baf8ba7a",
+      "mode": "synthetic_source_adapters",
+      "status": "passed",
+      "workflow_run_id": 46624123917,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46624123917",
+      "source_commit": "8599a7dec62e7008e360577583408f310c136515",
+      "completed_at": "2026-12-01T10:12:09.051239+00:00",
+      "engine": "CSV / JSONL / PyArrow source adapters"
+    },
+    {
+      "run_id": "00dc3677471642bdaa8d751e217397ed",
+      "mode": "synthetic_api_container",
+      "status": "passed",
+      "workflow_run_id": 46625200713,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46625200713",
+      "source_commit": "d4162efba8f2414eaecaf4abf6b84f178899d9ec",
+      "completed_at": "2026-12-01T10:18:57.544382+00:00",
+      "engine": "Docker / isolated Python evidence API"
+    },
+    {
+      "run_id": "3b780e8efb424fd0894d34a051c9b3e8",
+      "mode": "synthetic_control_acceptance",
+      "status": "passed",
+      "workflow_run_id": 46627093543,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46627093543",
+      "source_commit": "fca40da32cfabf728ef2c256becf194bafe289bd",
+      "completed_at": "2026-12-01T10:30:00.232508+00:00",
+      "engine": "SQLite control plane / PyArrow / policy audit"
     }
   ],
   "schema_version": 1,
@@ -2730,7 +2876,7 @@
   ],
   "release_index": {
     "schema_version": 1,
-    "target_version": "2.0.0",
+    "target_version": "5.5.0",
     "stage": "candidate",
     "capabilities": [
       {
@@ -2900,6 +3046,202 @@
         "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46573385412",
         "source_commit": "a3aabf9eb5092c4ae4d819b85ee63b13e1c66389",
         "completed_at": "2026-12-01T04:07:50.974849+00:00"
+      },
+      {
+        "id": "remote_lakehouse",
+        "name": "Direct S3 lakehouse & JDBC catalog",
+        "domain": "Lakehouse",
+        "report_key": "remote_lakehouse_runs",
+        "guide": "docs/V2.1_REMOTE_LAKEHOUSE.md",
+        "run_id": "37fb1efe68b54710b7d58bc836ef8eed",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46597540958,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46597540958",
+        "source_commit": "6a64edb982465c4850f16f46deb80b43ac5284c5",
+        "completed_at": "2026-12-01T07:24:18.311146+00:00"
+      },
+      {
+        "id": "lakehouse_maintenance",
+        "name": "Iceberg pruning, lifecycle & conflict recovery",
+        "domain": "Lakehouse",
+        "report_key": "lakehouse_maintenance_runs",
+        "guide": "docs/V2.1_CONFLICTS.md",
+        "run_id": "ba1559a481b74248a69b72e2de143b0b",
+        "mode": "synthetic_lakehouse_maintenance",
+        "status": "passed",
+        "workflow_run_id": 46604629533,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46604629533",
+        "source_commit": "167243e6bbd3c9056851cdc50a46b12402cc6da7",
+        "completed_at": "2026-12-01T08:12:32.713149+00:00"
+      },
+      {
+        "id": "trino_serving",
+        "name": "Trino federation & semantic contract",
+        "domain": "Serving",
+        "report_key": "trino_serving_runs",
+        "guide": "docs/V2.2_TRINO_SERVING.md",
+        "run_id": "453806532bc14a78b885d2645ac68000",
+        "mode": "historical_batch",
+        "status": "passed",
+        "workflow_run_id": 46609063616,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46609063616",
+        "source_commit": "a8d3f7174fda64827568162d56f30be4a08900d5",
+        "completed_at": "2026-12-01T08:43:00.482849+00:00"
+      },
+      {
+        "id": "flink_event_time",
+        "name": "Flink event-time windows & late data",
+        "domain": "Streaming",
+        "report_key": "flink_event_time_runs",
+        "guide": "docs/V2.3_FLINK_EVENT_TIME.md",
+        "run_id": "5b9da602236940b19a1363647346eb22",
+        "mode": "synthetic_flink_event_time",
+        "status": "passed",
+        "workflow_run_id": 46612732357,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46612732357",
+        "source_commit": "b4574546d7d9582c07ac07c262bbc7d2ed8bf88a",
+        "completed_at": "2026-12-01T09:04:09.240266+00:00"
+      },
+      {
+        "id": "flink_recovery",
+        "name": "Flink checkpoint & keyed-state recovery",
+        "domain": "Streaming",
+        "report_key": "flink_recovery_runs",
+        "guide": "docs/V2.3_FLINK_RECOVERY.md",
+        "run_id": "e792b50c5aff4dcf9ac3de79f8eac619",
+        "mode": "synthetic_flink_recovery",
+        "status": "passed",
+        "workflow_run_id": 46614080306,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46614080306",
+        "source_commit": "e60ac9220b00a2f58aaa51cb455ff5390f84e589",
+        "completed_at": "2026-12-01T09:12:27.179798+00:00"
+      },
+      {
+        "id": "flink_kafka",
+        "name": "Flink KafkaSource bounded offset replay",
+        "domain": "Streaming",
+        "report_key": "flink_kafka_runs",
+        "guide": "docs/V2.3_FLINK_KAFKA.md",
+        "run_id": "4ad8daceda604628b5c8864665364ac0",
+        "mode": "synthetic_flink_kafka",
+        "status": "passed",
+        "workflow_run_id": 46615308596,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46615308596",
+        "source_commit": "6c80a333788a49f1e58764f50904699dbc184e1d",
+        "completed_at": "2026-12-01T09:20:09.846914+00:00"
+      },
+      {
+        "id": "terraform_lifecycle",
+        "name": "Terraform disposable infrastructure lifecycle",
+        "domain": "Infrastructure",
+        "report_key": "terraform_lifecycle_runs",
+        "guide": "docs/V2.4_TERRAFORM.md",
+        "run_id": "ac1614e5f7af4c06b4ff132dbeabfba7",
+        "mode": "synthetic_terraform_lifecycle",
+        "status": "passed",
+        "workflow_run_id": 46617626509,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46617626509",
+        "source_commit": "2af1fee6f0a7e3f5bbc365d1fa4da6275f301364",
+        "completed_at": "2026-12-01T09:34:07.800358+00:00"
+      },
+      {
+        "id": "partition_recovery",
+        "name": "Spark/Iceberg multi-partition correction & Trino snapshot parity",
+        "domain": "Lakehouse",
+        "report_key": "partition_recovery_runs",
+        "guide": "docs/V3.1_PARTITION_RECOVERY.md",
+        "run_id": "6f5195c357ab41b1bb373c92e77cfef8",
+        "mode": "synthetic_partition_recovery",
+        "status": "passed",
+        "workflow_run_id": 46619531491,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46619531491",
+        "source_commit": "bfa2d714c39f28ff19023aabc8c4ca996d5186ad",
+        "completed_at": "2026-12-01T09:46:13.982503+00:00"
+      },
+      {
+        "id": "targeted_compaction",
+        "name": "Iceberg targeted compaction & cross-engine parity",
+        "domain": "Lakehouse",
+        "report_key": "targeted_compaction_runs",
+        "guide": "docs/V3.2_TARGETED_COMPACTION.md",
+        "run_id": "332d826c07574c1ab4461362b48c0bcf",
+        "mode": "synthetic_targeted_compaction",
+        "status": "passed",
+        "workflow_run_id": 46620922317,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46620922317",
+        "source_commit": "8e638f451fc55f1cd9191e98f60e8f14a5887d2a",
+        "completed_at": "2026-12-01T09:54:28.974164+00:00"
+      },
+      {
+        "id": "snapshot_recovery",
+        "name": "Iceberg main snapshot rollback & restoration",
+        "domain": "Lakehouse",
+        "report_key": "snapshot_recovery_runs",
+        "guide": "docs/V3.3_SNAPSHOT_RECOVERY.md",
+        "run_id": "eb04a4491c1b45d9ae05cec36aa577c5",
+        "mode": "synthetic_snapshot_recovery",
+        "status": "passed",
+        "workflow_run_id": 46622011671,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46622011671",
+        "source_commit": "af58ea10a1a46a86d01844ace909a1cceba259e3",
+        "completed_at": "2026-12-01T10:01:03.745580+00:00"
+      },
+      {
+        "id": "evidence_api",
+        "name": "Validated read-only evidence API & HTTP telemetry",
+        "domain": "Platform",
+        "report_key": "evidence_api_runs",
+        "guide": "docs/V4.1_EVIDENCE_API.md",
+        "run_id": "b5c3f9e5d245492e92a28caa5fd4a0e0",
+        "mode": "synthetic_evidence_api",
+        "status": "passed",
+        "workflow_run_id": 46623280520,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46623280520",
+        "source_commit": "c49dfc5150f01a4a3c84e7644baf0d1adab8efd9",
+        "completed_at": "2026-12-01T10:07:10.480186+00:00"
+      },
+      {
+        "id": "source_adapters",
+        "name": "Multi-source adapters & fail-closed quarantine",
+        "domain": "Ingestion",
+        "report_key": "source_adapters_runs",
+        "guide": "docs/V4.2_SOURCE_ADAPTERS.md",
+        "run_id": "8ae3bfc9563248e2b70c2ae2baf8ba7a",
+        "mode": "synthetic_source_adapters",
+        "status": "passed",
+        "workflow_run_id": 46624123917,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46624123917",
+        "source_commit": "8599a7dec62e7008e360577583408f310c136515",
+        "completed_at": "2026-12-01T10:12:09.051239+00:00"
+      },
+      {
+        "id": "api_container",
+        "name": "Isolated API container deployment & replacement",
+        "domain": "Platform",
+        "report_key": "api_container_runs",
+        "guide": "docs/V4.3_CONTAINER_DEPLOYMENT.md",
+        "run_id": "00dc3677471642bdaa8d751e217397ed",
+        "mode": "synthetic_api_container",
+        "status": "passed",
+        "workflow_run_id": 46625200713,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46625200713",
+        "source_commit": "d4162efba8f2414eaecaf4abf6b84f178899d9ec",
+        "completed_at": "2026-12-01T10:18:57.544382+00:00"
+      },
+      {
+        "id": "control_acceptance",
+        "name": "Bounded control-plane recovery & audited execution",
+        "domain": "Platform",
+        "report_key": "control_acceptance_runs",
+        "guide": "docs/V5.5_RELEASE_ACCEPTANCE.md",
+        "run_id": "3b780e8efb424fd0894d34a051c9b3e8",
+        "mode": "synthetic_control_acceptance",
+        "status": "passed",
+        "workflow_run_id": 46627093543,
+        "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46627093543",
+        "source_commit": "fca40da32cfabf728ef2c256becf194bafe289bd",
+        "completed_at": "2026-12-01T10:30:00.232508+00:00"
       }
     ],
     "governance": {
@@ -2909,5 +3251,5052 @@
       "guide": "docs/V1.6_GOVERNANCE.md"
     },
     "scope": "A candidate index of reviewed experiments, not a service-health dashboard, published version tag or verified deployment."
-  }
+  },
+  "remote_lakehouse_runs": [
+    {
+      "catalog": "PostgreSQL JDBC",
+      "completed_at": "2026-12-01T07:24:18.311146+00:00",
+      "duplicates": 0,
+      "engine": "Spark S3A / Iceberg S3FileIO / PostgreSQL JDBC catalog",
+      "file_io": "S3FileIO",
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "hadoop_version": "3.3.4",
+      "iceberg_version": "1.8.1",
+      "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "input_rows": 1299165,
+      "manifest_sha256": "fcf47adaa8a0a1e30ab3ec5a6b73a0182b70430d7ab4fd499f374bcf9cdd7cd7",
+      "mode": "historical_batch",
+      "objects": {
+        "data": {
+          "bytes": 37842620,
+          "files": 4
+        },
+        "metadata": {
+          "bytes": 8646,
+          "files": 2
+        }
+      },
+      "output_rows": 1299165,
+      "parity": {
+        "append": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "initial": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "reload": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "restored": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "rollback": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "s3a": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        },
+        "time_travel": {
+          "reference_only": 0,
+          "spark_only": 0,
+          "status": "passed"
+        }
+      },
+      "postgres_driver": "42.7.5",
+      "rejected_rows": 0,
+      "run_id": "37fb1efe68b54710b7d58bc836ef8eed",
+      "schema_version": 1,
+      "scope": "Single ephemeral Linux runner. Spark reads content-addressed Silver directly through S3A; Iceberg data and metadata are stored remotely via S3FileIO and table pointers use PostgreSQL JDBC. Exact canonical multiset parity against verified local Silver. New SparkSession, not a process or service restart. Sequential snapshot rollback/restore, no concurrent writers, distributed durability or AWS production claim. Inventory counts referenced active data and metadata-log files, not all bucket objects.",
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "silver_bytes": 26848474,
+      "silver_sha256": "01f5c707b32536485ce2c934e281b3025136e905f2b8afb1b69a2d78fb4d22c0",
+      "snapshot_rows": {
+        "appended": 1299165,
+        "initial": 460724,
+        "restored": 1299165,
+        "rolled_back": 460724
+      },
+      "snapshots": {
+        "appended": "6794381157752032943",
+        "initial": "6967739952696496115",
+        "reloaded": "6794381157752032943",
+        "restored": "6794381157752032943",
+        "rolled_back": "6967739952696496115"
+      },
+      "source_date": "2025-01-02",
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "timings_seconds": {
+        "append_commit": 4.586699,
+        "append_parity": 14.625803,
+        "initial_commit": 6.389506,
+        "initial_parity": 8.134247,
+        "reload_parity": 13.329565,
+        "restore": 0.054131,
+        "restore_parity": 13.842073,
+        "rollback": 0.138944,
+        "rollback_parity": 5.67106,
+        "s3a_parity": 21.215605,
+        "time_travel": 5.769474
+      },
+      "validation": {
+        "appended_snapshot_parity": true,
+        "catalog_reload": true,
+        "direct_s3a_read": true,
+        "final_restore_parity": true,
+        "initial_snapshot_parity": true,
+        "remote_data_files": true,
+        "remote_metadata_files": true,
+        "rollback_parity": true,
+        "time_travel_parity": true,
+        "verified_source_manifest": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46597540958",
+      "workflow_run_id": 46597540958,
+      "source_commit": "6a64edb982465c4850f16f46deb80b43ac5284c5"
+    }
+  ],
+  "lakehouse_maintenance_runs": [
+    {
+      "completed_at": "2026-12-01T08:12:32.713149+00:00",
+      "conflicts": {
+        "base_rows": 4,
+        "conflict_rejected": true,
+        "fresh_commit": true,
+        "parity": {
+          "only_actual": 0,
+          "only_expected": 0
+        },
+        "recovered_rows": 6,
+        "scope": "Deterministic interleaving of real Iceberg transactions on a synthetic six-row table; stale overwrite is rejected and a new overwrite preserves winning append. Not simultaneous worker threads or distributed stress testing.",
+        "winner_preserved": true,
+        "winning_rows": 6
+      },
+      "engine": "Iceberg / S3FileIO / JDBC catalog maintenance",
+      "hadoop_version": "3.3.4",
+      "iceberg_version": "1.8.1",
+      "image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "lifecycle": {
+        "active_files_preserved": true,
+        "active_parity": {
+          "only_actual": 0,
+          "only_expected": 0
+        },
+        "active_rows": 4,
+        "expired_snapshot_absent": true,
+        "orphan_absent": true,
+        "orphan_candidates": 1,
+        "orphans_removed": 1,
+        "scope": "Disposable synthetic table; explicit old snapshot ID, dedicated orphan prefix, Iceberg Action candidate discovery with no-op deletion, exact allowlist before single S3 DELETE. Future cutoff is for this isolated fixture only, not production retention.",
+        "snapshots_after": 1,
+        "snapshots_before": 2
+      },
+      "mode": "synthetic_lakehouse_maintenance",
+      "postgres_driver": "42.7.5",
+      "pruning": {
+        "all_files": 4,
+        "candidate_files": 1,
+        "candidate_subset": true,
+        "matched_rows": 6,
+        "parity": {
+          "only_expected": 0,
+          "only_filtered": 0
+        },
+        "rows": 24,
+        "scope": "Synthetic four-partition fixture; Java Iceberg scan plan file counts, not measured physical I/O or speedup."
+      },
+      "run_id": "ba1559a481b74248a69b72e2de143b0b",
+      "schema_version": 1,
+      "scope": "Three isolated synthetic experiments in a single disposable S3/JDBC/Spark runtime. No historical source rows, latency benchmark, production deletion policy or multi-node stress test.",
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46604629533",
+      "workflow_run_id": 46604629533,
+      "source_commit": "167243e6bbd3c9056851cdc50a46b12402cc6da7"
+    }
+  ],
+  "trino_serving_runs": [
+    {
+      "completed_at": "2026-12-01T08:43:00.482849+00:00",
+      "current_rows": 1299165,
+      "dimension_labels": [
+        "buyer_maker",
+        "buyer_taker"
+      ],
+      "duplicates": 0,
+      "engine": "Trino / Spark / Iceberg / PostgreSQL federation",
+      "federated_rows": 1299165,
+      "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+      "initial_rows": 460724,
+      "input_rows": 1299165,
+      "manifest_sha256": "617a0887a8f4dc4782cf6fdef9f9c54e32dec3a2db951bb7c12e7881e4ebdde3",
+      "mode": "historical_batch",
+      "output_rows": 1299165,
+      "rejected_rows": 0,
+      "run_id": "453806532bc14a78b885d2645ac68000",
+      "s3_image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "sample_mismatches": 0,
+      "sample_rows": 128,
+      "schema_version": 1,
+      "scope": "One historical symbol/day. Trino reads Spark-written Iceberg snapshots in S3 via shared PostgreSQL JDBC catalog, and joins a two-row synthetic PostgreSQL dimension. Exact daily grouped row/distinct-ID counts, base quantity sum and price extrema versus Spark, plus 128 ordered rows on five fields. Not full historical row-level parity, distributed performance, production semantic service or persistent infrastructure.",
+      "semantic_contract_sha256": "bccfb4eec2622c4aea1becccf8b6029a6341b96a3fa2670a2059279cb96dbee5",
+      "semantic_groups": {
+        "current": [
+          {
+            "aggregate_trade_count": 655054,
+            "base_quantity": "10915.96986",
+            "buyer_is_maker": false,
+            "distinct_aggregate_trade_ids": 655054,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "97839.5",
+            "min_price": "94392.01",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          },
+          {
+            "aggregate_trade_count": 644111,
+            "base_quantity": "11054.51962",
+            "buyer_is_maker": true,
+            "distinct_aggregate_trade_ids": 644111,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "97839.49",
+            "min_price": "94392",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          }
+        ],
+        "federated": [
+          {
+            "aggregate_trade_count": 655054,
+            "base_quantity": "10915.96986",
+            "buyer_is_maker": false,
+            "distinct_aggregate_trade_ids": 655054,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "97839.5",
+            "min_price": "94392.01",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          },
+          {
+            "aggregate_trade_count": 644111,
+            "base_quantity": "11054.51962",
+            "buyer_is_maker": true,
+            "distinct_aggregate_trade_ids": 644111,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "97839.49",
+            "min_price": "94392",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          }
+        ],
+        "initial": [
+          {
+            "aggregate_trade_count": 233978,
+            "base_quantity": "4595.05635",
+            "buyer_is_maker": false,
+            "distinct_aggregate_trade_ids": 233978,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "96876.38",
+            "min_price": "94392.01",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          },
+          {
+            "aggregate_trade_count": 226746,
+            "base_quantity": "4255.04077",
+            "buyer_is_maker": true,
+            "distinct_aggregate_trade_ids": 226746,
+            "event_date": "2025-01-02",
+            "market_type": "spot",
+            "max_price": "96876.37",
+            "min_price": "94392",
+            "symbol": "BTCUSDT",
+            "venue": "binance"
+          }
+        ]
+      },
+      "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+      "snapshots": {
+        "current": "3380076549261083885",
+        "initial": "282817920782482963"
+      },
+      "source_date": "2025-01-02",
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "symbol": "BTCUSDT",
+      "trino_image": "trinodb/trino:480",
+      "trino_version": "480",
+      "validation": {
+        "current_metric_parity": true,
+        "dimension_coverage": true,
+        "exact_bounded_row_parity": true,
+        "exact_distinct_grain": true,
+        "federated_metric_parity": true,
+        "runtime_version": true,
+        "semantic_contract": true,
+        "snapshot_parity": true,
+        "source_manifest": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46609063616",
+      "workflow_run_id": 46609063616,
+      "source_commit": "a8d3f7174fda64827568162d56f30be4a08900d5"
+    }
+  ],
+  "flink_event_time_runs": [
+    {
+      "accepted_quantity_units": 35,
+      "accepted_rows": 7,
+      "allowed_lateness_ms": 5000,
+      "completed_at": "2026-12-01T09:04:09.240266+00:00",
+      "engine": "Apache Flink Java DataStream",
+      "final_windows": 5,
+      "flink_version": "1.20.5",
+      "input_quantity_units": 44,
+      "input_rows": 8,
+      "late_quantity_units": 9,
+      "late_rows": 1,
+      "mode": "synthetic_flink_event_time",
+      "observed_outputs": [
+        "L|A|7|2000|9",
+        "W|A|0|2|5",
+        "W|A|0|3|10",
+        "W|A|10000|1|4",
+        "W|A|20000|1|8",
+        "W|B|0|1|7",
+        "W|B|10000|1|6"
+      ],
+      "out_of_order_ms": 1000,
+      "run_id": "5b9da602236940b19a1363647346eb22",
+      "schema_version": 1,
+      "scope": "Eight ordered-arrival synthetic events on one bounded streaming job, parallelism one, explicit event-driven watermarks. Real keyed event-time windows and retained window state, allowed-late re-firing and expired-late side output. Integer quantity units. No Kafka, checkpoint/restart, distributed throughput or production exactly-once claim.",
+      "status": "passed",
+      "validation": {
+        "accepted_count_conservation": true,
+        "exact_final_window_state": true,
+        "expired_late_multiset": true,
+        "quantity_conservation": true,
+        "runtime_version": true,
+        "window_revision_multiset": true
+      },
+      "window_emissions": 6,
+      "window_ms": 10000,
+      "window_revisions": 1,
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46612732357",
+      "workflow_run_id": 46612732357,
+      "source_commit": "b4574546d7d9582c07ac07c262bbc7d2ed8bf88a"
+    }
+  ],
+  "flink_recovery_runs": [
+    {
+      "checkpoint_id": "1",
+      "checkpoint_interval_ms": 200,
+      "checkpoint_storage": "local_filesystem",
+      "completed_at": "2026-12-01T09:12:27.179798+00:00",
+      "engine": "Apache Flink checkpoint and keyed-state recovery",
+      "failure_markers": [
+        "NEXUS_RECOVERY_INJECTED|1|4|0"
+      ],
+      "flink_version": "1.20.5",
+      "injected_failures": 1,
+      "input_rows": 8,
+      "keyed_results": {
+        "A": {
+          "last_id": 7,
+          "quantity_units": 20,
+          "rows": 4
+        },
+        "B": {
+          "last_id": 8,
+          "quantity_units": 24,
+          "rows": 4
+        }
+      },
+      "mode": "synthetic_flink_recovery",
+      "observed_outputs": [
+        "R|A|4|20|7|1",
+        "R|B|4|24|8|1"
+      ],
+      "parallelism": 1,
+      "quantity_units": 44,
+      "recovered_rows": 8,
+      "restart_attempt": 1,
+      "restore_markers": [
+        "NEXUS_RECOVERY_RESTORED|4|1"
+      ],
+      "restored_offset": 4,
+      "run_id": "e792b50c5aff4dcf9ac3de79f8eac619",
+      "schema_version": 1,
+      "scope": "One local Flink task failure after a completed four-event prefix checkpoint; checkpointed source offset resumes at four, keyed state retains prefix and processes four remaining events. One permitted restart, local filesystem storage, bounded synthetic fixture. No speculative post-checkpoint replay, Kafka offsets, process/host loss, transactional external sink or production end-to-end exactly-once claim.",
+      "status": "passed",
+      "validation": {
+        "completed_checkpoint_before_failure": true,
+        "exact_keyed_state": true,
+        "restart_attempt": true,
+        "restored_source_offset": true,
+        "row_quantity_conservation": true,
+        "runtime_version": true,
+        "single_injected_failure": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46614080306",
+      "workflow_run_id": 46614080306,
+      "source_commit": "e60ac9220b00a2f58aaa51cb455ff5390f84e589"
+    }
+  ],
+  "flink_kafka_runs": [
+    {
+      "broker_end_offsets": {
+        "0": 6,
+        "1": 6
+      },
+      "broker_image": "apache/kafka:3.8.1",
+      "completed_at": "2026-12-01T09:20:09.846914+00:00",
+      "connector_version": "3.3.0-1.20",
+      "engine": "Apache Flink KafkaSource bounded replay",
+      "flink_version": "1.20.5",
+      "full_rows": 12,
+      "kafka_client_version": "3.4.0",
+      "mode": "synthetic_flink_kafka",
+      "observed_ends": [
+        "END|0|6",
+        "END|1|6"
+      ],
+      "observed_full": [
+        "0|0|K0|1",
+        "0|1|K0|2",
+        "0|2|K0|3",
+        "0|3|K0|4",
+        "0|4|K0|5",
+        "0|5|K0|6",
+        "1|0|K1|101",
+        "1|1|K1|102",
+        "1|2|K1|103",
+        "1|3|K1|104",
+        "1|4|K1|105",
+        "1|5|K1|106"
+      ],
+      "observed_suffix": [
+        "0|3|K0|4",
+        "0|4|K0|5",
+        "0|5|K0|6",
+        "1|3|K1|104",
+        "1|4|K1|105",
+        "1|5|K1|106"
+      ],
+      "partition_rows": {
+        "0": 6,
+        "1": 6
+      },
+      "run_id": "4ad8daceda604628b5c8864665364ac0",
+      "schema_version": 1,
+      "scope": "Two fresh bounded Flink jobs read actual Kafka partition offsets [0,6) and [3,6) on a two-partition synthetic topic. Exact payload and offset parity. Explicit offsets, not restored Kafka checkpoint offsets; no Kafka transactional sink, live ingestion, or end-to-end exactly-once claim.",
+      "start_offsets": {
+        "full": 0,
+        "suffix": 3
+      },
+      "status": "passed",
+      "stop_offset_exclusive": 6,
+      "suffix_rows": 6,
+      "validation": {
+        "broker_end_offsets": true,
+        "full_offset_payload_parity": true,
+        "partition_row_conservation": true,
+        "runtime_version": true,
+        "suffix_offset_payload_parity": true,
+        "suffix_subset": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46615308596",
+      "workflow_run_id": 46615308596,
+      "source_commit": "6c80a333788a49f1e58764f50904699dbc184e1d"
+    }
+  ],
+  "terraform_lifecycle_runs": [
+    {
+      "completed_at": "2026-12-01T09:34:07.800358+00:00",
+      "containers_removed": 2,
+      "create_actions": {
+        "docker_container.kafka": "create",
+        "docker_container.postgres": "create",
+        "docker_image.kafka": "create",
+        "docker_image.postgres": "create",
+        "docker_network.lab": "create"
+      },
+      "destroy_actions": {
+        "docker_container.kafka": "delete",
+        "docker_container.postgres": "delete",
+        "docker_image.kafka": "delete",
+        "docker_image.postgres": "delete",
+        "docker_network.lab": "delete"
+      },
+      "docker_provider_version": "3.6.2",
+      "engine": "Terraform local Docker infrastructure",
+      "kafka_observed": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "mode": "synthetic_terraform_lifecycle",
+      "networks_removed": 1,
+      "postgres_observed": [
+        "1|alpha",
+        "2|beta"
+      ],
+      "published_ports": 0,
+      "run_id": "ac1614e5f7af4c06b4ff132dbeabfba7",
+      "schema_version": 1,
+      "scope": "Disposable local Docker provider lifecycle: five managed resources, two actual service probes, zero-change repeat plan, verified destroy. Images deliberately retained in local cache. No cloud account, remote state, high availability, production networking or cloud deployment claim.",
+      "second_plan_exit_code": 0,
+      "state_after_apply": [
+        "docker_container.kafka",
+        "docker_container.postgres",
+        "docker_image.kafka",
+        "docker_image.postgres",
+        "docker_network.lab"
+      ],
+      "state_after_destroy": [],
+      "status": "passed",
+      "terraform_version": "1.11.4",
+      "validation": {
+        "applied_resources": true,
+        "empty_state_after_destroy": true,
+        "exact_create_plan": true,
+        "exact_destroy_plan": true,
+        "isolated_resources_removed": true,
+        "kafka_roundtrip": true,
+        "no_published_ports": true,
+        "pinned_runtime": true,
+        "postgres_sql": true,
+        "second_plan_no_changes": true,
+        "validated_configuration": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46617626509",
+      "workflow_run_id": 46617626509,
+      "source_commit": "2af1fee6f0a7e3f5bbc365d1fa4da6275f301364"
+    }
+  ],
+  "partition_recovery_runs": [
+    {
+      "completed_at": "2026-12-01T09:46:13.982503+00:00",
+      "corrected_rows": 1,
+      "engine": "Spark / Iceberg / Trino multi-partition recovery",
+      "iceberg_version": "1.8.1",
+      "mode": "synthetic_partition_recovery",
+      "observed": {
+        "spark_corrected": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.723456789012345678",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "spark_initial": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "spark_time_travel": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "trino_current": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.723456789012345678",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "trino_time_travel": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ]
+      },
+      "partition_counts": {
+        "2025-01-02/BTCUSDT": 4,
+        "2025-01-02/ETHUSDT": 4,
+        "2025-01-03/BTCUSDT": 4,
+        "2025-01-03/ETHUSDT": 4,
+        "2025-01-04/BTCUSDT": 4,
+        "2025-01-04/ETHUSDT": 4
+      },
+      "run_id": "6f5195c357ab41b1bb373c92e77cfef8",
+      "schema_version": 1,
+      "scope": "Synthetic six date/symbol partitions, full seven-field fixture multiset parity across Spark and Trino. One dynamic partition overwrite, retained initial snapshot and unaffected partition parity. No historical archive, distributed benchmark, production recovery or cross-engine transaction claim.",
+      "snapshots": {
+        "corrected": "342647779222904465",
+        "initial": "8686678158280149658"
+      },
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "target_partition": [
+        "2025-01-03",
+        "ETHUSDT"
+      ],
+      "trino_version": "480",
+      "validation": {
+        "corrected_spark_parity": true,
+        "current_trino_parity": true,
+        "distinct_snapshots": true,
+        "initial_snapshot_spark_parity": true,
+        "initial_snapshot_trino_parity": true,
+        "initial_spark_parity": true,
+        "partition_scope": true,
+        "runtime_versions": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46619531491",
+      "workflow_run_id": 46619531491,
+      "source_commit": "bfa2d714c39f28ff19023aabc8c4ca996d5186ad"
+    }
+  ],
+  "targeted_compaction_runs": [
+    {
+      "completed_at": "2026-12-01T09:54:28.974164+00:00",
+      "engine": "Spark / Iceberg targeted compaction / Trino",
+      "file_summary": {
+        "after_bytes": 48438,
+        "after_files": 21,
+        "before_bytes": 55207,
+        "before_files": 24,
+        "target_after": 1,
+        "target_before": 4
+      },
+      "files_after": {
+        "2025-01-02/BTCUSDT": [
+          {
+            "bytes": 2301,
+            "id": "12db936aab248596aa4ad5140a19ec38a114e06f0e5e5dc1f84d19c5957b573a",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "5717b6e805269ab91376d99a84036c0c7da9b1123368dcf75d8fe76161dc83ab",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "5f8504b6cf105af091bdb0f9279ac839da5cf0f801589b2e5326577ce12d01a8",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "a47160e7c2c5af662f5663675a32d73dec5f7dd01d8b5fbc72deecf6dc6248ce",
+            "rows": 1
+          }
+        ],
+        "2025-01-02/ETHUSDT": [
+          {
+            "bytes": 2300,
+            "id": "01ad4d4c0eb4202a617100bd64266bbb997ccd3c5441a51c272729eb67262ff7",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "dd7ca45492fbcff50ed7ecf3e94af135c927c4829bd6e3bac7e24c97269a54a1",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "e3d7aa9322538f81642f48b2881129d92ce717df69ec8fa58f2b2165e1ff076b",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "f3c8b6d24dc9389e067722336f936a06e638fee4f9e5f4105f2b7014d561e018",
+            "rows": 1
+          }
+        ],
+        "2025-01-03/BTCUSDT": [
+          {
+            "bytes": 2300,
+            "id": "1decc4f716fe467e6c6cdbeb2bbc7ecc9f196333853a80593e1c861648522160",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "54ec1b018d1c6a1d6d77ec9d5af37e0ff848752914e9681107863769a2059029",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "7f7af480a53253acc064d8f70923c405564698d2b6d2c3b4acd10306a71f314c",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "e91911b8f93f2beb5daf6639a0386441831113e44ce92cdd0085392b3020221e",
+            "rows": 1
+          }
+        ],
+        "2025-01-03/ETHUSDT": [
+          {
+            "bytes": 2431,
+            "id": "2e681269c63e72b05eb0d4d16ad861e4706a97cd038d5faf3e322466b03afd5d",
+            "rows": 4
+          }
+        ],
+        "2025-01-04/BTCUSDT": [
+          {
+            "bytes": 2301,
+            "id": "1adc012590c99e5d366544c1ec7178debef05c8538428257aa08c00f1c7c1374",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "525f846be2af3dac11828f5f5300e4faaa0898f9c264377f905520e0b2a2b138",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "6dfc3baff83d017246ad648d44175a015697522dfc5cf0936e7095c21023f058",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "c6dc4cd5bfdfda3e5a14e368dcef41f1a85c59001e7e5950c466ad4420bbd848",
+            "rows": 1
+          }
+        ],
+        "2025-01-04/ETHUSDT": [
+          {
+            "bytes": 2300,
+            "id": "6327d7db959db639f3f0b0921c0bb5ca1d06604a79e7d439739f467b1133fd45",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "851b0a90de48e269ecb3ce2cde8be0364d384301f2d04d01dc7c6b54691d0a5e",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "bac4d44442c91978c6afab1e8f27b5901cb94ae15c26c344cfef74a4d1346f3b",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "dff03db8c72bb2d8c0ce0b7ccbcfbe02df0a43f4a109e43e49472339668dbe8c",
+            "rows": 1
+          }
+        ]
+      },
+      "files_before": {
+        "2025-01-02/BTCUSDT": [
+          {
+            "bytes": 2301,
+            "id": "12db936aab248596aa4ad5140a19ec38a114e06f0e5e5dc1f84d19c5957b573a",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "5717b6e805269ab91376d99a84036c0c7da9b1123368dcf75d8fe76161dc83ab",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "5f8504b6cf105af091bdb0f9279ac839da5cf0f801589b2e5326577ce12d01a8",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "a47160e7c2c5af662f5663675a32d73dec5f7dd01d8b5fbc72deecf6dc6248ce",
+            "rows": 1
+          }
+        ],
+        "2025-01-02/ETHUSDT": [
+          {
+            "bytes": 2300,
+            "id": "01ad4d4c0eb4202a617100bd64266bbb997ccd3c5441a51c272729eb67262ff7",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "dd7ca45492fbcff50ed7ecf3e94af135c927c4829bd6e3bac7e24c97269a54a1",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "e3d7aa9322538f81642f48b2881129d92ce717df69ec8fa58f2b2165e1ff076b",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "f3c8b6d24dc9389e067722336f936a06e638fee4f9e5f4105f2b7014d561e018",
+            "rows": 1
+          }
+        ],
+        "2025-01-03/BTCUSDT": [
+          {
+            "bytes": 2300,
+            "id": "1decc4f716fe467e6c6cdbeb2bbc7ecc9f196333853a80593e1c861648522160",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "54ec1b018d1c6a1d6d77ec9d5af37e0ff848752914e9681107863769a2059029",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "7f7af480a53253acc064d8f70923c405564698d2b6d2c3b4acd10306a71f314c",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "e91911b8f93f2beb5daf6639a0386441831113e44ce92cdd0085392b3020221e",
+            "rows": 1
+          }
+        ],
+        "2025-01-03/ETHUSDT": [
+          {
+            "bytes": 2300,
+            "id": "2e37e5906a0255e219809e82ee79fd770dadcfbb9983fd710ad401630e0f3409",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "7edaf0f4acc5345f6209810061a7d27420b69454f9a54688f2b716eb46af2e77",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "824c9359faa211f1a305807d642dede24f560ce717b60e8f533dd873c869b03f",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "c0004d21a50ca6ad17e9a648997a292559fcf7eef231d081e9e57bdce74ca546",
+            "rows": 1
+          }
+        ],
+        "2025-01-04/BTCUSDT": [
+          {
+            "bytes": 2301,
+            "id": "1adc012590c99e5d366544c1ec7178debef05c8538428257aa08c00f1c7c1374",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "525f846be2af3dac11828f5f5300e4faaa0898f9c264377f905520e0b2a2b138",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "6dfc3baff83d017246ad648d44175a015697522dfc5cf0936e7095c21023f058",
+            "rows": 1
+          },
+          {
+            "bytes": 2301,
+            "id": "c6dc4cd5bfdfda3e5a14e368dcef41f1a85c59001e7e5950c466ad4420bbd848",
+            "rows": 1
+          }
+        ],
+        "2025-01-04/ETHUSDT": [
+          {
+            "bytes": 2300,
+            "id": "6327d7db959db639f3f0b0921c0bb5ca1d06604a79e7d439739f467b1133fd45",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "851b0a90de48e269ecb3ce2cde8be0364d384301f2d04d01dc7c6b54691d0a5e",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "bac4d44442c91978c6afab1e8f27b5901cb94ae15c26c344cfef74a4d1346f3b",
+            "rows": 1
+          },
+          {
+            "bytes": 2300,
+            "id": "dff03db8c72bb2d8c0ce0b7ccbcfbe02df0a43f4a109e43e49472339668dbe8c",
+            "rows": 1
+          }
+        ]
+      },
+      "iceberg_version": "1.8.1",
+      "mode": "synthetic_targeted_compaction",
+      "observed": {
+        "spark_after": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "spark_before": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "spark_prior": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "trino_current": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ],
+        "trino_prior": [
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10000,
+            "10.000000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10001,
+            "10.100000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10002,
+            "10.200000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "BTCUSDT",
+            10003,
+            "10.300000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10010,
+            "10.500000000000000000",
+            "0.123456789012345678",
+            1735776000000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10011,
+            "10.600000000000000000",
+            "0.123456789012345678",
+            1735776001000000,
+            false
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10012,
+            "10.700000000000000000",
+            "0.123456789012345678",
+            1735776002000000,
+            true
+          ],
+          [
+            "2025-01-02",
+            "ETHUSDT",
+            10013,
+            "10.800000000000000000",
+            "0.123456789012345678",
+            1735776003000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10100,
+            "11.000000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10101,
+            "11.100000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10102,
+            "11.200000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "BTCUSDT",
+            10103,
+            "11.300000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10110,
+            "11.500000000000000000",
+            "0.123456789012345678",
+            1735862400000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10111,
+            "11.600000000000000000",
+            "0.123456789012345678",
+            1735862401000000,
+            false
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10112,
+            "11.700000000000000000",
+            "0.123456789012345678",
+            1735862402000000,
+            true
+          ],
+          [
+            "2025-01-03",
+            "ETHUSDT",
+            10113,
+            "11.800000000000000000",
+            "0.123456789012345678",
+            1735862403000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10200,
+            "12.000000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10201,
+            "12.100000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10202,
+            "12.200000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "BTCUSDT",
+            10203,
+            "12.300000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10210,
+            "12.500000000000000000",
+            "0.123456789012345678",
+            1735948800000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10211,
+            "12.600000000000000000",
+            "0.123456789012345678",
+            1735948801000000,
+            false
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10212,
+            "12.700000000000000000",
+            "0.123456789012345678",
+            1735948802000000,
+            true
+          ],
+          [
+            "2025-01-04",
+            "ETHUSDT",
+            10213,
+            "12.800000000000000000",
+            "0.123456789012345678",
+            1735948803000000,
+            false
+          ]
+        ]
+      },
+      "rewrite": {
+        "added": 1,
+        "rewritten": 4
+      },
+      "rewrite_seconds": 0.7287954800000023,
+      "run_id": "332d826c07574c1ab4461362b48c0bcf",
+      "schema_version": 1,
+      "scope": "Synthetic 24-row six-partition Iceberg fixture. Four append batches create four files per partition; selective binpack rewrites one partition only. Exact file identity and seven-field row parity across Spark and Trino. Metadata file sizes and one rewrite duration are observations, not a throughput or production speedup claim.",
+      "snapshots": {
+        "after": "4555262550332404908",
+        "before": "8776056005729140223"
+      },
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "target_partition": [
+        "2025-01-03",
+        "ETHUSDT"
+      ],
+      "trino_version": "480",
+      "validation": {
+        "distinct_snapshots": true,
+        "rewrite_result_accounting": true,
+        "runtime_versions": true,
+        "small_file_fixture": true,
+        "spark_current_parity": true,
+        "spark_prior_parity": true,
+        "target_file_reduction": true,
+        "trino_current_parity": true,
+        "trino_prior_parity": true,
+        "untouched_files_preserved": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46620922317",
+      "workflow_run_id": 46620922317,
+      "source_commit": "8e638f451fc55f1cd9191e98f60e8f14a5887d2a"
+    }
+  ],
+  "snapshot_recovery_runs": [
+    {
+      "completed_at": "2026-12-01T10:01:03.745580+00:00",
+      "engine": "Iceberg main snapshot recovery / Spark / Trino",
+      "iceberg_version": "1.8.1",
+      "mode": "synthetic_snapshot_recovery",
+      "phases": {
+        "corrected": {
+          "partition_counts": {
+            "2025-01-02/BTCUSDT": 4,
+            "2025-01-02/ETHUSDT": 4,
+            "2025-01-03/BTCUSDT": 4,
+            "2025-01-03/ETHUSDT": 4,
+            "2025-01-04/BTCUSDT": 4,
+            "2025-01-04/ETHUSDT": 4
+          },
+          "snapshot_id": "2238727842030962501",
+          "spark_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.723456789012345678",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "trino_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.723456789012345678",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "visibility_attempts": 1,
+          "visibility_seconds": 1.4786287480000055
+        },
+        "restored": {
+          "partition_counts": {
+            "2025-01-02/BTCUSDT": 4,
+            "2025-01-02/ETHUSDT": 4,
+            "2025-01-03/BTCUSDT": 4,
+            "2025-01-03/ETHUSDT": 4,
+            "2025-01-04/BTCUSDT": 4,
+            "2025-01-04/ETHUSDT": 4
+          },
+          "snapshot_id": "2238727842030962501",
+          "spark_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.723456789012345678",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "trino_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.723456789012345678",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "visibility_attempts": 1,
+          "visibility_seconds": 0.21171756399999708
+        },
+        "rolled_back": {
+          "partition_counts": {
+            "2025-01-02/BTCUSDT": 4,
+            "2025-01-02/ETHUSDT": 4,
+            "2025-01-03/BTCUSDT": 4,
+            "2025-01-03/ETHUSDT": 4,
+            "2025-01-04/BTCUSDT": 4,
+            "2025-01-04/ETHUSDT": 4
+          },
+          "snapshot_id": "5269832337977158575",
+          "spark_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.600000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "trino_rows": [
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10000,
+              "10.000000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10001,
+              "10.100000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10002,
+              "10.200000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "BTCUSDT",
+              10003,
+              "10.300000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10010,
+              "10.500000000000000000",
+              "0.123456789012345678",
+              1735776000000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10011,
+              "10.600000000000000000",
+              "0.123456789012345678",
+              1735776001000000,
+              false
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10012,
+              "10.700000000000000000",
+              "0.123456789012345678",
+              1735776002000000,
+              true
+            ],
+            [
+              "2025-01-02",
+              "ETHUSDT",
+              10013,
+              "10.800000000000000000",
+              "0.123456789012345678",
+              1735776003000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10100,
+              "11.000000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10101,
+              "11.100000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10102,
+              "11.200000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "BTCUSDT",
+              10103,
+              "11.300000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10110,
+              "11.500000000000000000",
+              "0.123456789012345678",
+              1735862400000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10111,
+              "11.600000000000000000",
+              "0.123456789012345678",
+              1735862401000000,
+              false
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10112,
+              "11.700000000000000000",
+              "0.123456789012345678",
+              1735862402000000,
+              true
+            ],
+            [
+              "2025-01-03",
+              "ETHUSDT",
+              10113,
+              "11.800000000000000000",
+              "0.123456789012345678",
+              1735862403000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10200,
+              "12.000000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10201,
+              "12.100000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10202,
+              "12.200000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "BTCUSDT",
+              10203,
+              "12.300000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10210,
+              "12.500000000000000000",
+              "0.123456789012345678",
+              1735948800000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10211,
+              "12.600000000000000000",
+              "0.123456789012345678",
+              1735948801000000,
+              false
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10212,
+              "12.700000000000000000",
+              "0.123456789012345678",
+              1735948802000000,
+              true
+            ],
+            [
+              "2025-01-04",
+              "ETHUSDT",
+              10213,
+              "12.800000000000000000",
+              "0.123456789012345678",
+              1735948803000000,
+              false
+            ]
+          ],
+          "visibility_attempts": 1,
+          "visibility_seconds": 0.31131766800001515
+        }
+      },
+      "retained_snapshots": [
+        "2238727842030962501",
+        "5269832337977158575"
+      ],
+      "run_id": "eb04a4491c1b45d9ae05cec36aa577c5",
+      "schema_version": 1,
+      "scope": "Synthetic six-partition 24-row fixture. Spark changes the actual Iceberg main pointer to the earlier snapshot and then restores the corrected snapshot. Both Spark and Trino read current rows at all three phases. Single-session visibility timings include query time and retries; no production recovery-time or concurrent-writer claim.",
+      "snapshots": {
+        "corrected": "2238727842030962501",
+        "initial": "5269832337977158575"
+      },
+      "spark_version": "3.5.5",
+      "status": "passed",
+      "trino_version": "480",
+      "validation": {
+        "actual_restore_pointer": true,
+        "actual_rollback_pointer": true,
+        "distinct_snapshots": true,
+        "initial_corrected_pointer": true,
+        "partition_conservation": true,
+        "retained_snapshot_history": true,
+        "runtime_versions": true,
+        "spark_parity_all_phases": true,
+        "trino_parity_all_phases": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46622011671",
+      "workflow_run_id": 46622011671,
+      "source_commit": "af58ea10a1a46a86d01844ace909a1cceba259e3"
+    }
+  ],
+  "evidence_api_runs": [
+    {
+      "capability_count": 22,
+      "completed_at": "2026-12-01T10:07:10.480186+00:00",
+      "engine": "Python loopback HTTP evidence API",
+      "mode": "synthetic_evidence_api",
+      "requests_total": 8,
+      "run_count": 22,
+      "run_id": "b5c3f9e5d245492e92a28caa5fd4a0e0",
+      "schema_version": 1,
+      "scope": "Disposable loopback HTTP API serving allowlisted metadata from a validated static evidence snapshot. Observed request counters are process-local synthetic test traffic, not pipeline success rate, production uptime, or a deployed service.",
+      "snapshot_sha256": "91dba081df7e0fc3f67d6b29d3f324f050224c3eb07094d6d859524ed64264ed",
+      "status": "passed",
+      "status_counts": {
+        "200": 5,
+        "400": 1,
+        "404": 1,
+        "405": 1
+      },
+      "target_version": "3.3.0",
+      "validation": {
+        "bad_parameter": true,
+        "capability_parity": true,
+        "pagination": true,
+        "read_only": true,
+        "readiness": true,
+        "run_detail": true,
+        "tampered_snapshot_rejected": true,
+        "telemetry": true,
+        "unknown_run": true,
+        "validated_startup": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46623280520",
+      "workflow_run_id": 46623280520,
+      "source_commit": "c49dfc5150f01a4a3c84e7644baf0d1adab8efd9"
+    }
+  ],
+  "source_adapters_runs": [
+    {
+      "cache_hit": true,
+      "completed_at": "2026-12-01T10:12:09.051239+00:00",
+      "contract_sha256": "c632dd5d96407c3327d5d81510e411a8ab0db7ab1eaaa17e26ed4984e91c23c7",
+      "cross_source_shared_ids": 3,
+      "engine": "CSV / JSONL / PyArrow source adapters",
+      "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+      "mode": "synthetic_source_adapters",
+      "parquet_sha256": "4f5736869bc4419b8112c1f90820c40ac115e15836afdea7bde8d1f4a1535ecb",
+      "pointer_preserved": true,
+      "published_rows": 6,
+      "quarantine_rules": [
+        "conflict",
+        "invalid_row"
+      ],
+      "rejected_batches": 2,
+      "run_id": "8ae3bfc9563248e2b70c2ae2baf8ba7a",
+      "schema_version": 1,
+      "scope": "Two synthetic source formats with independently scoped event IDs, explicit timestamp units and decimal(38,18) local Parquet. Invalid or conflicting rows reject the entire batch and preserve the previous generation. No external exchange connectivity, streaming ingestion, distributed transaction or production quarantine store.",
+      "source_counts": {
+        "fixture_csv": {
+          "accepted": 3,
+          "duplicates": 1,
+          "input": 4,
+          "rejected": 0
+        },
+        "fixture_jsonl": {
+          "accepted": 3,
+          "duplicates": 0,
+          "input": 3,
+          "rejected": 0
+        }
+      },
+      "status": "passed",
+      "validation": {
+        "conflict_quarantine": true,
+        "contract": true,
+        "duplicate_collapse": true,
+        "exact_decimal_storage": true,
+        "explicit_timestamp_units": true,
+        "idempotent_generation": true,
+        "invalid_row_quarantine": true,
+        "parquet_roundtrip": true,
+        "previous_pointer_preserved": true,
+        "row_accounting": true,
+        "source_identity": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46624123917",
+      "workflow_run_id": 46624123917,
+      "source_commit": "8599a7dec62e7008e360577583408f310c136515"
+    }
+  ],
+  "api_container_runs": [
+    {
+      "capability_count": 24,
+      "completed_at": "2026-12-01T10:18:57.544382+00:00",
+      "engine": "Docker / isolated Python evidence API",
+      "mode": "synthetic_api_container",
+      "observed": {
+        "first": {
+          "capability_count": 24,
+          "configuration": {
+            "cap_drop_all": true,
+            "memory_bytes": 536870912,
+            "nano_cpus": 1000000000,
+            "network_mode": "none",
+            "no_new_privileges": true,
+            "pids_limit": 64,
+            "published_ports": false,
+            "read_only": true,
+            "user": "10001:10001"
+          },
+          "container_id": "10060e1bcc5d576a368345edf3dfaa80166c6ab8e1b27afc4a2ad22bf07998ad",
+          "health": "healthy",
+          "image_id": "sha256:0c3500a2c4e7129d9234b8d5144ebc3c701680779aede2d5f55fea261af9a30e",
+          "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+          "status_counts": {
+            "200": 5,
+            "405": 1
+          },
+          "uid": 10001
+        },
+        "replacement": {
+          "capability_count": 24,
+          "configuration": {
+            "cap_drop_all": true,
+            "memory_bytes": 536870912,
+            "nano_cpus": 1000000000,
+            "network_mode": "none",
+            "no_new_privileges": true,
+            "pids_limit": 64,
+            "published_ports": false,
+            "read_only": true,
+            "user": "10001:10001"
+          },
+          "container_id": "8f240a83498ff784d28f9b6ac6036285acae122e1ff5836ed4f93cb126f44170",
+          "health": "healthy",
+          "image_id": "sha256:0c3500a2c4e7129d9234b8d5144ebc3c701680779aede2d5f55fea261af9a30e",
+          "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+          "status_counts": {
+            "200": 5
+          },
+          "uid": 10001
+        }
+      },
+      "previous_container_removed": true,
+      "run_id": "00dc3677471642bdaa8d751e217397ed",
+      "schema_version": 1,
+      "scope": "Disposable Docker deployment of the read-only evidence API with no runtime network or host ports. Non-root, read-only filesystem and bounded resources. Internal loopback probes and actual container replacement verify readiness and process-local counters. No public hosting, production availability, image registry or persistent service claim.",
+      "snapshot_sha256": "53fac95a59db998fb4cbf8d423474ed10e608a38c6446bcc3279791f0d1dd667",
+      "status": "passed",
+      "validation": {
+        "healthcheck": true,
+        "image_identity": true,
+        "isolated_network": true,
+        "method_guard": true,
+        "no_published_ports": true,
+        "nonroot": true,
+        "previous_container_removed": true,
+        "read_only": true,
+        "recreated_container": true,
+        "resource_limits": true,
+        "snapshot_parity": true,
+        "telemetry_reset": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46625200713",
+      "workflow_run_id": 46625200713,
+      "source_commit": "d4162efba8f2414eaecaf4abf6b84f178899d9ec"
+    }
+  ],
+  "control_acceptance_runs": [
+    {
+      "audit": {
+        "audit": [
+          {
+            "hash": "52dbb7c20e1e96174ac42589abefe01df23844a507f4d95c0693e4323a684119",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": false,
+              "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "action_denied",
+              "role": "viewer",
+              "schema_version": 1
+            },
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 1
+          },
+          {
+            "hash": "9311deb1206b7eeaa4514a7d91f0d0ef401dba522f436199159df07368ca9713",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": false,
+              "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "action_denied",
+              "role": "reviewer",
+              "schema_version": 1
+            },
+            "previous": "52dbb7c20e1e96174ac42589abefe01df23844a507f4d95c0693e4323a684119",
+            "seq": 2
+          },
+          {
+            "hash": "dbcb00195aea70372e905f7393a080b7a0e6e75afb45836c67c6ccb8a3f8f587",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": false,
+              "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "unknown_role",
+              "role": "unknown",
+              "schema_version": 1
+            },
+            "previous": "9311deb1206b7eeaa4514a7d91f0d0ef401dba522f436199159df07368ca9713",
+            "seq": 3
+          },
+          {
+            "hash": "3c7a95df2f96ea04321856eaecb282c5ac019875a4d8bfcf4bcc6c2bc881549b",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": false,
+              "plan_id": null,
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "invalid_plan",
+              "role": "operator",
+              "schema_version": 1
+            },
+            "previous": "dbcb00195aea70372e905f7393a080b7a0e6e75afb45836c67c6ccb8a3f8f587",
+            "seq": 4
+          },
+          {
+            "hash": "c14f3f605e92a284c472835fa5e332f788df4f43112834ab50bb907e955107a7",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": false,
+              "plan_id": "2596902a9255c5e695452cdb42e8128cf8019a8245a53fcd64d7686553cacb98",
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "target_denied",
+              "role": "operator",
+              "schema_version": 1
+            },
+            "previous": "3c7a95df2f96ea04321856eaecb282c5ac019875a4d8bfcf4bcc6c2bc881549b",
+            "seq": 5
+          },
+          {
+            "hash": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+            "kind": "decision",
+            "payload": {
+              "action": "execute",
+              "allowed": true,
+              "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+              "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+              "reason": "allowed",
+              "role": "operator",
+              "schema_version": 1
+            },
+            "previous": "c14f3f605e92a284c472835fa5e332f788df4f43112834ab50bb907e955107a7",
+            "seq": 6
+          },
+          {
+            "hash": "db5b3700ee6719551e10aef6210b63ad613041abe8fecb1ab65481379b3caaab",
+            "kind": "execution",
+            "payload": {
+              "decision_hash": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+              "events": [
+                {
+                  "attempt": 1,
+                  "event": "claimed",
+                  "name": "validate_inputs"
+                },
+                {
+                  "attempt": 1,
+                  "event": "succeeded",
+                  "name": "validate_inputs"
+                },
+                {
+                  "attempt": 1,
+                  "event": "claimed",
+                  "name": "verify_evidence"
+                },
+                {
+                  "attempt": 1,
+                  "event": "succeeded",
+                  "name": "verify_evidence"
+                }
+              ],
+              "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+              "tasks": {
+                "validate_inputs": {
+                  "attempts": 1,
+                  "result": {
+                    "duplicates": 1,
+                    "rows": 6
+                  },
+                  "state": "succeeded"
+                },
+                "verify_evidence": {
+                  "attempts": 1,
+                  "result": {
+                    "capabilities": 25,
+                    "snapshot_sha256": "6739683c81323dbb9ca83574a838f2d1f4ad6fe21474bf0f73592e2c414032fd"
+                  },
+                  "state": "succeeded"
+                }
+              }
+            },
+            "previous": "e117cc1fa2a1446686eae26e9755ace4547a66e89f6c56633e1ea1fe572dfa38",
+            "seq": 7
+          }
+        ],
+        "audit_head": "db5b3700ee6719551e10aef6210b63ad613041abe8fecb1ab65481379b3caaab",
+        "completed_at": "2026-12-01T10:30:00.231358+00:00",
+        "denied_without_state": 5,
+        "engine": "SQLite local control policy / hash-linked audit",
+        "mode": "synthetic_control_audit",
+        "plan": {
+          "budget": {
+            "attempt_seconds": 70,
+            "cpu": 2,
+            "max_parallel": 2,
+            "memory_mib": 512
+          },
+          "plan_id": "15746e9f001c50e655ebdc149acdb6e4b6efc9c96e080689e32bd98a85c8d946",
+          "reserved_attempt_seconds": 30,
+          "schema_version": 1,
+          "targets": [
+            "verify_evidence"
+          ],
+          "tasks": {
+            "validate_inputs": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [],
+              "memory_mib": 128,
+              "seconds": 5
+            },
+            "verify_evidence": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [
+                "validate_inputs"
+              ],
+              "memory_mib": 128,
+              "seconds": 10
+            }
+          },
+          "waves": [
+            {
+              "cpu": 1,
+              "memory_mib": 128,
+              "tasks": [
+                "validate_inputs"
+              ]
+            },
+            {
+              "cpu": 1,
+              "memory_mib": 128,
+              "tasks": [
+                "verify_evidence"
+              ]
+            }
+          ]
+        },
+        "policy_sha256": "24473f45d41b758119418c17dc988d36f65fcc54c6fc52df822ab1decbc980fa",
+        "run_id": "6fdd32268d8e4e63b73061901640acfd",
+        "schema_version": 1,
+        "scope": "Local synthetic policy gate and hash-linked audit records around an allowlisted SQLite execution. Role labels are fixture inputs, not authenticated identities. Hash-chain validation detects inconsistent edits, not a fully rewritten chain by an attacker; no immutable external log, IAM or production security boundary.",
+        "status": "passed",
+        "tamper_detected": true,
+        "validation": {
+          "allowlisted_execution": true,
+          "audit_chain": true,
+          "denied_no_state": true,
+          "dependency_order": true,
+          "durable_execution": true,
+          "policy_identity": true,
+          "tamper_detected": true,
+          "tampered_plan_denied": true,
+          "target_denied": true,
+          "unknown_role_redacted": true
+        }
+      },
+      "base_sha": "696b0f1556106f7331256ef4eb2bce1cb811087a",
+      "checkout_sha": "bfbd498f76bfff654d93c5de7b9a2d0b26e57763",
+      "checkout_tree": "c76047da01f9dd38a6370379912aedd0d72b38b1",
+      "completed_at": "2026-12-01T10:30:00.232508+00:00",
+      "engine": "SQLite control plane / PyArrow / policy audit",
+      "head_sha": "fca40da32cfabf728ef2c256becf194bafe289bd",
+      "mode": "synthetic_control_acceptance",
+      "recovery": {
+        "completed_at": "2026-12-01T10:30:00.215922+00:00",
+        "engine": "SQLite transactional control plane / PyArrow",
+        "events": [
+          {
+            "attempt": 1,
+            "event": "claimed",
+            "name": "validate_inputs"
+          },
+          {
+            "attempt": 1,
+            "event": "expired",
+            "name": "validate_inputs"
+          },
+          {
+            "attempt": 2,
+            "event": "claimed",
+            "name": "validate_inputs"
+          },
+          {
+            "attempt": 2,
+            "event": "succeeded",
+            "name": "validate_inputs"
+          },
+          {
+            "attempt": 1,
+            "event": "claimed",
+            "name": "publish_fixture"
+          },
+          {
+            "attempt": 1,
+            "event": "succeeded",
+            "name": "publish_fixture"
+          },
+          {
+            "attempt": 1,
+            "event": "claimed",
+            "name": "verify_evidence"
+          },
+          {
+            "attempt": 1,
+            "event": "succeeded",
+            "name": "verify_evidence"
+          },
+          {
+            "attempt": 1,
+            "event": "claimed",
+            "name": "verify_publication"
+          },
+          {
+            "attempt": 1,
+            "event": "succeeded",
+            "name": "verify_publication"
+          }
+        ],
+        "mode": "synthetic_control_plane",
+        "plan": {
+          "budget": {
+            "attempt_seconds": 70,
+            "cpu": 2,
+            "max_parallel": 2,
+            "memory_mib": 512
+          },
+          "plan_id": "e4630602c2c305282c945e5f2c83aaf9045cf520ac7977ba9bfd0556945c318f",
+          "reserved_attempt_seconds": 70,
+          "schema_version": 1,
+          "targets": [
+            "verify_evidence",
+            "verify_publication"
+          ],
+          "tasks": {
+            "publish_fixture": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [
+                "validate_inputs"
+              ],
+              "memory_mib": 256,
+              "seconds": 15
+            },
+            "validate_inputs": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [],
+              "memory_mib": 128,
+              "seconds": 5
+            },
+            "verify_evidence": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [
+                "validate_inputs"
+              ],
+              "memory_mib": 128,
+              "seconds": 10
+            },
+            "verify_publication": {
+              "attempts": 2,
+              "cpu": 1,
+              "dependencies": [
+                "publish_fixture"
+              ],
+              "memory_mib": 128,
+              "seconds": 5
+            }
+          },
+          "waves": [
+            {
+              "cpu": 1,
+              "memory_mib": 128,
+              "tasks": [
+                "validate_inputs"
+              ]
+            },
+            {
+              "cpu": 2,
+              "memory_mib": 384,
+              "tasks": [
+                "publish_fixture",
+                "verify_evidence"
+              ]
+            },
+            {
+              "cpu": 1,
+              "memory_mib": 128,
+              "tasks": [
+                "verify_publication"
+              ]
+            }
+          ]
+        },
+        "run_id": "10a65c2b87ed4bbf901ce96c36452728",
+        "schema_version": 1,
+        "scope": "Local SQLite state machine executing an allowlisted synthetic DAG serially. Real subprocess interruption, lease expiry, stale-token rejection and bounded retry. Planning resource units are estimates; no distributed scheduling, hard CPU/memory enforcement, or exactly-once external effects.",
+        "stale_completion_rejected": true,
+        "status": "passed",
+        "tasks": {
+          "publish_fixture": {
+            "attempts": 1,
+            "result": {
+              "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+              "rows": 6
+            },
+            "state": "succeeded"
+          },
+          "validate_inputs": {
+            "attempts": 2,
+            "result": {
+              "duplicates": 1,
+              "rows": 6
+            },
+            "state": "succeeded"
+          },
+          "verify_evidence": {
+            "attempts": 1,
+            "result": {
+              "capabilities": 25,
+              "snapshot_sha256": "6739683c81323dbb9ca83574a838f2d1f4ad6fe21474bf0f73592e2c414032fd"
+            },
+            "state": "succeeded"
+          },
+          "verify_publication": {
+            "attempts": 1,
+            "result": {
+              "cache_hit": true,
+              "generation": "d058932bf14468b3fadade825affac73994bcb7d05b94192b25ae0a7df2ca39d",
+              "rows": 6
+            },
+            "state": "succeeded"
+          }
+        },
+        "validation": {
+          "bounded_attempts": true,
+          "dependency_order": true,
+          "durable_reopen": true,
+          "lease_reclaim": true,
+          "plan_validation": true,
+          "published_fixture": true,
+          "single_active_worker": true,
+          "stale_completion_rejected": true,
+          "transactional_claim": true,
+          "validated_evidence": true,
+          "worker_exit": true
+        },
+        "worker_exit_code": 73
+      },
+      "run_id": "3b780e8efb424fd0894d34a051c9b3e8",
+      "schema_version": 1,
+      "scope": "Joint local V5.1–V5.4 acceptance: actual SQLite claims, worker interruption and recovery, typed synthetic publication, policy denial and hash-linked audit. No distributed scheduler, authenticated identity, external immutable log or production resource guarantee.",
+      "status": "passed",
+      "validation": {
+        "admission_audit": true,
+        "same_snapshot": true,
+        "worker_recovery": true
+      },
+      "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46627093543",
+      "workflow_run_id": 46627093543,
+      "source_commit": "fca40da32cfabf728ef2c256becf194bafe289bd"
+    }
+  ]
 }

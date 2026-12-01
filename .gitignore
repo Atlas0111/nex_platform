@@ -6,3 +6,12 @@ __pycache__/
 !.env.example
 /data/
 *.sqlite*
+
+# Local IaC and JVM build artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.plan
+src/flink/target/

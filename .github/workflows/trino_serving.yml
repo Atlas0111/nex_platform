@@ -1,0 +1,109 @@
+name: Trino cross-engine lakehouse serving
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trino-serving
+  cancel-in-progress: false
+jobs:
+  serving:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-remote-lakehouse.txt
+      - name: Start disposable S3 and PostgreSQL services
+        run: |
+          S3_PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          PG_PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$S3_PASS"
+          echo "::add-mask::$PG_PASS"
+          echo "AWS_ACCESS_KEY_ID=nexus" >> "$GITHUB_ENV"
+          echo "AWS_SECRET_ACCESS_KEY=$S3_PASS" >> "$GITHUB_ENV"
+          echo "NEXUS_PG_PASSWORD=$PG_PASS" >> "$GITHUB_ENV"
+          docker network create nexus-v22
+          docker run --rm -d --network nexus-v22 --name nexus-v22-s3 -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=nexus -e MINIO_ROOT_PASSWORD="$S3_PASS" docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329 server /data
+          docker run --rm -d --network nexus-v22 --name nexus-v22-pg -p 127.0.0.1:5432:5432 -e POSTGRES_USER=nexus -e POSTGRES_DB=nexus -e POSTGRES_PASSWORD="$PG_PASS" postgres:16.6
+          for i in $(seq 1 60); do
+            if docker exec nexus-v22-pg pg_isready -U nexus -d nexus; then break; fi
+            sleep 1
+          done
+          docker exec nexus-v22-pg psql -v ON_ERROR_STOP=1 -U nexus -d nexus -c "CREATE TABLE public.maker_dimension(buyer_is_maker boolean PRIMARY KEY,label varchar(32) NOT NULL UNIQUE); INSERT INTO public.maker_dimension VALUES (true,'buyer_maker'),(false,'buyer_taker');"
+      - name: Write real historical Iceberg snapshots with Spark
+        run: python -m nexus.trino_serving prepare
+      - name: Configure and start bounded Trino coordinator
+        run: |
+          set -euo pipefail
+          cfg="$RUNNER_TEMP/nexus-trino"
+          mkdir -p "$cfg/catalog"
+          chmod 700 "$cfg"
+          bucket=$(python -c 'import json; print(json.load(open("data/trino_serving/state.json"))["bucket"])')
+          [[ "$bucket" =~ ^nexus-[a-f0-9]{32}$ ]]
+          cat > "$cfg/catalog/lakehouse.properties" <<EOF
+          connector.name=iceberg
+          iceberg.catalog.type=jdbc
+          iceberg.jdbc-catalog.catalog-name=remote
+          iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+          iceberg.jdbc-catalog.connection-url=jdbc:postgresql://nexus-v22-pg:5432/nexus
+          iceberg.jdbc-catalog.connection-user=nexus
+          iceberg.jdbc-catalog.connection-password=$NEXUS_PG_PASSWORD
+          iceberg.jdbc-catalog.default-warehouse-dir=s3://$bucket/warehouse
+          iceberg.jdbc-catalog.schema-version=V0
+          fs.native-s3.enabled=true
+          s3.endpoint=http://nexus-v22-s3:9000
+          s3.region=us-east-1
+          s3.path-style-access=true
+          s3.aws-access-key=nexus
+          s3.aws-secret-key=$AWS_SECRET_ACCESS_KEY
+          EOF
+          cat > "$cfg/catalog/reference.properties" <<EOF
+          connector.name=postgresql
+          connection-url=jdbc:postgresql://nexus-v22-pg:5432/nexus
+          connection-user=nexus
+          connection-password=$NEXUS_PG_PASSWORD
+          EOF
+          chmod 644 "$cfg"/catalog/*.properties
+          docker pull trinodb/trino:480
+          seed=$(docker create trinodb/trino:480)
+          docker cp "$seed:/etc/trino/jvm.config" "$cfg/jvm.original"
+          docker rm "$seed"
+          grep -vE '^(-Xmx|-Xms)' "$cfg/jvm.original" > "$cfg/jvm.config"
+          printf '%s\n' '-Xmx3G' '-Xms512m' >> "$cfg/jvm.config"
+          chmod 644 "$cfg/jvm.config"
+          docker run --rm -d --name nexus-v22-trino --network nexus-v22 --memory=6g -p 127.0.0.1:8080:8080 \
+            -v "$cfg/catalog:/etc/trino/catalog:ro" -v "$cfg/jvm.config:/etc/trino/jvm.config:ro" trinodb/trino:480
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/v1/info | python -c 'import sys,json; assert json.load(sys.stdin)["starting"] is False' 2>/dev/null; then exit 0; fi
+            sleep 2
+          done
+          echo "Trino startup failed; inspect sanitized container status."
+          docker ps -a --filter name=nexus-v22-trino --format '{{.Names}} {{.Status}}'
+          exit 1
+      - name: Verify snapshot and federated semantic metrics
+        run: python -m nexus.trino_serving verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-v22-trino-serving-evidence
+          path: data/evidence/trino_serving.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove disposable services and generated credentials
+        if: always()
+        run: |
+          docker rm -f nexus-v22-trino nexus-v22-s3 nexus-v22-pg || true
+          docker network rm nexus-v22 || true
+          rm -rf "$RUNNER_TEMP/nexus-trino"

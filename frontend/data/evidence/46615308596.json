@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46615308596,
+    "name": "Flink Kafka bounded offset replay",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "6c80a333788a49f1e58764f50904699dbc184e1d",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46615308596",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T09:19:28Z",
+    "updated_at": "2026-12-01T09:20:13Z"
+  },
+  "jobs": [
+    {
+      "id": 142530754205,
+      "name": "flink",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T09:19:32Z",
+      "completed_at": "2026-12-01T09:20:13Z"
+    }
+  ],
+  "report": {
+    "broker_end_offsets": {
+      "0": 6,
+      "1": 6
+    },
+    "broker_image": "apache/kafka:3.8.1",
+    "completed_at": "2026-12-01T09:20:09.846914+00:00",
+    "connector_version": "3.3.0-1.20",
+    "engine": "Apache Flink KafkaSource bounded replay",
+    "flink_version": "1.20.5",
+    "full_rows": 12,
+    "kafka_client_version": "3.4.0",
+    "mode": "synthetic_flink_kafka",
+    "observed_ends": [
+      "END|0|6",
+      "END|1|6"
+    ],
+    "observed_full": [
+      "0|0|K0|1",
+      "0|1|K0|2",
+      "0|2|K0|3",
+      "0|3|K0|4",
+      "0|4|K0|5",
+      "0|5|K0|6",
+      "1|0|K1|101",
+      "1|1|K1|102",
+      "1|2|K1|103",
+      "1|3|K1|104",
+      "1|4|K1|105",
+      "1|5|K1|106"
+    ],
+    "observed_suffix": [
+      "0|3|K0|4",
+      "0|4|K0|5",
+      "0|5|K0|6",
+      "1|3|K1|104",
+      "1|4|K1|105",
+      "1|5|K1|106"
+    ],
+    "partition_rows": {
+      "0": 6,
+      "1": 6
+    },
+    "run_id": "4ad8daceda604628b5c8864665364ac0",
+    "schema_version": 1,
+    "scope": "Two fresh bounded Flink jobs read actual Kafka partition offsets [0,6) and [3,6) on a two-partition synthetic topic. Exact payload and offset parity. Explicit offsets, not restored Kafka checkpoint offsets; no Kafka transactional sink, live ingestion, or end-to-end exactly-once claim.",
+    "start_offsets": {
+      "full": 0,
+      "suffix": 3
+    },
+    "status": "passed",
+    "stop_offset_exclusive": 6,
+    "suffix_rows": 6,
+    "validation": {
+      "broker_end_offsets": true,
+      "full_offset_payload_parity": true,
+      "partition_row_conservation": true,
+      "runtime_version": true,
+      "suffix_offset_payload_parity": true,
+      "suffix_subset": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46615308596",
+    "workflow_run_id": 46615308596,
+    "source_commit": "6c80a333788a49f1e58764f50904699dbc184e1d"
+  }
+}

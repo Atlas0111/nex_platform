@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "scope": "Selected GitHub Actions run and job metadata captured from the API, with a copy of the validated historical report. This is an unsigned archive, not a GitHub attestation or independent proof of execution.",
+  "workflow": {
+    "id": 46609063616,
+    "name": "Trino cross-engine lakehouse serving",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "a8d3f7174fda64827568162d56f30be4a08900d5",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46609063616",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-01T08:40:16Z",
+    "updated_at": "2026-12-01T08:43:05Z"
+  },
+  "jobs": [
+    {
+      "id": 142509284996,
+      "name": "serving",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T08:40:19Z",
+      "completed_at": "2026-12-01T08:43:04Z"
+    }
+  ],
+  "report": {
+    "completed_at": "2026-12-01T08:43:00.482849+00:00",
+    "current_rows": 1299165,
+    "dimension_labels": [
+      "buyer_maker",
+      "buyer_taker"
+    ],
+    "duplicates": 0,
+    "engine": "Trino / Spark / Iceberg / PostgreSQL federation",
+    "federated_rows": 1299165,
+    "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+    "initial_rows": 460724,
+    "input_rows": 1299165,
+    "manifest_sha256": "617a0887a8f4dc4782cf6fdef9f9c54e32dec3a2db951bb7c12e7881e4ebdde3",
+    "mode": "historical_batch",
+    "output_rows": 1299165,
+    "rejected_rows": 0,
+    "run_id": "453806532bc14a78b885d2645ac68000",
+    "s3_image": "docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+    "sample_mismatches": 0,
+    "sample_rows": 128,
+    "schema_version": 1,
+    "scope": "One historical symbol/day. Trino reads Spark-written Iceberg snapshots in S3 via shared PostgreSQL JDBC catalog, and joins a two-row synthetic PostgreSQL dimension. Exact daily grouped row/distinct-ID counts, base quantity sum and price extrema versus Spark, plus 128 ordered rows on five fields. Not full historical row-level parity, distributed performance, production semantic service or persistent infrastructure.",
+    "semantic_contract_sha256": "bccfb4eec2622c4aea1becccf8b6029a6341b96a3fa2670a2059279cb96dbee5",
+    "semantic_groups": {
+      "current": [
+        {
+          "aggregate_trade_count": 655054,
+          "base_quantity": "10915.96986",
+          "buyer_is_maker": false,
+          "distinct_aggregate_trade_ids": 655054,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "97839.5",
+          "min_price": "94392.01",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        },
+        {
+          "aggregate_trade_count": 644111,
+          "base_quantity": "11054.51962",
+          "buyer_is_maker": true,
+          "distinct_aggregate_trade_ids": 644111,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "97839.49",
+          "min_price": "94392",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        }
+      ],
+      "federated": [
+        {
+          "aggregate_trade_count": 655054,
+          "base_quantity": "10915.96986",
+          "buyer_is_maker": false,
+          "distinct_aggregate_trade_ids": 655054,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "97839.5",
+          "min_price": "94392.01",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        },
+        {
+          "aggregate_trade_count": 644111,
+          "base_quantity": "11054.51962",
+          "buyer_is_maker": true,
+          "distinct_aggregate_trade_ids": 644111,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "97839.49",
+          "min_price": "94392",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        }
+      ],
+      "initial": [
+        {
+          "aggregate_trade_count": 233978,
+          "base_quantity": "4595.05635",
+          "buyer_is_maker": false,
+          "distinct_aggregate_trade_ids": 233978,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "96876.38",
+          "min_price": "94392.01",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        },
+        {
+          "aggregate_trade_count": 226746,
+          "base_quantity": "4255.04077",
+          "buyer_is_maker": true,
+          "distinct_aggregate_trade_ids": 226746,
+          "event_date": "2025-01-02",
+          "market_type": "spot",
+          "max_price": "96876.37",
+          "min_price": "94392",
+          "symbol": "BTCUSDT",
+          "venue": "binance"
+        }
+      ]
+    },
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "snapshots": {
+      "current": "3380076549261083885",
+      "initial": "282817920782482963"
+    },
+    "source_date": "2025-01-02",
+    "spark_version": "3.5.5",
+    "status": "passed",
+    "symbol": "BTCUSDT",
+    "trino_image": "trinodb/trino:480",
+    "trino_version": "480",
+    "validation": {
+      "current_metric_parity": true,
+      "dimension_coverage": true,
+      "exact_bounded_row_parity": true,
+      "exact_distinct_grain": true,
+      "federated_metric_parity": true,
+      "runtime_version": true,
+      "semantic_contract": true,
+      "snapshot_parity": true,
+      "source_manifest": true
+    },
+    "workflow_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46609063616",
+    "workflow_run_id": 46609063616,
+    "source_commit": "a8d3f7174fda64827568162d56f30be4a08900d5"
+  }
+}

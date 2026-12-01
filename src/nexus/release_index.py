@@ -6,12 +6,12 @@ from pathlib import Path
 import re
 
 ROOT=Path(__file__).resolve().parents[2]
-VERSION="2.0.0"
+VERSION="5.5.0"
 SCOPE="A candidate index of reviewed experiments, not a service-health dashboard, published version tag or verified deployment."
 FIELDS=("run_id","mode","status","workflow_run_id","workflow_url","source_commit","completed_at")
 REPORT_KEYS={"etl","spark_runs","stream_runs","warehouse_runs","iceberg_runs","reliability_runs",
              "backfill_runs","cdc_runs","cdc_downstream_runs","observability_runs","storage_benchmark_runs",
-             "object_storage_runs"}
+             "object_storage_runs","remote_lakehouse_runs","lakehouse_maintenance_runs","trino_serving_runs","flink_event_time_runs","flink_recovery_runs","flink_kafka_runs","terraform_lifecycle_runs","partition_recovery_runs","targeted_compaction_runs","snapshot_recovery_runs","evidence_api_runs","source_adapters_runs","api_container_runs","control_acceptance_runs"}
 
 
 def require(ok,message):

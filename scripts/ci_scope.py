@@ -30,8 +30,12 @@ def matches(path,patterns):
 
 
 def classify(paths):
-    flags={k:False for k in ("offline","browser",*LABS)}
+    flags={k:False for k in ("offline","browser","control_acceptance",*LABS)}
     for path in paths:
+        if matches(path,("src/nexus/control_*.py","tests/test_control_*.py","contracts/control_policy.json",
+                         ".github/workflows/control_plane.yml",".github/workflows/control_audit.yml")):
+            flags["offline"]=flags["control_acceptance"]=True
+            continue
         if matches(path,DOCS):
             continue
         if path=="frontend/data/snapshot.json":
@@ -51,7 +55,34 @@ def classify(paths):
                     "tests/test_release_receipts.py","scripts/export_release.py",
                     "tests/test_release_bundle.py",".github/workflows/release_package.yml",
                     "scripts/verify_distribution.py","tests/test_verify_distribution.py",
-                    ".github/workflows/public_release_verify.yml"):
+                    "scripts/plan_release_upgrade.py","tests/test_release_upgrade.py","scripts/rehearse_release.py",
+                    ".github/workflows/public_release_verify.yml","src/nexus/remote_lakehouse.py",
+                    "tests/test_remote_lakehouse.py","requirements-remote-lakehouse.txt",
+                    ".github/workflows/remote_lakehouse.yml",
+                    "src/nexus/lakehouse_pruning.py","tests/test_lakehouse_pruning.py",
+                    "src/nexus/lakehouse_lifecycle.py","tests/test_lakehouse_lifecycle.py",
+                    "src/nexus/lakehouse_conflicts.py","tests/test_lakehouse_conflicts.py",
+                    "src/nexus/lakehouse_maintenance.py",".github/workflows/lakehouse_maintenance.yml",
+                    "src/nexus/trino_serving.py","tests/test_trino_serving.py",
+                    ".github/workflows/trino_serving.yml","src/nexus/serving_contract.py",
+                    "tests/test_serving_contract.py","contracts/serving_metrics.json",
+                    "src/nexus/flink_event_time.py","tests/test_flink_event_time.py",
+                    ".github/workflows/flink_event_time.yml","src/flink/pom.xml",
+                    "src/flink/src/main/java/nexus/EventTimeLab.java","src/flink/src/main/java/nexus/CheckpointRecoveryLab.java",
+                    "src/nexus/flink_recovery.py","tests/test_flink_recovery.py",".github/workflows/flink_recovery.yml","src/flink/src/main/java/nexus/KafkaReplayLab.java",
+                    "src/nexus/flink_kafka.py","tests/test_flink_kafka.py",".github/workflows/flink_kafka.yml","infra/terraform/main.tf",
+                    "src/nexus/terraform_lab.py","tests/test_terraform_lab.py",
+                    "src/nexus/partition_recovery.py","tests/test_partition_recovery.py",".github/workflows/partition_recovery.yml",
+                    "src/nexus/targeted_compaction.py","tests/test_targeted_compaction.py",".github/workflows/targeted_compaction.yml",
+                    "src/nexus/snapshot_recovery.py","tests/test_snapshot_recovery.py",".github/workflows/snapshot_recovery.yml",
+                    "src/nexus/evidence_api.py","tests/test_evidence_api.py",".github/workflows/evidence_api.yml",
+                    "src/nexus/source_adapters.py","tests/test_source_adapters.py","contracts/multi_source_event.json",".github/workflows/source_adapters.yml",
+                    "infra/api/Dockerfile","src/nexus/container_lab.py","tests/test_container_lab.py",".github/workflows/api_container.yml",
+                    "src/nexus/control_plan.py","tests/test_control_plan.py",
+                    "src/nexus/control_plane.py","tests/test_control_plane.py",".github/workflows/control_plane.yml",
+                    "src/nexus/control_policy.py","tests/test_control_policy.py","contracts/control_policy.json",
+                    "src/nexus/control_audit.py","tests/test_control_audit.py",".github/workflows/control_audit.yml",
+                    ".github/workflows/terraform_lifecycle.yml",".gitignore"):
             # Storage fixtures use only the existing ETL dependencies. Historical benchmark is dispatch-only.
             flags["offline"]=True
             continue

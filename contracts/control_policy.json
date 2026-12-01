@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "Local demonstration policy; role labels are fixture inputs, not authenticated identities.",
+  "roles": {
+    "viewer": {
+      "actions": [
+        "inspect"
+      ],
+      "targets": []
+    },
+    "operator": {
+      "actions": [
+        "inspect",
+        "execute"
+      ],
+      "targets": [
+        "verify_publication",
+        "verify_evidence"
+      ]
+    },
+    "reviewer": {
+      "actions": [
+        "inspect",
+        "review"
+      ],
+      "targets": []
+    }
+  },
+  "execution": {
+    "max_cpu": 2,
+    "max_memory_mib": 512,
+    "max_parallel": 2,
+    "max_attempt_seconds": 70
+  },
+  "publication": "deny unknown roles, actions, targets, plans or changed policy"
+}
