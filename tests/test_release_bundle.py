@@ -72,3 +72,10 @@ class ReleaseBundleTests(unittest.TestCase):
         self.assertTrue(mod.allowed("infra/api/Dockerfile"))
         for path in ("infra/api/private.json","infra/api/.env","infra/api/image.tar","infra/api/state.json"):
             self.assertFalse(mod.allowed(path),path)
+
+    def test_private_history_and_public_document_inventory(self):
+        self.assertEqual(len(mod.ARCHIVED_DOCS),41)
+        public={p.relative_to(ROOT).as_posix() for p in (ROOT/"docs").glob("*.md")}-mod.EXCLUDED
+        self.assertEqual(public,{"docs/ARCHITECTURE.md","docs/PIPELINES.md","docs/DATA_PLATFORM.md",
+                                 "docs/RELIABILITY.md","docs/PLATFORM_ENGINEERING.md","docs/REPRODUCE.md"})
+        self.assertTrue(mod.ARCHIVED_DOCS<=mod.EXCLUDED)

@@ -19,7 +19,52 @@ MAX_FILE=1024*1024
 MAX_TOTAL=16*1024*1024
 MANIFEST="release-manifest.json"
 CONFIG="frontend/data/distribution.json"
-EXCLUDED={"AGENTS.md"}
+# Keep the exact original milestone notes in private development; publish
+# six thematic guides containing their reproduction sections instead.
+ARCHIVED_DOCS={
+    "docs/CI_POLICY.md",
+    "docs/DEVELOPMENT_HISTORY.md",
+    "docs/RELEASE.md",
+    "docs/SYSTEM_DESIGN.md",
+    "docs/V0.2_ETL.md",
+    "docs/V0.3_SPARK.md",
+    "docs/V0.4_STREAMING.md",
+    "docs/V0.5_WAREHOUSE.md",
+    "docs/V0.6_ICEBERG.md",
+    "docs/V0.7_RELIABILITY.md",
+    "docs/V1.1_BACKFILL.md",
+    "docs/V1.2.1_CDC_DOWNSTREAM.md",
+    "docs/V1.2_CDC.md",
+    "docs/V1.3_OBSERVABILITY.md",
+    "docs/V1.4_PERFORMANCE.md",
+    "docs/V1.5_OBJECT_STORAGE.md",
+    "docs/V1.6_GOVERNANCE.md",
+    "docs/V2.0_DISTRIBUTION.md",
+    "docs/V2.0_RELEASE_CANDIDATE.md",
+    "docs/V2.1_CONFLICTS.md",
+    "docs/V2.1_LIFECYCLE.md",
+    "docs/V2.1_PRUNING.md",
+    "docs/V2.1_REMOTE_LAKEHOUSE.md",
+    "docs/V2.2_TRINO_SERVING.md",
+    "docs/V2.3_FLINK_EVENT_TIME.md",
+    "docs/V2.3_FLINK_KAFKA.md",
+    "docs/V2.3_FLINK_RECOVERY.md",
+    "docs/V2.4_TERRAFORM.md",
+    "docs/V3.1_PARTITION_RECOVERY.md",
+    "docs/V3.2_TARGETED_COMPACTION.md",
+    "docs/V3.3_SNAPSHOT_RECOVERY.md",
+    "docs/V4.1_EVIDENCE_API.md",
+    "docs/V4.2_SOURCE_ADAPTERS.md",
+    "docs/V4.3_CONTAINER_DEPLOYMENT.md",
+    "docs/V5.1_CONTROL_PLAN.md",
+    "docs/V5.2_CONTROL_PLANE.md",
+    "docs/V5.3_CONTROL_POLICY.md",
+    "docs/V5.4_CONTROL_AUDIT.md",
+    "docs/V5.5_RELEASE_ACCEPTANCE.md",
+    "docs/V5.6_RELEASE_UPGRADE.md",
+    "docs/V5.7_DISTRIBUTION_REHEARSAL.md",
+}
+EXCLUDED={"AGENTS.md"}|ARCHIVED_DOCS
 ROOT_FILES={"README.md","LICENSE",".gitignore"}
 DIRECTORIES={"src","tests","scripts","docs","contracts","frontend","orchestration","warehouse","infra"}
 EXTENSIONS={".py",".json",".md",".sql",".yml",".yaml",".html",".js",".css"}

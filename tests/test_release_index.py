@@ -1,6 +1,6 @@
 import copy
 import unittest
-from nexus.release_index import ROOT,load,build,validate_index
+from nexus.release_index import ROOT,load,build,validate_index,validate_guide
 
 SNAP=load(ROOT/"frontend/data/snapshot.json")
 DEFS=load(ROOT/"contracts/release_capabilities.json")
@@ -10,7 +10,7 @@ class ReleaseIndexTests(unittest.TestCase):
     def test_actual_registry(self):
         r=validate_index(SNAP)
         self.assertEqual(len(r["capabilities"]),26)
-        self.assertEqual(r["target_version"],"5.5.0")
+        self.assertEqual(r["target_version"],"5.6.0")
         self.assertEqual(r["stage"],"candidate")
 
     def test_missing_report(self):
@@ -136,3 +136,10 @@ class ReleaseIndexTests(unittest.TestCase):
         s["control_acceptance_runs"]=[]
         with self.assertRaisesRegex(ValueError,"missing evidence"):
             build(s,DEFS)
+
+    def test_public_guide_sections(self):
+        for cap in DEFS:
+            self.assertTrue(cap["guide"].endswith("#"+cap["id"]))
+            validate_guide(cap["guide"])
+        with self.assertRaisesRegex(ValueError,"guide section missing"):
+            validate_guide("docs/PIPELINES.md#no_such_section")

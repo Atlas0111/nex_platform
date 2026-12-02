@@ -4,181 +4,181 @@
     "name": "Ingestion & canonical Silver",
     "domain": "Historical data",
     "report_key": "etl",
-    "guide": "docs/V0.2_ETL.md"
+    "guide": "docs/PIPELINES.md#ingestion"
   },
   {
     "id": "spark",
     "name": "Spark batch processing",
     "domain": "Batch",
     "report_key": "spark_runs",
-    "guide": "docs/V0.3_SPARK.md"
+    "guide": "docs/PIPELINES.md#spark"
   },
   {
     "id": "streaming",
     "name": "Kafka replay & checkpoint recovery",
     "domain": "Streaming",
     "report_key": "stream_runs",
-    "guide": "docs/V0.4_STREAMING.md"
+    "guide": "docs/PIPELINES.md#streaming"
   },
   {
     "id": "warehouse",
     "name": "ClickHouse & dbt models",
     "domain": "Warehouse",
     "report_key": "warehouse_runs",
-    "guide": "docs/V0.5_WAREHOUSE.md"
+    "guide": "docs/DATA_PLATFORM.md#warehouse"
   },
   {
     "id": "iceberg",
     "name": "Iceberg snapshot lifecycle",
     "domain": "Lakehouse",
     "report_key": "iceberg_runs",
-    "guide": "docs/V0.6_ICEBERG.md"
+    "guide": "docs/DATA_PLATFORM.md#iceberg"
   },
   {
     "id": "orchestration",
     "name": "Integrated Airflow reliability",
     "domain": "Orchestration",
     "report_key": "reliability_runs",
-    "guide": "docs/V0.7_RELIABILITY.md"
+    "guide": "docs/PIPELINES.md#orchestration"
   },
   {
     "id": "backfill",
     "name": "Multi-partition backfill",
     "domain": "Warehouse",
     "report_key": "backfill_runs",
-    "guide": "docs/V1.1_BACKFILL.md"
+    "guide": "docs/PIPELINES.md#backfill"
   },
   {
     "id": "cdc",
     "name": "PostgreSQL WAL capture",
     "domain": "CDC",
     "report_key": "cdc_runs",
-    "guide": "docs/V1.2_CDC.md"
+    "guide": "docs/PIPELINES.md#cdc"
   },
   {
     "id": "cdc_downstream",
     "name": "CDC downstream materialization",
     "domain": "CDC",
     "report_key": "cdc_downstream_runs",
-    "guide": "docs/V1.2.1_CDC_DOWNSTREAM.md"
+    "guide": "docs/PIPELINES.md#cdc_downstream"
   },
   {
     "id": "observability",
     "name": "Runtime lineage & independent quality",
     "domain": "Observability",
     "report_key": "observability_runs",
-    "guide": "docs/V1.3_OBSERVABILITY.md"
+    "guide": "docs/RELIABILITY.md#observability"
   },
   {
     "id": "storage_benchmark",
     "name": "Controlled Parquet benchmark",
     "domain": "Performance",
     "report_key": "storage_benchmark_runs",
-    "guide": "docs/V1.4_PERFORMANCE.md"
+    "guide": "docs/DATA_PLATFORM.md#storage_benchmark"
   },
   {
     "id": "object_storage",
     "name": "S3 conditional object publication",
     "domain": "Object storage",
     "report_key": "object_storage_runs",
-    "guide": "docs/V1.5_OBJECT_STORAGE.md"
+    "guide": "docs/DATA_PLATFORM.md#object_storage"
   },
   {
     "id": "remote_lakehouse",
     "name": "Direct S3 lakehouse & JDBC catalog",
     "domain": "Lakehouse",
     "report_key": "remote_lakehouse_runs",
-    "guide": "docs/V2.1_REMOTE_LAKEHOUSE.md"
+    "guide": "docs/DATA_PLATFORM.md#remote_lakehouse"
   },
   {
     "id": "lakehouse_maintenance",
     "name": "Iceberg pruning, lifecycle & conflict recovery",
     "domain": "Lakehouse",
     "report_key": "lakehouse_maintenance_runs",
-    "guide": "docs/V2.1_CONFLICTS.md"
+    "guide": "docs/RELIABILITY.md#lakehouse_maintenance"
   },
   {
     "id": "trino_serving",
     "name": "Trino federation & semantic contract",
     "domain": "Serving",
     "report_key": "trino_serving_runs",
-    "guide": "docs/V2.2_TRINO_SERVING.md"
+    "guide": "docs/DATA_PLATFORM.md#trino_serving"
   },
   {
     "id": "flink_event_time",
     "name": "Flink event-time windows & late data",
     "domain": "Streaming",
     "report_key": "flink_event_time_runs",
-    "guide": "docs/V2.3_FLINK_EVENT_TIME.md"
+    "guide": "docs/PIPELINES.md#flink_event_time"
   },
   {
     "id": "flink_recovery",
     "name": "Flink checkpoint & keyed-state recovery",
     "domain": "Streaming",
     "report_key": "flink_recovery_runs",
-    "guide": "docs/V2.3_FLINK_RECOVERY.md"
+    "guide": "docs/RELIABILITY.md#flink_recovery"
   },
   {
     "id": "flink_kafka",
     "name": "Flink KafkaSource bounded offset replay",
     "domain": "Streaming",
     "report_key": "flink_kafka_runs",
-    "guide": "docs/V2.3_FLINK_KAFKA.md"
+    "guide": "docs/PIPELINES.md#flink_kafka"
   },
   {
     "id": "terraform_lifecycle",
     "name": "Terraform disposable infrastructure lifecycle",
     "domain": "Infrastructure",
     "report_key": "terraform_lifecycle_runs",
-    "guide": "docs/V2.4_TERRAFORM.md"
+    "guide": "docs/PLATFORM_ENGINEERING.md#terraform_lifecycle"
   },
   {
     "id": "partition_recovery",
     "name": "Spark/Iceberg multi-partition correction & Trino snapshot parity",
     "domain": "Lakehouse",
     "report_key": "partition_recovery_runs",
-    "guide": "docs/V3.1_PARTITION_RECOVERY.md"
+    "guide": "docs/RELIABILITY.md#partition_recovery"
   },
   {
     "id": "targeted_compaction",
     "name": "Iceberg targeted compaction & cross-engine parity",
     "domain": "Lakehouse",
     "report_key": "targeted_compaction_runs",
-    "guide": "docs/V3.2_TARGETED_COMPACTION.md"
+    "guide": "docs/DATA_PLATFORM.md#targeted_compaction"
   },
   {
     "id": "snapshot_recovery",
     "name": "Iceberg main snapshot rollback & restoration",
     "domain": "Lakehouse",
     "report_key": "snapshot_recovery_runs",
-    "guide": "docs/V3.3_SNAPSHOT_RECOVERY.md"
+    "guide": "docs/RELIABILITY.md#snapshot_recovery"
   },
   {
     "id": "evidence_api",
     "name": "Validated read-only evidence API & HTTP telemetry",
     "domain": "Platform",
     "report_key": "evidence_api_runs",
-    "guide": "docs/V4.1_EVIDENCE_API.md"
+    "guide": "docs/PLATFORM_ENGINEERING.md#evidence_api"
   },
   {
     "id": "source_adapters",
     "name": "Multi-source adapters & fail-closed quarantine",
     "domain": "Ingestion",
     "report_key": "source_adapters_runs",
-    "guide": "docs/V4.2_SOURCE_ADAPTERS.md"
+    "guide": "docs/PIPELINES.md#source_adapters"
   },
   {
     "id": "api_container",
     "name": "Isolated API container deployment & replacement",
     "domain": "Platform",
     "report_key": "api_container_runs",
-    "guide": "docs/V4.3_CONTAINER_DEPLOYMENT.md"
+    "guide": "docs/PLATFORM_ENGINEERING.md#api_container"
   },
   {
     "id": "control_acceptance",
     "name": "Bounded control-plane recovery & audited execution",
     "domain": "Platform",
     "report_key": "control_acceptance_runs",
-    "guide": "docs/V5.5_RELEASE_ACCEPTANCE.md"
+    "guide": "docs/PLATFORM_ENGINEERING.md#control_acceptance"
   }
 ]
