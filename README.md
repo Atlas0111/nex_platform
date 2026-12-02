@@ -2,7 +2,7 @@
 
 **An evidence-driven data engineering portfolio, from source integrity to reproducible release.**
 
-**Development candidate: V5.5.0 · 26 verified capability groups · 26 archived execution records.** The stable public distribution is reviewed separately. NEXUS uses bounded historical market data and isolated synthetic integration labs; it is not a live production service.
+**Development candidate: V5.6.0 · 26 verified capability groups · 26 archived execution records.** The stable public distribution is reviewed separately. NEXUS uses bounded historical market data and isolated synthetic integration labs; it is not a live production service.
 
 ## Engineering highlights
 
@@ -60,46 +60,23 @@ PYTHONPATH=src python -m nexus.reliability
 python -m http.server 8000 --directory frontend
 ```
 
-Open http://localhost:8000. The static frontend has seven pages, including architecture, pipeline, performance, reliability and evidence details. Inspect [snapshot.json](frontend/data/snapshot.json), [archived receipts](frontend/data/evidence/) and the [capability registry](contracts/release_capabilities.json). No backend or JavaScript build is required. Original run links may become inaccessible if the development repository becomes private; archived receipts retain the original provenance and are unsigned copies, not GitHub attestations.
+Open http://localhost:8000. The static frontend has eight pages, including architecture, pipeline, performance, reliability and evidence details. Inspect [snapshot.json](frontend/data/snapshot.json), [archived receipts](frontend/data/evidence/) and the [capability registry](contracts/release_capabilities.json). No backend or JavaScript build is required. Original run links may become inaccessible if the development repository becomes private; archived receipts retain the original provenance and are unsigned copies, not GitHub attestations.
 
 For a fresh historical experiment, use the documented GitHub Actions workflow and its bounded parameters. Do not repeat every historical engine merely to review the portfolio.
 
-## Verified capability index
+## Documentation
 
-| Capability | Reproduction guide |
+| Guide | Focus |
 |---|---|
-| Ingestion & canonical Silver | [Guide](docs/V0.2_ETL.md) |
-| Spark batch processing | [Guide](docs/V0.3_SPARK.md) |
-| Kafka replay & checkpoint recovery | [Guide](docs/V0.4_STREAMING.md) |
-| ClickHouse & dbt models | [Guide](docs/V0.5_WAREHOUSE.md) |
-| Iceberg snapshot lifecycle | [Guide](docs/V0.6_ICEBERG.md) |
-| Integrated Airflow reliability | [Guide](docs/V0.7_RELIABILITY.md) |
-| Multi-partition backfill | [Guide](docs/V1.1_BACKFILL.md) |
-| PostgreSQL WAL capture | [Guide](docs/V1.2_CDC.md) |
-| CDC downstream materialization | [Guide](docs/V1.2.1_CDC_DOWNSTREAM.md) |
-| Runtime lineage & independent quality | [Guide](docs/V1.3_OBSERVABILITY.md) |
-| Controlled Parquet benchmark | [Guide](docs/V1.4_PERFORMANCE.md) |
-| S3 conditional object publication | [Guide](docs/V1.5_OBJECT_STORAGE.md) |
-| Direct S3 lakehouse & JDBC catalog | [Guide](docs/V2.1_REMOTE_LAKEHOUSE.md) |
-| Iceberg pruning, lifecycle & conflict recovery | [Guide](docs/V2.1_CONFLICTS.md) |
-| Trino federation & semantic contract | [Guide](docs/V2.2_TRINO_SERVING.md) |
-| Flink event-time windows & late data | [Guide](docs/V2.3_FLINK_EVENT_TIME.md) |
-| Flink checkpoint & keyed-state recovery | [Guide](docs/V2.3_FLINK_RECOVERY.md) |
-| Flink KafkaSource bounded offset replay | [Guide](docs/V2.3_FLINK_KAFKA.md) |
-| Terraform disposable infrastructure lifecycle | [Guide](docs/V2.4_TERRAFORM.md) |
-| Spark/Iceberg multi-partition correction & Trino snapshot parity | [Guide](docs/V3.1_PARTITION_RECOVERY.md) |
-| Iceberg targeted compaction & cross-engine parity | [Guide](docs/V3.2_TARGETED_COMPACTION.md) |
-| Iceberg main snapshot rollback & restoration | [Guide](docs/V3.3_SNAPSHOT_RECOVERY.md) |
-| Validated read-only evidence API & HTTP telemetry | [Guide](docs/V4.1_EVIDENCE_API.md) |
-| Multi-source adapters & fail-closed quarantine | [Guide](docs/V4.2_SOURCE_ADAPTERS.md) |
-| Isolated API container deployment & replacement | [Guide](docs/V4.3_CONTAINER_DEPLOYMENT.md) |
-| Bounded control-plane recovery & audited execution | [Guide](docs/V5.5_RELEASE_ACCEPTANCE.md) |
+| [Architecture](docs/ARCHITECTURE.md) | Logical data, control and evidence planes; design decisions |
+| [Data pipelines](docs/PIPELINES.md) | Batch, streaming, orchestration, CDC, backfill |
+| [Data platform](docs/DATA_PLATFORM.md) | Parquet, warehouse, object storage, Iceberg and Trino |
+| [Reliability](docs/RELIABILITY.md) | Quality, governance, recovery and snapshot lifecycle |
+| [Platform engineering](docs/PLATFORM_ENGINEERING.md) | Terraform, API, local control plane and audit |
+| [Reproduce and verify](docs/REPRODUCE.md) | Exact local verification and portable distribution |
 
-## Release and scope
+Explore the [interactive evidence index](https://nex-platform.pages.dev/#evidence-docs) for all 26 capability groups, their experiment scope, provenance and individual guide sections. Original milestone documentation is retained in development; its reproduction notes are grouped in the public guides.
 
-- [System design](docs/SYSTEM_DESIGN.md): original target architecture; actual implementation is narrower.
-- [Development history](docs/DEVELOPMENT_HISTORY.md): preserved historical milestone details.
-- [V5 joint acceptance](docs/V5.5_RELEASE_ACCEPTANCE.md), [safe upgrade](docs/V5.6_RELEASE_UPGRADE.md) and [distribution rehearsal](docs/V5.7_DISTRIBUTION_REHEARSAL.md).
-- [Portable distribution](docs/V2.0_DISTRIBUTION.md): reviewed source snapshot, evidence continuity and public acceptance.
+## Boundaries
 
-No paid infrastructure, always-on services, production SLA, authenticated IAM, externally immutable audit log, distributed scheduler, or general exactly-once guarantee. Raw source archives and credentials are excluded. Formal release tagging, public import and deployed asset verification are distinct from development CI.
+Historical single-host and bounded synthetic evidence only; no always-on infrastructure, authenticated IAM, production SLA, general distributed atomicity or exactly-once guarantee. Raw source archives and credentials are not distributed. Archived receipts are unsigned copies, not GitHub attestations. Public deployment acceptance is independent from development CI.
