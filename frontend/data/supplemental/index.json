@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "capability_id": "orchestration",
+      "kind": "orchestration",
+      "report_sha256": "bdc885d21d15ec3a6279df6936e53917d79ec6b7233a2ebe3b00aba1cf7ffdfe",
+      "status": "passed"
+    },
+    {
+      "capability_id": "warehouse",
+      "kind": "warehouse",
+      "report_sha256": "a8bb7cf369413ffb7052e4fa2bd78c60213026335f0e5dbac40740c5d4816f34",
+      "status": "passed"
+    },
+    {
+      "capability_id": "spark",
+      "kind": "spark",
+      "report_sha256": "3871230da2327bc95a7d059efe373c2701adc8a934c87798b5a7929725deb8b5",
+      "status": "passed"
+    },
+    {
+      "capability_id": "storage_benchmark",
+      "kind": "capacity",
+      "report_sha256": "18ba5e483f7a46973f30f60b331f0b62ffbb652efa8d8f3a471cad91ddbfb86a",
+      "status": "passed"
+    }
+  ],
+  "schema_version": 1
+}

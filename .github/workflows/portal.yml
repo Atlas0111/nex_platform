@@ -15,6 +15,7 @@ jobs:
           python-version: '3.11'
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
+      - run: node scripts/prerender_portal.js --check
       - run: python scripts/check_portal.py
       - uses: actions/upload-artifact@v4
         with:

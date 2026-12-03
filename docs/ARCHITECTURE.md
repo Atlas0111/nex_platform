@@ -21,6 +21,8 @@ The original historical integration exercises the shared verified Bronze/Silver 
 - Partition-scoped correction and snapshot recovery are bounded experiments. No general distributed transaction or exactly-once guarantee.
 - Disposable compute and local admission policies keep the portfolio reproducible; caller roles are not authenticated identities.
 
+[Four architecture decisions and trade-offs](DECISIONS.md).
+
 ## Implementation reference
 
 [Data pipelines](PIPELINES.md) · [Data platform](DATA_PLATFORM.md) · [Quality and recovery](RELIABILITY.md) · [Platform engineering](PLATFORM_ENGINEERING.md) · [Reproduction and distribution](REPRODUCE.md)

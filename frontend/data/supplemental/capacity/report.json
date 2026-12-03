@@ -1,0 +1,320 @@
+{
+  "assumptions": [
+    "Independent scenarios, not additive; layers and compaction states overlap.",
+    "One full month of S3 Standard retention; constant compression and object sizes under replicated layout.",
+    "Packing lower bound ignores partition boundaries, skew, metadata and snapshot retention.",
+    "ClickHouse parts and bytes are local measurements; S3-equivalent cost is illustrative, not warehouse hosting cost.",
+    "Excludes requests, transfer, retrieval, compute, replication, catalog, taxes and discounts."
+  ],
+  "capability_id": "storage_benchmark",
+  "completed_at": "2026-12-02T17:44:26.846878+00:00",
+  "formulas": {
+    "bytes": "observed bytes * scale",
+    "packing_lower_bound": "ceil(modeled bytes / target_file_bytes)",
+    "replicated_layout": "observed count * scale",
+    "s3_equivalent_usd_month": "modeled bytes / 2^30 * first-tier USD per GiB-month"
+  },
+  "kind": "capacity",
+  "mode": "modeled",
+  "observed_baselines": [
+    {
+      "bytes": 19186271,
+      "count_kind": "objects",
+      "files": 1,
+      "layer": "bronze",
+      "source_run_id": "d6841a7b3f0645c68977ec18114e3700",
+      "workflow_run_id": 46573385412
+    },
+    {
+      "bytes": 26848474,
+      "count_kind": "objects",
+      "files": 1,
+      "layer": "silver",
+      "source_run_id": "d6841a7b3f0645c68977ec18114e3700",
+      "workflow_run_id": 46573385412
+    },
+    {
+      "bytes": 28812728,
+      "count_kind": "data_files",
+      "files": 52,
+      "layer": "iceberg_before",
+      "source_run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+      "workflow_run_id": 46403398430
+    },
+    {
+      "bytes": 25464072,
+      "count_kind": "data_files",
+      "files": 24,
+      "layer": "iceberg_after",
+      "source_run_id": "2cccea1b7c99403595dfecf8bcca68d6",
+      "workflow_run_id": 46403398430
+    },
+    {
+      "bytes": 447,
+      "count_kind": "parts",
+      "files": 1,
+      "layer": "clickhouse_dim_market",
+      "source_run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "workflow_run_id": 46401660291
+    },
+    {
+      "bytes": 35371080,
+      "count_kind": "parts",
+      "files": 4,
+      "layer": "clickhouse_fact_agg_trades",
+      "source_run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "workflow_run_id": 46401660291
+    },
+    {
+      "bytes": 154879,
+      "count_kind": "parts",
+      "files": 1,
+      "layer": "clickhouse_mart_market_1m",
+      "source_run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "workflow_run_id": 46401660291
+    },
+    {
+      "bytes": 1772,
+      "count_kind": "parts",
+      "files": 1,
+      "layer": "clickhouse_mart_market_daily",
+      "source_run_id": "b5e23a8f530248188dd6f8c541a77fed",
+      "workflow_run_id": 46401660291
+    }
+  ],
+  "price": {
+    "begin_range": "0",
+    "billing_unit_bytes": 1073741824,
+    "catalog_publication_date": "2026-11-29T21:33:00Z",
+    "catalog_version": "20261129213300",
+    "effective_date": "2026-11-01T00:00:00Z",
+    "end_range": "51200",
+    "rate_code": "WP9ANXZGBYYSGJEA.JRTCKXETXF.PGHJ3S3EYE",
+    "region": "us-east-1",
+    "retrieved_at": "2026-12-02T17:44:26.846126+00:00",
+    "sku": "WP9ANXZGBYYSGJEA",
+    "source_sha256": "4bd6b3828692922fdbc8fc6fc90af5e00ca8bc2598bd73c350bc3fbece14cb43",
+    "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json",
+    "unit": "GB-Mo",
+    "usage_type": "TimedStorage-ByteHrs",
+    "usd_per_gib_month": "0.0230000000"
+  },
+  "run_id": "fe61354e00cc44cebbd8225cd73a3d76",
+  "scales": [
+    10,
+    100,
+    1000
+  ],
+  "scenarios": [
+    {
+      "count_kind": "objects",
+      "layer": "bronze",
+      "modeled_bytes": 191862710,
+      "replicated_layout_count": 10,
+      "s3_equivalent_usd_month": "0.004109779680",
+      "scale": 10
+    },
+    {
+      "count_kind": "objects",
+      "layer": "silver",
+      "modeled_bytes": 268484740,
+      "replicated_layout_count": 10,
+      "s3_equivalent_usd_month": "0.005751055684",
+      "scale": 10
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_before",
+      "modeled_bytes": 288127280,
+      "packing_lower_bound": 3,
+      "replicated_layout_count": 520,
+      "s3_equivalent_usd_month": "0.006171807125",
+      "scale": 10
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_after",
+      "modeled_bytes": 254640720,
+      "packing_lower_bound": 2,
+      "replicated_layout_count": 240,
+      "s3_equivalent_usd_month": "0.005454510972",
+      "scale": 10
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_dim_market",
+      "modeled_bytes": 4470,
+      "replicated_layout_count": 10,
+      "s3_equivalent_usd_month": "0.000000095749",
+      "scale": 10
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_fact_agg_trades",
+      "modeled_bytes": 353710800,
+      "replicated_layout_count": 40,
+      "s3_equivalent_usd_month": "0.007576633617",
+      "scale": 10
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_1m",
+      "modeled_bytes": 1548790,
+      "replicated_layout_count": 10,
+      "s3_equivalent_usd_month": "0.000033175731",
+      "scale": 10
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_daily",
+      "modeled_bytes": 17720,
+      "replicated_layout_count": 10,
+      "s3_equivalent_usd_month": "0.000000379570",
+      "scale": 10
+    },
+    {
+      "count_kind": "objects",
+      "layer": "bronze",
+      "modeled_bytes": 1918627100,
+      "replicated_layout_count": 100,
+      "s3_equivalent_usd_month": "0.041097796801",
+      "scale": 100
+    },
+    {
+      "count_kind": "objects",
+      "layer": "silver",
+      "modeled_bytes": 2684847400,
+      "replicated_layout_count": 100,
+      "s3_equivalent_usd_month": "0.057510556839",
+      "scale": 100
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_before",
+      "modeled_bytes": 2881272800,
+      "packing_lower_bound": 22,
+      "replicated_layout_count": 5200,
+      "s3_equivalent_usd_month": "0.061718071252",
+      "scale": 100
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_after",
+      "modeled_bytes": 2546407200,
+      "packing_lower_bound": 19,
+      "replicated_layout_count": 2400,
+      "s3_equivalent_usd_month": "0.054545109719",
+      "scale": 100
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_dim_market",
+      "modeled_bytes": 44700,
+      "replicated_layout_count": 100,
+      "s3_equivalent_usd_month": "0.000000957493",
+      "scale": 100
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_fact_agg_trades",
+      "modeled_bytes": 3537108000,
+      "replicated_layout_count": 400,
+      "s3_equivalent_usd_month": "0.075766336173",
+      "scale": 100
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_1m",
+      "modeled_bytes": 15487900,
+      "replicated_layout_count": 100,
+      "s3_equivalent_usd_month": "0.000331757311",
+      "scale": 100
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_daily",
+      "modeled_bytes": 177200,
+      "replicated_layout_count": 100,
+      "s3_equivalent_usd_month": "0.000003795698",
+      "scale": 100
+    },
+    {
+      "count_kind": "objects",
+      "layer": "bronze",
+      "modeled_bytes": 19186271000,
+      "replicated_layout_count": 1000,
+      "s3_equivalent_usd_month": "0.410977968015",
+      "scale": 1000
+    },
+    {
+      "count_kind": "objects",
+      "layer": "silver",
+      "modeled_bytes": 26848474000,
+      "replicated_layout_count": 1000,
+      "s3_equivalent_usd_month": "0.575105568394",
+      "scale": 1000
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_before",
+      "modeled_bytes": 28812728000,
+      "packing_lower_bound": 215,
+      "replicated_layout_count": 52000,
+      "s3_equivalent_usd_month": "0.617180712521",
+      "scale": 1000
+    },
+    {
+      "count_kind": "data_files",
+      "layer": "iceberg_after",
+      "modeled_bytes": 25464072000,
+      "packing_lower_bound": 190,
+      "replicated_layout_count": 24000,
+      "s3_equivalent_usd_month": "0.545451097190",
+      "scale": 1000
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_dim_market",
+      "modeled_bytes": 447000,
+      "replicated_layout_count": 1000,
+      "s3_equivalent_usd_month": "0.000009574927",
+      "scale": 1000
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_fact_agg_trades",
+      "modeled_bytes": 35371080000,
+      "replicated_layout_count": 4000,
+      "s3_equivalent_usd_month": "0.757663361728",
+      "scale": 1000
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_1m",
+      "modeled_bytes": 154879000,
+      "replicated_layout_count": 1000,
+      "s3_equivalent_usd_month": "0.003317573108",
+      "scale": 1000
+    },
+    {
+      "count_kind": "parts",
+      "layer": "clickhouse_mart_market_daily",
+      "modeled_bytes": 1772000,
+      "replicated_layout_count": 1000,
+      "s3_equivalent_usd_month": "0.000037956983",
+      "scale": 1000
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Modeled only. Use measured source reports as inputs; no cloud resources or billing records.",
+  "snapshot_sha256": "23d5fe9e2f4c6adf5bb19ce5b1b2b54405591ddeb93cb1e4ab85af928bb87f15",
+  "source_commit": "4d7547f3d96fb2c508a9e60e10405cba0696ccf9",
+  "status": "passed",
+  "target_file_bytes": 134217728,
+  "validation": {
+    "formulas": true,
+    "price_source": true,
+    "source_hash": true
+  },
+  "workflow_run_id": 46934401516
+}

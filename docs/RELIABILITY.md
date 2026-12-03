@@ -2,6 +2,18 @@
 
 Exact reconciliation and isolated faults. Recovery of local state and snapshots does not imply general distributed exactly-once semantics.
 
+
+## Failure stories
+
+### CDC downstream recovery
+
+[Archived execution 46564831093](https://nex-platform.pages.dev/#evidence-docs/cdc_downstream). The synthetic PostgreSQL capture produced 11 source records. Microbatch 1 (3 records) was interrupted after the Iceberg commit and before the ClickHouse write. The checkpoint commit was absent at failure. Replaying the batch retained the same query ID and committed the checkpoint. The final PostgreSQL, SQLite, Iceberg and ClickHouse states each contained 3 rows, with zero state differences against PostgreSQL. The result is logical state reconciliation after a controlled partial write, not cross-sink atomicity.
+
+### Fail-closed quality publication
+
+[Archived execution 46567518242](https://nex-platform.pages.dev/#evidence-docs/observability). The historical Silver scan profiled 1,299,165 rows. The successful publication job was followed by isolated synthetic faults. The duplicate-key fixture failed the `unique_key` rule, emitted a FAIL lifecycle with no output datasets, and preserved the prior release record byte-for-byte. All 6 fault profiles preserved the previous release. The experiment protects the local publication record; it does not demonstrate an atomic transaction across external sinks.
+
+
 ## Contents
 
 - [Runtime lineage & independent quality](#observability)

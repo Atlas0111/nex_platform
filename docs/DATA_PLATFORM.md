@@ -311,3 +311,11 @@ Run 46620922317: https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/ac
 
 
 </details>
+
+## Query execution evidence
+
+Planned supplemental experiment: use real BTCUSDT complete UTC archives, starting with 2025-01-02 and extending up to seven daily partitions. Target roughly ten million rows (8–12 million acceptance band), without synthetic expansion. Equivalent fact/minute/day count and quantity queries are checked against the independent Decimal oracle. A fixed unique query ID per trial, SYSTEM FLUSH LOGS before and after, disabled query/condition caches, explicit cold mark-cache eviction and warm query priming, three repetitions per condition, original QueryFinish counters and medians are retained. OS page cache is uncontrolled. Sorting key comparison uses identical single-partition data and granularity; actual EXPLAIN indexes and read ratios are recorded, including any null result. Incremental marts and full rebuild are checked against the exact oracle and each other. Builds are timed end-to-end; active storage bytes and refresh semantics are shown independently of query duration.
+
+## Modeled storage and capacity
+
+Planned calculation, not a bill: retrieve the current first-tier S3 Standard OnDemand price from the [AWS Price List](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json), recording retrieval time, catalog hash, SKU, rate code, effective date and unit. AWS bills storage in binary GB (GiB). Scale each measured Bronze/Silver object, active Iceberg compaction state and ClickHouse table independently by 10, 100 and 1000; do not add overlapping layers or before/after states. Cost = bytes / 2^30 × price for a full month. Replicated layout scales observed objects/data files/parts; a 128 MiB target yields an optimistic packing lower bound, not a prediction across partition boundaries. Small files increase metadata and listing overhead; lifecycle decisions should preserve required rollback snapshots, expire them explicitly before deleting orphan data, and balance access frequency against minimum-duration and retrieval fees. ClickHouse S3-equivalent values are illustrative, not hosting estimates. No compute, request, transfer, retrieval, tax, replication or discounts included. [AWS billing units and rates](https://aws.amazon.com/s3/pricing/).

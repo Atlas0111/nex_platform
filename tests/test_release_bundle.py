@@ -20,6 +20,8 @@ class ReleaseBundleTests(unittest.TestCase):
                      "src/../../README.md","/README.md"):
             self.assertFalse(mod.allowed(path),path)
         self.assertTrue(mod.allowed("src/nexus/etl.py"))
+        self.assertTrue(mod.allowed("frontend/assets/og-preview.svg"))
+        self.assertFalse(mod.allowed("frontend/assets/unreviewed.svg"))
         self.assertTrue(mod.allowed(".github/workflows/ci.yml"))
 
     def test_secret_scan(self):
@@ -77,5 +79,6 @@ class ReleaseBundleTests(unittest.TestCase):
         self.assertEqual(len(mod.ARCHIVED_DOCS),41)
         public={p.relative_to(ROOT).as_posix() for p in (ROOT/"docs").glob("*.md")}-mod.EXCLUDED
         self.assertEqual(public,{"docs/ARCHITECTURE.md","docs/PIPELINES.md","docs/DATA_PLATFORM.md",
-                                 "docs/RELIABILITY.md","docs/PLATFORM_ENGINEERING.md","docs/REPRODUCE.md"})
+                                 "docs/RELIABILITY.md","docs/PLATFORM_ENGINEERING.md","docs/REPRODUCE.md",
+                                 "docs/DECISIONS.md","docs/SCOPE.md"})
         self.assertTrue(mod.ARCHIVED_DOCS<=mod.EXCLUDED)

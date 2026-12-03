@@ -94,6 +94,10 @@ def allowed(path):
         return False
     if len(p.parts)==3 and p.parts[:2]==(".github","workflows"):
         return p.suffix in (".yml",".yaml")
+    if path in {"frontend/data/supplemental/orchestration/"+n+".png" for n in ("graph","gantt","task-log")}:
+        return True
+    if path=="frontend/assets/og-preview.svg":
+        return True
     if p.parts[:2]==("infra","api"):
         return path=="infra/api/Dockerfile"
     if p.parts[:2]==("infra","terraform"):
@@ -106,6 +110,25 @@ def allowed(path):
 def inspect_file(path,data):
     require(allowed(path),"unapproved release path: "+path)
     require(len(data)<=MAX_FILE,"release file exceeds limit: "+path)
+    if path.endswith(".png"):
+        import struct,zlib
+        require(data.startswith(b"\x89PNG\r\n\x1a\n"),"invalid PNG signature")
+        pos=8
+        chunks=[]
+        while pos<len(data):
+            require(pos+12<=len(data),"truncated PNG")
+            n,kind=struct.unpack(">I4s",data[pos:pos+8])
+            end=pos+12+n
+            require(end<=len(data),"truncated PNG chunk")
+            body=data[pos+8:pos+8+n]
+            require(zlib.crc32(kind+body)&0xffffffff==struct.unpack(">I",data[end-4:end])[0],"PNG checksum")
+            require(kind in (b"IHDR",b"IDAT",b"IEND",b"sRGB",b"gAMA",b"pHYs",b"cHRM",b"PLTE",b"tRNS"),"unexpected PNG metadata")
+            if kind==b"IHDR":
+                require(n==13 and all(0<v<=2000 for v in struct.unpack(">II",body[:8])),"PNG dimensions")
+            chunks.append(kind)
+            pos=end
+        require(chunks[0]==b"IHDR" and chunks[-1]==b"IEND" and b"IDAT" in chunks,"PNG chunk coverage")
+        return
     require(b"\0" not in data and not SECRET.search(data),"possible secret or binary: "+path)
     data.decode("utf-8")
 

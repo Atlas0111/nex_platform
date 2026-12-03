@@ -1,0 +1,911 @@
+{
+  "capability_id": "warehouse",
+  "clickhouse_version": "25.8.33.6",
+  "completed_at": "2026-12-02T17:07:59.754693+00:00",
+  "full_refresh": {
+    "duration_ms": 74059.07326699991,
+    "full_hashes": {
+      "mart_market_1m": "0e3d385ced195f6fc3e0fc40fdb18c0a75cb6595ff6e9fa22eac14290b00f770",
+      "mart_market_daily": "d4abd4bb2e6d02a87f9fe55efe3bd788393819a1a8aff2156853542100d8f77a"
+    },
+    "incremental_hashes": {
+      "mart_market_1m": "0e3d385ced195f6fc3e0fc40fdb18c0a75cb6595ff6e9fa22eac14290b00f770",
+      "mart_market_daily": "d4abd4bb2e6d02a87f9fe55efe3bd788393819a1a8aff2156853542100d8f77a"
+    }
+  },
+  "kind": "warehouse",
+  "run_id": "93206a179d304fb4984e2c6c634e1ab7",
+  "scales": [
+    {
+      "dbt_builds": [
+        {
+          "day": "2025-01-02",
+          "kind": "initial",
+          "seconds": 15.361088,
+          "stage_load_seconds": 32.130977
+        }
+      ],
+      "fact_rows": 1299165,
+      "gold_hashes": {
+        "mart_market_1m": "055ff9eb160f097e6f13500b0e7416555b3e6860e23be43330345b6787c2af20",
+        "mart_market_daily": "1955640c4875f59bc3205e5c59f074266c8f51658f2c95e8ad364f959b19fb4b"
+      },
+      "label": "single_partition",
+      "oracle": {
+        "count": 1299165,
+        "quantity": "21970.489480000000000000"
+      },
+      "partitions": [
+        {
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "output_rows": 1299165,
+          "parquet_bytes": 26848474,
+          "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT"
+        }
+      ],
+      "storage": [
+        {
+          "bytes": 447,
+          "parts": 1,
+          "rows": 1,
+          "table": "dim_market"
+        },
+        {
+          "bytes": 35371080,
+          "parts": 4,
+          "rows": 1299165,
+          "table": "fact_agg_trades"
+        },
+        {
+          "bytes": 154879,
+          "parts": 1,
+          "rows": 1440,
+          "table": "mart_market_1m"
+        },
+        {
+          "bytes": 1772,
+          "parts": 1,
+          "rows": 1,
+          "table": "mart_market_daily"
+        }
+      ],
+      "strategies": {
+        "daily_mart": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5393019,
+              "query_duration_ms": 4,
+              "read_bytes": 40,
+              "read_rows": 1
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5393387,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "single_partition-daily_mart-cold_mark-1-34d5aa86359249acb895c365cd1acb3b",
+                "read_bytes": 40,
+                "read_rows": 1
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5392907,
+                "query_cache_usage": "None",
+                "query_duration_ms": 4,
+                "query_id": "single_partition-daily_mart-cold_mark-2-7de809dab9864c7da9f8cf889e1f82e5",
+                "read_bytes": 40,
+                "read_rows": 1
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5393019,
+                "query_cache_usage": "None",
+                "query_duration_ms": 6,
+                "query_id": "single_partition-daily_mart-cold_mark-3-109fd0232208446880d5f843a93769fb",
+                "read_bytes": 40,
+                "read_rows": 1
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5392731,
+              "query_duration_ms": 3,
+              "read_bytes": 40,
+              "read_rows": 1
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5393259,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "single_partition-daily_mart-warm_mark-1-7a374a55cd6843729096c92d7607d731",
+                "read_bytes": 40,
+                "read_rows": 1
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5392731,
+                "query_cache_usage": "None",
+                "query_duration_ms": 9,
+                "query_id": "single_partition-daily_mart-warm_mark-2-e3594c6cf1f9499ca9f42335fe4c96da",
+                "read_bytes": 40,
+                "read_rows": 1
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5392667,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "single_partition-daily_mart-warm_mark-3-1f9744ee4f9f4ed0a6674ee9ae6a76fe",
+                "read_bytes": 40,
+                "read_rows": 1
+              }
+            ]
+          }
+        },
+        "fact_scan": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 6068827,
+              "query_duration_ms": 19,
+              "read_bytes": 20786640,
+              "read_rows": 1299165
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 4,
+                "memory_usage": 6069211,
+                "query_cache_usage": "None",
+                "query_duration_ms": 15,
+                "query_id": "single_partition-fact_scan-cold_mark-1-18b85d903066462cb32a3476f7bba203",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 4,
+                "memory_usage": 6068827,
+                "query_cache_usage": "None",
+                "query_duration_ms": 19,
+                "query_id": "single_partition-fact_scan-cold_mark-2-6ad97fbbbbe64a0f8a65b404759cadc0",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 4,
+                "memory_usage": 6068827,
+                "query_cache_usage": "None",
+                "query_duration_ms": 24,
+                "query_id": "single_partition-fact_scan-cold_mark-3-e583e1c1b8114071adc96537671a0258",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 6068939,
+              "query_duration_ms": 24,
+              "read_bytes": 20786640,
+              "read_rows": 1299165
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 5,
+                "mark_cache_misses": 0,
+                "memory_usage": 6068811,
+                "query_cache_usage": "None",
+                "query_duration_ms": 18,
+                "query_id": "single_partition-fact_scan-warm_mark-1-6cf9c02f031f4bd995fcabaeff2ff43a",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 6,
+                "mark_cache_misses": 0,
+                "memory_usage": 6068939,
+                "query_cache_usage": "None",
+                "query_duration_ms": 24,
+                "query_id": "single_partition-fact_scan-warm_mark-2-da44101915d74bdcb1b09a6a9b6256fc",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 5,
+                "mark_cache_misses": 0,
+                "memory_usage": 6068939,
+                "query_cache_usage": "None",
+                "query_duration_ms": 24,
+                "query_id": "single_partition-fact_scan-warm_mark-3-f9f2e31ea85c4fbdaf0422023e164cf8",
+                "read_bytes": 20786640,
+                "read_rows": 1299165
+              }
+            ]
+          }
+        },
+        "minute_mart": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5392795,
+              "query_duration_ms": 7,
+              "read_bytes": 57600,
+              "read_rows": 1440
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5392875,
+                "query_cache_usage": "None",
+                "query_duration_ms": 7,
+                "query_id": "single_partition-minute_mart-cold_mark-1-77fbfaff60d6453581efde798bfa9c85",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5392795,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "single_partition-minute_mart-cold_mark-2-7bdbed6f91aa48bc81d7ffb4a3df3603",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 1,
+                "memory_usage": 5391755,
+                "query_cache_usage": "None",
+                "query_duration_ms": 25,
+                "query_id": "single_partition-minute_mart-cold_mark-3-0ab87b76c4574ccc9efd0f045ee8c1f7",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5392811,
+              "query_duration_ms": 5,
+              "read_bytes": 57600,
+              "read_rows": 1440
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5393147,
+                "query_cache_usage": "None",
+                "query_duration_ms": 8,
+                "query_id": "single_partition-minute_mart-warm_mark-1-3f05a9cf8fd1400ca78f1ab20671f18d",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5392811,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "single_partition-minute_mart-warm_mark-2-bffcbef8fd1545408c61f8165f702ba3",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 0,
+                "memory_usage": 5392619,
+                "query_cache_usage": "None",
+                "query_duration_ms": 5,
+                "query_id": "single_partition-minute_mart-warm_mark-3-e08c998b68ec4c02a5205107ace396d1",
+                "read_bytes": 57600,
+                "read_rows": 1440
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dbt_builds": [
+        {
+          "day": "2025-01-02",
+          "kind": "initial",
+          "seconds": 15.361088,
+          "stage_load_seconds": 32.130977
+        },
+        {
+          "day": "2025-01-03",
+          "kind": "incremental",
+          "seconds": 12.805979,
+          "stage_load_seconds": 25.940827
+        },
+        {
+          "day": "2025-01-04",
+          "kind": "incremental",
+          "seconds": 10.198494,
+          "stage_load_seconds": 15.920483
+        },
+        {
+          "day": "2025-01-05",
+          "kind": "incremental",
+          "seconds": 9.71075,
+          "stage_load_seconds": 15.357613
+        },
+        {
+          "day": "2025-01-06",
+          "kind": "incremental",
+          "seconds": 16.581088,
+          "stage_load_seconds": 35.15654
+        },
+        {
+          "day": "2025-01-07",
+          "kind": "incremental",
+          "seconds": 19.284778,
+          "stage_load_seconds": 42.794187
+        },
+        {
+          "day": "2025-01-08",
+          "kind": "incremental",
+          "seconds": 22.660086,
+          "stage_load_seconds": 51.925228
+        }
+      ],
+      "fact_rows": 8434778,
+      "gold_hashes": {
+        "mart_market_1m": "0e3d385ced195f6fc3e0fc40fdb18c0a75cb6595ff6e9fa22eac14290b00f770",
+        "mart_market_daily": "d4abd4bb2e6d02a87f9fe55efe3bd788393819a1a8aff2156853542100d8f77a"
+      },
+      "label": "multi_day",
+      "oracle": {
+        "count": 8434778,
+        "quantity": "145338.000640000000000000"
+      },
+      "partitions": [
+        {
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "output_rows": 1299165,
+          "parquet_bytes": 26848474,
+          "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+          "source_date": "2025-01-02",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "output_rows": 1010210,
+          "parquet_bytes": 20981038,
+          "sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218",
+          "source_date": "2025-01-03",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "b54ad39cc21ca162e122404fc3d0aa8a76443b4c4bf202a8fdf7cbfb5abd03bb",
+          "output_rows": 616968,
+          "parquet_bytes": 12936560,
+          "sha256": "12f58beb5f01832c70c0ea4e3309a0a3fc73aab99185df9ef692718d8520ec71",
+          "source_date": "2025-01-04",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "3c2ed9d361162c2ca47d524b6418aa4399cd4c62e23b417db966827d3272abed",
+          "output_rows": 581580,
+          "parquet_bytes": 12146129,
+          "sha256": "d00ebd8dcc79fd81a574de27e41a032ffc2d9336c1a668798af89415b1fb5b81",
+          "source_date": "2025-01-05",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "dccc78f5112aa6a606eda48c9bb6398abd539efd2dd9345fbbc7d8855610a03f",
+          "output_rows": 1357198,
+          "parquet_bytes": 28066838,
+          "sha256": "a46ad81a64291e4ecfc5c1713bd003a2fcef3a223754d848e50b4854f2bafa38",
+          "source_date": "2025-01-06",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "63045bed0c31175e0278fc915a51fbce8218bca808ad508b174b6c00e52d7e26",
+          "output_rows": 1625539,
+          "parquet_bytes": 33991738,
+          "sha256": "1a06ccca8fdb8497c64b863dfd51c79dc1aff51f6a9bc2f7fdcc8085b86e2682",
+          "source_date": "2025-01-07",
+          "symbol": "BTCUSDT"
+        },
+        {
+          "generation": "3c4b2d39320f09584759cf898d5d6d2d1760412761b011bb901d4f801f2e114b",
+          "output_rows": 1944118,
+          "parquet_bytes": 40493326,
+          "sha256": "eeac423bb73b53d19c588d6e81da6b3ef7671909e36b4d276b203aeac8c56a45",
+          "source_date": "2025-01-08",
+          "symbol": "BTCUSDT"
+        }
+      ],
+      "storage": [
+        {
+          "bytes": 447,
+          "parts": 1,
+          "rows": 1,
+          "table": "dim_market"
+        },
+        {
+          "bytes": 231543711,
+          "parts": 34,
+          "rows": 8434778,
+          "table": "fact_agg_trades"
+        },
+        {
+          "bytes": 1066556,
+          "parts": 7,
+          "rows": 10080,
+          "table": "mart_market_1m"
+        },
+        {
+          "bytes": 12400,
+          "parts": 7,
+          "rows": 7,
+          "table": "mart_market_daily"
+        }
+      ],
+      "strategies": {
+        "daily_mart": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5455467,
+              "query_duration_ms": 6,
+              "read_bytes": 280,
+              "read_rows": 7
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5454907,
+                "query_cache_usage": "None",
+                "query_duration_ms": 6,
+                "query_id": "multi_day-daily_mart-cold_mark-1-a4c0b6013d5648348e4d46f0d53e450a",
+                "read_bytes": 280,
+                "read_rows": 7
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5455467,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "multi_day-daily_mart-cold_mark-2-c15d1f6a6dce4af081c1bab01a1e5ef8",
+                "read_bytes": 280,
+                "read_rows": 7
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5459187,
+                "query_cache_usage": "None",
+                "query_duration_ms": 6,
+                "query_id": "multi_day-daily_mart-cold_mark-3-2a5a6fbc78564c308ce89c90c8716614",
+                "read_bytes": 280,
+                "read_rows": 7
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5454715,
+              "query_duration_ms": 3,
+              "read_bytes": 280,
+              "read_rows": 7
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5454715,
+                "query_cache_usage": "None",
+                "query_duration_ms": 2,
+                "query_id": "multi_day-daily_mart-warm_mark-1-0d153e2632444c0fa165d1881373b1a6",
+                "read_bytes": 280,
+                "read_rows": 7
+              },
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5458595,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "multi_day-daily_mart-warm_mark-2-86e24a19490342149bff90fa66fec9eb",
+                "read_bytes": 280,
+                "read_rows": 7
+              },
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5453803,
+                "query_cache_usage": "None",
+                "query_duration_ms": 6,
+                "query_id": "multi_day-daily_mart-warm_mark-3-2435c428520243769eafc4ac0f28474f",
+                "read_bytes": 280,
+                "read_rows": 7
+              }
+            ]
+          }
+        },
+        "fact_scan": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 6509099,
+              "query_duration_ms": 71,
+              "read_bytes": 134956448,
+              "read_rows": 8434778
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 34,
+                "memory_usage": 6509099,
+                "query_cache_usage": "None",
+                "query_duration_ms": 71,
+                "query_id": "multi_day-fact_scan-cold_mark-1-bdfa3fa8e40e411ebcf29c0386cd9f21",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 34,
+                "memory_usage": 6509067,
+                "query_cache_usage": "None",
+                "query_duration_ms": 71,
+                "query_id": "multi_day-fact_scan-cold_mark-2-a6c3bed734484c5fa80b97f386045474",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 34,
+                "memory_usage": 6509195,
+                "query_cache_usage": "None",
+                "query_duration_ms": 82,
+                "query_id": "multi_day-fact_scan-cold_mark-3-44bfd5831cf04027941c27d9893e07ce",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 6508859,
+              "query_duration_ms": 70,
+              "read_bytes": 134956448,
+              "read_rows": 8434778
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 34,
+                "mark_cache_misses": 0,
+                "memory_usage": 6508859,
+                "query_cache_usage": "None",
+                "query_duration_ms": 70,
+                "query_id": "multi_day-fact_scan-warm_mark-1-811f4df1d10a41dca3d256475d39b50c",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              },
+              {
+                "mark_cache_hits": 35,
+                "mark_cache_misses": 0,
+                "memory_usage": 6508987,
+                "query_cache_usage": "None",
+                "query_duration_ms": 76,
+                "query_id": "multi_day-fact_scan-warm_mark-2-4334821056514495ac130ada367b247f",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              },
+              {
+                "mark_cache_hits": 34,
+                "mark_cache_misses": 0,
+                "memory_usage": 6508859,
+                "query_cache_usage": "None",
+                "query_duration_ms": 69,
+                "query_id": "multi_day-fact_scan-warm_mark-3-3eb326b021cd4305bacb9d69ee46b36b",
+                "read_bytes": 134956448,
+                "read_rows": 8434778
+              }
+            ]
+          }
+        },
+        "minute_mart": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5459203,
+              "query_duration_ms": 5,
+              "read_bytes": 403200,
+              "read_rows": 10080
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5459651,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "multi_day-minute_mart-cold_mark-1-d9c4b1b83a6745fe835e5a79a98f3de0",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5459203,
+                "query_cache_usage": "None",
+                "query_duration_ms": 5,
+                "query_id": "multi_day-minute_mart-cold_mark-2-f7100d684a7849b3a8d3f3e3a2d6da88",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 7,
+                "memory_usage": 5454891,
+                "query_cache_usage": "None",
+                "query_duration_ms": 7,
+                "query_id": "multi_day-minute_mart-cold_mark-3-ae807e53f10545d2bd5a416e9e3076cd",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5454283,
+              "query_duration_ms": 4,
+              "read_bytes": 403200,
+              "read_rows": 10080
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5453883,
+                "query_cache_usage": "None",
+                "query_duration_ms": 5,
+                "query_id": "multi_day-minute_mart-warm_mark-1-b901072177904ac7af4318a97edc2e91",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              },
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5454459,
+                "query_cache_usage": "None",
+                "query_duration_ms": 3,
+                "query_id": "multi_day-minute_mart-warm_mark-2-886fca99880a433585fd57188c41ce70",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              },
+              {
+                "mark_cache_hits": 7,
+                "mark_cache_misses": 0,
+                "memory_usage": 5454283,
+                "query_cache_usage": "None",
+                "query_duration_ms": 4,
+                "query_id": "multi_day-minute_mart-warm_mark-3-7c43715c404e46fdac26af989601047f",
+                "read_bytes": 403200,
+                "read_rows": 10080
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Historical complete UTC partitions only. Query-result, condition and uncompressed caches disabled; cold mark cache drops marks before each trial; warm primes the same query. OS page cache uncontrolled. Build time includes dbt overhead; freshness is a batch refresh design, not a measured service latency.",
+  "sorting_key": {
+    "end_us": 1735779600000000,
+    "index_granularity": 8192,
+    "result_rows": 73746,
+    "rows": 1299165,
+    "start_us": 1735776000000000,
+    "strategies": {
+      "price_order": {
+        "explain_indexes": "Expression ((Project names + Projection))\n  Aggregating\n    Expression (Before GROUP BY)\n      Expression ((WHERE + Change column names to column identifiers))\n        ReadFromMergeTree (nexus_execution_b736fea8e0c8433fbb141d6d214fbbb9.sort_price)\n        Indexes:\n          PrimaryKey\n            Condition: true\n            Parts: 1/1\n            Granules: 159/159\n            Ranges: 1",
+        "metrics": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5423027,
+              "query_duration_ms": 19,
+              "read_bytes": 13407976,
+              "read_rows": 1299165
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 2,
+                "memory_usage": 5423667,
+                "query_cache_usage": "None",
+                "query_duration_ms": 17,
+                "query_id": "sort-price_order-cold_mark-1-cae12249ea1a4255b50a2ce5197b0081",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 2,
+                "memory_usage": 5419371,
+                "query_cache_usage": "None",
+                "query_duration_ms": 19,
+                "query_id": "sort-price_order-cold_mark-2-a661c80b7dc74ba7a3cceee541fe9d18",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 1,
+                "mark_cache_misses": 2,
+                "memory_usage": 5423027,
+                "query_cache_usage": "None",
+                "query_duration_ms": 28,
+                "query_id": "sort-price_order-cold_mark-3-84b9b4fe5721443d9cef91ceab7735b5",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5422979,
+              "query_duration_ms": 19,
+              "read_bytes": 13407976,
+              "read_rows": 1299165
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 3,
+                "mark_cache_misses": 0,
+                "memory_usage": 5419275,
+                "query_cache_usage": "None",
+                "query_duration_ms": 19,
+                "query_id": "sort-price_order-warm_mark-1-b85de68254184485b4a882ee13dd56a7",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 3,
+                "mark_cache_misses": 0,
+                "memory_usage": 5423027,
+                "query_cache_usage": "None",
+                "query_duration_ms": 19,
+                "query_id": "sort-price_order-warm_mark-2-50acefc1c0924b09b52c0dc3cce2c2d2",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              },
+              {
+                "mark_cache_hits": 3,
+                "mark_cache_misses": 0,
+                "memory_usage": 5422979,
+                "query_cache_usage": "None",
+                "query_duration_ms": 28,
+                "query_id": "sort-price_order-warm_mark-3-400eb0706d0147488e9a61e2ef6ea460",
+                "read_bytes": 13407976,
+                "read_rows": 1299165
+              }
+            ]
+          }
+        },
+        "read_ratio": {
+          "cold_mark": 1.0,
+          "warm_mark": 1.0
+        }
+      },
+      "time_order": {
+        "explain_indexes": "Expression ((Project names + Projection))\n  Aggregating\n    Expression (Before GROUP BY)\n      Expression ((WHERE + Change column names to column identifiers))\n        ReadFromMergeTree (nexus_execution_b736fea8e0c8433fbb141d6d214fbbb9.sort_time)\n        Indexes:\n          PrimaryKey\n            Keys:\n              event_time_us\n            Condition: and((event_time_us in (-Inf, 1735779599999999]), (event_time_us in [1735776000000000, +Inf)))\n            Parts: 1/1\n            Granules: 11/159\n            Search Algorithm: generic exclusion search\n            Ranges: 2",
+        "metrics": {
+          "cold_mark": {
+            "median": {
+              "memory_usage": 5423803,
+              "query_duration_ms": 18,
+              "read_bytes": 2004712,
+              "read_rows": 86749
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 2,
+                "memory_usage": 5423707,
+                "query_cache_usage": "None",
+                "query_duration_ms": 18,
+                "query_id": "sort-time_order-cold_mark-1-2c3455eb2861464291eb561592c09e15",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 2,
+                "memory_usage": 5423803,
+                "query_cache_usage": "None",
+                "query_duration_ms": 20,
+                "query_id": "sort-time_order-cold_mark-2-61e483e184574f2dbd1aedd127e380c1",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              },
+              {
+                "mark_cache_hits": 0,
+                "mark_cache_misses": 2,
+                "memory_usage": 5423803,
+                "query_cache_usage": "None",
+                "query_duration_ms": 10,
+                "query_id": "sort-time_order-cold_mark-3-ca3b3d493003459c9bcce2af86814243",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              }
+            ]
+          },
+          "warm_mark": {
+            "median": {
+              "memory_usage": 5423707,
+              "query_duration_ms": 7,
+              "read_bytes": 2004712,
+              "read_rows": 86749
+            },
+            "trials": [
+              {
+                "mark_cache_hits": 2,
+                "mark_cache_misses": 0,
+                "memory_usage": 5423579,
+                "query_cache_usage": "None",
+                "query_duration_ms": 13,
+                "query_id": "sort-time_order-warm_mark-1-3610b97c9a474248a371c184076844a2",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              },
+              {
+                "mark_cache_hits": 2,
+                "mark_cache_misses": 0,
+                "memory_usage": 5423707,
+                "query_cache_usage": "None",
+                "query_duration_ms": 7,
+                "query_id": "sort-time_order-warm_mark-2-ef0977a32a0e454b9d2b078c8a9e457a",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              },
+              {
+                "mark_cache_hits": 2,
+                "mark_cache_misses": 0,
+                "memory_usage": 5423707,
+                "query_cache_usage": "None",
+                "query_duration_ms": 7,
+                "query_id": "sort-time_order-warm_mark-3-99cc7c3b791548a2bffdd242363e5e64",
+                "read_bytes": 2004712,
+                "read_rows": 86749
+              }
+            ]
+          }
+        },
+        "read_ratio": {
+          "cold_mark": 0.06677288874007535,
+          "warm_mark": 0.06677288874007535
+        }
+      }
+    }
+  },
+  "source_commit": "bd2f32ef16ca509f586eef7ffe24037f15e564fb",
+  "status": "passed",
+  "validation": {
+    "incremental_full_parity": true,
+    "oracle_parity": true,
+    "query_log": true,
+    "sorting_key": true,
+    "source_integrity": true
+  },
+  "workflow_run_id": 46929872149
+}

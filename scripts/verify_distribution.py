@@ -124,7 +124,7 @@ def verify_deployment(url,root=ROOT,download=fetch):
         require(total<=MAX_TOTAL,"portal total byte budget")
         # Static assets are immutable expected bytes; do not treat HTTP success
         # or a fallback index page as evidence of a correct deployment.
-        remote=download(base if name=="index.html" else base+urllib.parse.quote(name,safe="/"),MAX_FILE)
+        remote=download(base+urllib.parse.quote(name[:-len("index.html")] if name.endswith("/index.html") or name=="index.html" else name,safe="/"),MAX_FILE)
         require(sha(remote)==sha(data),"deployment checksum mismatch: "+name)
     return {"deployment_assets":"passed","url":base,"files":len(paths),"bytes":total,
             "scope":"Exact deployed file parity only; interactive browser verification is separate."}
