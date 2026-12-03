@@ -44,7 +44,8 @@ function startHere(){
 function overview(){
  content.append(hero());startHere();
  const integrated=latest('reliability_runs'),backfill=latest('backfill_runs'),stream=latest('stream_runs'),g=el('div',undefined,'grid overview-kpis');
- g.append(metric('Canonical events',fmt(integrated.output_rows),'One historical symbol/day'),metric('Verified capabilities',fmt(snapshot.release_index.capabilities.length),'Independent experiment groups'),metric('Backfill rows',fmt(backfill.totals.fact_rows),'Separate three-partition experiment'),metric('Kafka messages',fmt(stream.messages_published),'Historical replay'));
+ const measured=supplementalReports.warehouse?.scales.at(-1);
+ g.append(measured?metric('Historical rows benchmarked',fmt(measured.fact_rows),'Multi-day ClickHouse query experiment'):metric('Canonical events',fmt(integrated.output_rows),'One historical symbol/day'),metric('Verified capabilities',fmt(snapshot.release_index.capabilities.length),'Independent experiment groups'),metric('Backfill rows',fmt(backfill.totals.fact_rows),'Separate three-partition experiment'),metric('Kafka messages',fmt(stream.messages_published),'Historical replay'));
  content.append(g,el('p','Row counts overlap across experiments and must not be added.','sub'));
  const stack=panel('Engineering stack','Verified technologies across independently scoped workloads.');
  const tags=el('div',undefined,'stack-tags');['Python','PyArrow','Spark','Kafka','Flink','Airflow','PostgreSQL','Debezium','Iceberg','S3-compatible storage','ClickHouse','dbt','Trino','OpenLineage','Terraform','Docker','SQLite'].forEach(x=>tags.append(el('span',x,'tech-tag')));stack.append(tags);content.append(stack);
@@ -241,6 +242,14 @@ function controlAcceptanceEvidence(page){
   p.append(g,table(['Task','State','Attempts'],Object.entries(s.recovery.tasks).map(([k,v])=>[k,v.state,fmt(v.attempts)])),table(['Joint validation','Result'],Object.entries(s.validation).map(([k,v])=>[k.replaceAll('_',' '),v?'Passed':'Failed'])),repoLink('Acceptance and release guide','blob/main/docs/PLATFORM_ENGINEERING.md#control_acceptance'),runLink(s));content.append(p);
 }
 function governanceEvidence(page){const s=snapshot?.governance_catalog;if(!s||!['Data Platform','Developer Hub'].includes(page))return;const p=panel('Evidence-backed dataset catalog',s.scope);p.append(table(['Dataset','Layer','Classification','Steward role'],s.datasets.map(x=>[x.name,x.layer,x.classification,x.steward])),el('p','Silver rows profiled: '+fmt(s.datasets.find(x=>x.layer==='Silver')?.observed_rows),'sub'));p.append(el('h3','Declared publication policy'),table(['Dataset','Upstream','Downstream','Retention intent','Publication'],s.datasets.map(x=>[x.name,x.upstream.join(', ')||'—',x.downstream.join(', ')||'—',x.retention,x.publication])));p.append(labeledId('Silver contract '+s.contract_version+' · schema SHA-256:',s.schema_sha256),repoLink('Governance and compatibility policy','blob/main/docs/RELIABILITY.md#governance'),runLink(snapshot.observability_runs.find(x=>x.run_id===s.source_run_id)||{}));content.append(p);}
+function dataPlatformSummary(){
+ const i=latest('iceberg_runs'),t=latest('targeted_compaction_runs'),b=latest('backfill_runs'),w=supplementalReports.warehouse;
+ if(!i||!t||!b)return;
+ const p=panel('Verified storage and modeling outcomes','Historical rewrite, targeted maintenance and warehouse reconstruction.'),g=el('div',undefined,'grid outcomes');
+ g.append(metric('Iceberg active files',i.compaction.before.reduce((n,x)=>n+x.files,0)+' → '+i.compaction.after.reduce((n,x)=>n+x.files,0),'Historical compaction; exact row parity'),metric('Target partition files',t.file_summary.target_before+' → '+t.file_summary.target_after,'Other partitions preserved'),metric('Warehouse backfill',fmt(b.totals.fact_rows),'Three symbol/date partitions'));
+ if(w?.validation.incremental_full_parity)g.append(metric('Incremental / full Gold','Exact parity','Matching canonical hashes in warehouse experiment'));
+ p.append(g);content.append(p);
+}
 function comparison(title,detail,values,unit){
  const p=panel(title,detail),max=Math.max(...values.map(x=>x[1]));
  for(const [name,value] of values){const row=el('div',undefined,'comparison-row'),label=el('div',undefined,'comparison-label'),track=el('div',undefined,'comparison-track'),bar=el('div',undefined,'comparison-bar');label.append(el('span',name),el('strong',fmt(value)+' '+unit));bar.style.width=(max>0?value/max*100:0)+'%';track.append(bar);row.append(label,track);p.append(row);}return p;
@@ -612,27 +621,48 @@ function supplementalCard(kind){
   const screens=el('div',undefined,'supplemental-screens');
   for(const x of r.screenshots){const f=el('figure'),image=el('img');image.src='/data/supplemental/orchestration/'+x.file;image.alt='Actual Airflow '+x.name+' view for '+x.dag_run_id;image.loading='lazy';image.width=1440;image.height=900;const link=el('a');link.href=image.src;link.target='_blank';link.rel='noopener noreferrer';link.append(image);f.append(link,el('figcaption',x.name+' · Airflow '+r.airflow_version+' · '+x.dag_run_id));screens.append(f);}p.append(el('h3','Airflow UI captures'),screens);
  }else if(kind==='warehouse'){
+  const scale=r.scales.at(-1),order=[['Fact scan','fact_scan'],['Minute mart','minute_mart'],['Daily mart','daily_mart']];
+  const g=el('div',undefined,'comparison-grid');
+  g.append(comparison('Warm mark-cache latency',fmt(scale.fact_rows)+' historical rows · median of three trials.',order.map(([label,key])=>[label,scale.strategies[key].warm_mark.median.query_duration_ms]),'ms'),comparison('Warm mark-cache bytes read','Equivalent query output; actual QueryFinish read bytes.',order.map(([label,key])=>[label,scale.strategies[key].warm_mark.median.read_bytes]),'B'));
+  p.append(g,el('p','Preaggregated marts reduce the data read for this query. Build times and cache conditions remain part of the measurement.','sub'));
+  const detail=el('div');
   for(const scale of r.scales){
-   p.append(el('h3',fmt(scale.fact_rows)+' historical rows'));
+   detail.append(el('h3',fmt(scale.fact_rows)+' historical rows'));
    for(const cache of ['cold_mark','warm_mark']){
-    p.append(el('h4',cache==='cold_mark'?'Cold mark cache':'Warm mark cache'),table(['Strategy','Read rows','Read bytes','Memory bytes','Median ms'],Object.entries(scale.strategies).map(([name,v])=>[name.replaceAll('_',' '),...['read_rows','read_bytes','memory_usage','query_duration_ms'].map(k=>fmt(v[cache].median[k]))])));
+    detail.append(el('h4',cache==='cold_mark'?'Cold mark cache':'Warm mark cache'),table(['Strategy','Read rows','Read bytes','Memory bytes','Median ms'],Object.entries(scale.strategies).map(([name,v])=>[name.replaceAll('_',' '),...['read_rows','read_bytes','memory_usage','query_duration_ms'].map(k=>fmt(v[cache].median[k]))])));
    }
-   p.append(supplementalDetails('Raw query trials and storage',table(['Table','Rows','Bytes','Parts'],scale.storage.map(x=>[x.table,fmt(x.rows),fmt(x.bytes),fmt(x.parts)]))),supplementalDetails('dbt build times',table(['UTC date','Build','Duration (ms)','Stage load (ms)'],scale.dbt_builds.map(x=>[x.day,x.kind,fmt(x.seconds*1000),fmt(x.stage_load_seconds*1000)]))));
+   detail.append(supplementalDetails('Table storage (raw trials in execution report)',table(['Table','Rows','Bytes','Parts'],scale.storage.map(x=>[x.table,fmt(x.rows),fmt(x.bytes),fmt(x.parts)]))),supplementalDetails('dbt build times',table(['UTC date','Build','Duration (ms)','Stage load (ms)'],scale.dbt_builds.map(x=>[x.day,x.kind,fmt(x.seconds*1000),fmt(x.stage_load_seconds*1000)]))));
   }
   const pr=r.sorting_key;
-  p.append(el('h3','Sorting key and granule pruning'),table(['Order','Cold read rows / total','Warm read rows / total'],Object.entries(pr.strategies).map(([name,x])=>[name.replaceAll('_',' '),fmt(x.read_ratio.cold_mark*100)+'%',fmt(x.read_ratio.warm_mark*100)+'%'])));
-  for(const [name,x] of Object.entries(pr.strategies))p.append(supplementalDetails('EXPLAIN indexes — '+name,el('pre',x.explain_indexes)));
-  p.append(el('p','Full-refresh duration: '+fmt(r.full_refresh.duration_ms)+' ms; incremental and full Gold hashes match. Batch refresh must complete before validated marts are available.','sub'));
+  detail.append(el('h3','Sorting key and granule pruning'),table(['Order','Cold read rows / total','Warm read rows / total'],Object.entries(pr.strategies).map(([name,x])=>[name.replaceAll('_',' '),fmt(x.read_ratio.cold_mark*100)+'%',fmt(x.read_ratio.warm_mark*100)+'%'])));
+  for(const [name,x] of Object.entries(pr.strategies))detail.append(supplementalDetails('EXPLAIN indexes — '+name,el('pre',x.explain_indexes)));
+  detail.append(el('p','Full-refresh duration: '+fmt(r.full_refresh.duration_ms)+' ms; incremental and full Gold hashes match. Batch refresh must complete before validated marts are available.','sub'));
+
+  const expanded=supplementalDetails('Query measurements, storage and pruning',detail);expanded.classList.add('measurement-details');p.append(expanded);
  }else if(kind==='spark'){
-  p.append(el('p',fmt(r.source.rows)+' historical events; independently reconciled with the fixed-point oracle.','sub'),
+  const order=[['Sort merge','sort_merge'],['Broadcast','broadcast'],['Adaptive','adaptive']];
+  p.append(comparison('Shuffle read comparison',fmt(r.source.rows)+' historical events joined to a synthetic hour dimension; equivalent output.',order.map(([label,key])=>[label,r.strategies[key].execution.totals.shuffle_read_bytes]),'B'),el('p','Shuffle reduction is specific to this join and its small dimension. Inspect the plans and attributed task counters below.','sub'));
+  const detail=el('div');
+  detail.append(el('p',fmt(r.source.rows)+' historical events; independently reconciled with the fixed-point oracle.','sub'),
     table(['Strategy','Initial → final Exchange','Shuffle read bytes','Shuffle write bytes','Memory spill bytes','Disk spill bytes','Duration (ms)'],Object.entries(r.strategies).map(([name,x])=>{const e=x.execution,t=e.totals;return [name.replaceAll('_',' '),e.initial_exchange_count+' → '+e.final_exchange_count,fmt(t.shuffle_read_bytes),fmt(t.shuffle_write_bytes),fmt(t.memory_spill_bytes),fmt(t.disk_spill_bytes),fmt(x.duration_ms)];})));
-  for(const [name,x] of Object.entries(r.strategies)){const e=x.execution,body=el('div');body.append(el('p','Adaptive plan update observed: '+(e.adaptive_updates_observed?'yes':'no')+'. SQL execution '+e.execution_id+'.','sub'),el('h4','Initial plan'),el('pre',x.initial_plan),el('h4','Final plan'),el('pre',x.final_plan),table(['Stage','Task partitions','Input records','Shuffle read records'],e.stages.flatMap(s=>s.partitions.map(v=>[s.stage_id,v.partition,fmt(v.input_records),fmt(v.shuffle_read_records)]))));p.append(supplementalDetails(name.replaceAll('_',' ')+' — plans and task partitions',body));}
+  for(const [name,x] of Object.entries(r.strategies)){const e=x.execution,body=el('div');body.append(el('p','Adaptive plan update observed: '+(e.adaptive_updates_observed?'yes':'no')+'. SQL execution '+e.execution_id+'.','sub'),el('h4','Initial plan'),el('pre',x.initial_plan),el('h4','Final plan'),el('pre',x.final_plan),table(['Stage','Task partitions','Input records','Shuffle read records'],e.stages.flatMap(s=>s.partitions.map(v=>[s.stage_id,v.partition,fmt(v.input_records),fmt(v.shuffle_read_records)]))));detail.append(supplementalDetails(name.replaceAll('_',' ')+' — plans and task partitions',body));}
+
+  const expanded=supplementalDetails('Execution metrics, plans and task partitions',detail);expanded.classList.add('measurement-details');p.append(expanded);
  }else if(kind==='capacity'){
-  p.append(el('p','S3 Standard equivalent, '+r.price.region+' · USD '+r.price.usd_per_gib_month+' per GiB-month · catalog retrieved '+utcMinute(r.price.retrieved_at),'sub'));
-  p.append(table(['Measured layer','Observed bytes','Observed count','Count unit'],r.observed_baselines.map(x=>[x.layer.replaceAll('_',' '),fmt(x.bytes),fmt(x.files),x.count_kind])));
-  for(const scale of r.scales){p.append(el('h3',scale+'× modeled scenario'),table(['Layer','Modeled GiB','Replicated count','Packing lower bound','USD / month'],r.scenarios.filter(x=>x.scale===scale).map(x=>[x.layer.replaceAll('_',' '),fmt(x.modeled_bytes/r.price.billing_unit_bytes),fmt(x.replicated_layout_count),x.packing_lower_bound===undefined?'—':fmt(x.packing_lower_bound),Number(x.s3_equivalent_usd_month).toFixed(4)])));}
-  const details=el('div');for(const x of r.assumptions)details.append(el('p',x,'sub'));const source=el('a','AWS public price catalog');source.href=r.price.source_url;source.target='_blank';source.rel='noopener noreferrer';details.append(source,el('pre',JSON.stringify(r.formulas,null,2)));p.append(supplementalDetails('Model assumptions and formulas',details));
-  p.append(el('p','Lifecycle strategy: preserve required rollback snapshots, compact small files within partition boundaries, expire eligible snapshots before orphan removal, and choose storage tiers by access pattern.','sub'));
+  const g=el('div',undefined,'grid outcomes');
+  for(const scale of r.scales){
+   const x=r.scenarios.find(v=>v.scale===scale&&v.layer==='iceberg_after');
+   if(x)g.append(metric(fmt(scale)+'× modeled scenario',Number(x.modeled_bytes/r.price.billing_unit_bytes).toFixed(3)+' GiB','Iceberg after compaction · USD '+Number(x.s3_equivalent_usd_month).toFixed(4)+' / month S3 equivalent'));
+  }
+  p.append(el('p','Selected Iceberg after-compaction layout · storage-only equivalent, not a deployed workload or total cost.','sub'),g);
+  const detail=el('div');
+  detail.append(el('p','S3 Standard equivalent, '+r.price.region+' · USD '+r.price.usd_per_gib_month+' per GiB-month · catalog retrieved '+utcMinute(r.price.retrieved_at),'sub'));
+  detail.append(table(['Measured layer','Observed bytes','Observed count','Count unit'],r.observed_baselines.map(x=>[x.layer.replaceAll('_',' '),fmt(x.bytes),fmt(x.files),x.count_kind])));
+  for(const scale of r.scales){detail.append(el('h3',scale+'× modeled scenario'),table(['Layer','Modeled GiB','Replicated count','Packing lower bound','USD / month'],r.scenarios.filter(x=>x.scale===scale).map(x=>[x.layer.replaceAll('_',' '),fmt(x.modeled_bytes/r.price.billing_unit_bytes),fmt(x.replicated_layout_count),x.packing_lower_bound===undefined?'—':fmt(x.packing_lower_bound),Number(x.s3_equivalent_usd_month).toFixed(4)])));}
+  const details=el('div');for(const x of r.assumptions)details.append(el('p',x,'sub'));const source=el('a','AWS public price catalog');source.href=r.price.source_url;source.target='_blank';source.rel='noopener noreferrer';details.append(source,el('pre',JSON.stringify(r.formulas,null,2)));detail.append(supplementalDetails('Model assumptions and formulas',details));
+  detail.append(el('p','Lifecycle strategy: preserve required rollback snapshots, compact small files within partition boundaries, expire eligible snapshots before orphan removal, and choose storage tiers by access pattern.','sub'));
+  const expanded=supplementalDetails('Observed baselines, all modeled scenarios and assumptions',detail);expanded.classList.add('measurement-details');p.append(expanded);
+
  }
  const limitations={orchestration:'Local Airflow with a sequential executor; historical reruns may reuse valid committed generations. Faults are isolated fixtures.',warehouse:'Cold means mark-cache eviction, not cold OS cache. Batch refresh and storage are measured separately; query times are exploratory.',spark:'Historical trades joined to a synthetic hour dimension. Successful tasks of attributed stages only; reused prior stages excluded.',capacity:'Independent, non-additive scenarios; excludes compute, requests, transfer, retrieval, taxes and discounts.'};
  p.append(scopeLimits(limitations[kind]),supplementalReportLink(kind),el('span',' · '),supplementalReportLink(kind,'Run receipt'));
@@ -651,7 +681,7 @@ function render(focus=false){
  const heading=el('h1',page);heading.tabIndex=-1;content.replaceChildren(heading);if(focus){window.scrollTo(0,0);heading.focus({preventScroll:true});}
  if(loadError||!snapshot||!distribution){const p=panel('Evidence unavailable','Snapshot or distribution configuration could not be loaded. No execution status can be verified.');const retry=el('button','Retry','primary');retry.addEventListener('click',load);p.append(retry);content.append(p);return;}
  document.querySelector('.sidefoot').textContent='V'+snapshot.release_index.target_version+' / ENGINEERING LAB';
- if(page==='Overview')overview();else if(page==='Architecture'){architecture();detailed(observabilityEvidence,'Architecture');}else if(page==='Evidence & Docs'){if(route[1])evidenceDetail(route[1]);else{const p=panel('Evidence registry','Search all verified capability groups. Open a capability for its validated report, scope and provenance.');p.append(evidenceRegistry());content.append(p,supplementalRegistry());developer();}}else{const r=routes[page];content.append(panel(...r.intro));if(page==='Data Pipelines')content.append(supplementalCard('orchestration'));if(page==='Performance'){content.append(supplementalCard('warehouse'),supplementalCard('spark'),supplementalCard('capacity'));performanceSummary();}if(page==='Reliability'){failureStories();recoverySummary();}if(page==='Platform Engineering'){const p=panel('Supporting experiments','Appendix: infrastructure and platform tooling. The core cases are in Data Pipelines, Data Platform and Reliability.');const link=el('a','Inspect joint control-plane evidence');link.href='#evidence-docs/control_acceptance';p.append(link);content.append(p);}for(const [fn,key] of r.groups)detailed(fn,key);sectionNavigation(page,route[1]);}
+ if(page==='Overview')overview();else if(page==='Architecture'){architecture();detailed(observabilityEvidence,'Architecture');}else if(page==='Evidence & Docs'){if(route[1])evidenceDetail(route[1]);else{const p=panel('Evidence registry','Search all verified capability groups. Open a capability for its validated report, scope and provenance.');p.append(evidenceRegistry());content.append(p,supplementalRegistry());developer();}}else{const r=routes[page];content.append(panel(...r.intro));if(page==='Data Pipelines')content.append(supplementalCard('orchestration'));if(page==='Data Platform')dataPlatformSummary();if(page==='Performance'){content.append(supplementalCard('warehouse'),supplementalCard('spark'),supplementalCard('capacity'));performanceSummary();}if(page==='Reliability'){failureStories();recoverySummary();}if(page==='Platform Engineering'){const p=panel('Supporting experiments','Appendix: infrastructure and platform tooling. The core cases are in Data Pipelines, Data Platform and Reliability.');const link=el('a','Inspect joint control-plane evidence');link.href='#evidence-docs/control_acceptance';p.append(link);content.append(p);}for(const [fn,key] of r.groups)detailed(fn,key);sectionNavigation(page,route[1]);}
 }
 window.addEventListener('hashchange',()=>render(true));
 function readJSON(path){return fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json();});}

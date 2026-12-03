@@ -116,6 +116,10 @@ def check():
                         assert page.locator("details.experiment[open]").count()==0
                         if name=="Overview":
                             expect(page.get_by_text("Engineering stack",exact=True)).to_be_visible()
+                            warehouse=next(e for e in SUPPLEMENTAL if e["kind"]=="warehouse")
+                            if warehouse["status"]=="passed":
+                                report=json.loads((ROOT/"frontend/data/supplemental/warehouse/report.json").read_text())
+                                expect(page.locator(".overview-kpis .kpi").filter(has_text="Historical rows benchmarked").locator("strong")).to_have_text(f'{report["scales"][-1]["fact_rows"]:,}')
                             expect(page.locator("#evidence-search")).to_have_count(0)
                             expect(page.get_by_role("heading",name="Start here",exact=True)).to_be_visible()
                             expect(page.locator(".case-card")).to_have_count(3)
@@ -130,7 +134,12 @@ def check():
                             check_diagram_accessibility(page)
                             for plane in ("Data plane","Control plane","Evidence plane"):
                                 expect(page.get_by_role("heading",name=plane,exact=True)).to_be_visible()
+                        if name=="Data Platform":
+                            summary=page.get_by_role("heading",name="Verified storage and modeling outcomes",exact=True)
+                            expect(summary).to_be_visible()
+                            expect(page.get_by_text("Iceberg active files",exact=True).first).to_be_visible()
                         if name=="Performance":
+                            bars=6
                             for kind in ("warehouse","spark","capacity"):
                                 entry=next(e for e in SUPPLEMENTAL if e["kind"]==kind)
                                 card=page.locator("#supplemental-"+kind)
@@ -140,8 +149,29 @@ def check():
                                     expect(card.locator("img")).to_have_count(0)
                                 else:
                                     expect(card.get_by_role("link",name="Execution report")).to_be_visible()
+                                    detail=card.locator("details.measurement-details")
+                                    expect(detail).to_have_count(1)
+                                    assert detail.get_attribute("open") is None
+                                    report=json.loads((ROOT/"frontend/data/supplemental"/kind/"report.json").read_text())
+                                    if kind=="warehouse":
+                                        bars+=6
+                                        expect(card.get_by_role("heading",name="Warm mark-cache latency",exact=True)).to_be_visible()
+                                        expect(card.get_by_role("heading",name="Warm mark-cache bytes read",exact=True)).to_be_visible()
+                                        value=report["scales"][-1]["strategies"]["fact_scan"]["warm_mark"]["median"]["query_duration_ms"]
+                                        expect(card.get_by_text(f"{value:,} ms",exact=True)).to_be_visible()
+                                    elif kind=="spark":
+                                        bars+=3
+                                        expect(card.get_by_role("heading",name="Shuffle read comparison",exact=True)).to_be_visible()
+                                        value=report["strategies"]["broadcast"]["execution"]["totals"]["shuffle_read_bytes"]
+                                        expect(card.get_by_text(f"{value:,} B",exact=True)).to_be_visible()
+                                    else:
+                                        expect(card.get_by_text("1,000× modeled scenario",exact=True)).to_be_visible()
+                                    detail.locator(":scope > summary").click()
+                                    expect(detail.locator("table").first).to_be_visible()
+                                    fits(page,name,width)
+                                    detail.locator(":scope > summary").click()
                             expect(page.get_by_role("heading",name="Equivalent ClickHouse aggregation",exact=True)).to_be_visible()
-                            expect(page.locator(".comparison-bar")).to_have_count(6)
+                            expect(page.locator(".comparison-bar")).to_have_count(bars)
                         if name=="Reliability":
                             expect(page.get_by_role("heading",name="Worker recovery sequence",exact=True)).to_be_visible()
                             expect(page.locator(".story-timeline")).to_have_count(4)
