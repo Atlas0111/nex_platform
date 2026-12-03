@@ -1,0 +1,541 @@
+{
+  "airflow_version": "2.11.0",
+  "backfill": {
+    "first": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "8e2090c0700c4703e283a3fcdb5097fb3a27c6cecf069ff13b1827dcdc58669b",
+          "day": "2025-01-02",
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "parquet_sha256": "9b70979285725d48495c604cfcbfb0453fc2d9a3234757d03c1830e5c52d8b1e",
+          "rows": 1299165,
+          "source_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+        },
+        "sha256": "39389c115a23a5b2c97e39b49e73a6075975c75dea846cefefe48a37104dbb8a"
+      },
+      "2025-01-03": {
+        "record": {
+          "canonical_sha256": "e5d3dbc3c8408bde6073b0cdf0ea0bab923b19aed52c26938e2311961ad23190",
+          "day": "2025-01-03",
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "parquet_sha256": "393c057dea6f56573bb431b983b6d8ab708a2ca89c1fbc6492f69f6386f79f0e",
+          "rows": 1010210,
+          "source_sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218"
+        },
+        "sha256": "2d6b113887824abe587dc24c43077514d499ebb8e9bcdbff78460f11b22211d6"
+      }
+    },
+    "initial_runs": {
+      "backfill__2025-01-02T00:00:00+00:00": {
+        "logical_date": "2025-01-02T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:18:45.961872+00:00",
+            "started_at": "2026-12-03T03:17:57.023631+00:00",
+            "state": "success",
+            "try_number": 1
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:19:20.315829+00:00",
+            "started_at": "2026-12-03T03:19:20.206742+00:00",
+            "state": "success",
+            "try_number": 1
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:19:17.581079+00:00",
+            "started_at": "2026-12-03T03:18:48.667907+00:00",
+            "state": "success",
+            "try_number": 1
+          }
+        }
+      },
+      "backfill__2025-01-03T00:00:00+00:00": {
+        "logical_date": "2025-01-03T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:20:01.324899+00:00",
+            "started_at": "2026-12-03T03:19:23.986733+00:00",
+            "state": "success",
+            "try_number": 1
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:20:29.082934+00:00",
+            "started_at": "2026-12-03T03:20:28.971920+00:00",
+            "state": "success",
+            "try_number": 1
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:20:26.323187+00:00",
+            "started_at": "2026-12-03T03:20:03.943364+00:00",
+            "state": "success",
+            "try_number": 1
+          }
+        }
+      }
+    },
+    "interval": [
+      "2025-01-02",
+      "2025-01-03"
+    ],
+    "rerun": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "8e2090c0700c4703e283a3fcdb5097fb3a27c6cecf069ff13b1827dcdc58669b",
+          "day": "2025-01-02",
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "parquet_sha256": "9b70979285725d48495c604cfcbfb0453fc2d9a3234757d03c1830e5c52d8b1e",
+          "rows": 1299165,
+          "source_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+        },
+        "sha256": "39389c115a23a5b2c97e39b49e73a6075975c75dea846cefefe48a37104dbb8a"
+      },
+      "2025-01-03": {
+        "record": {
+          "canonical_sha256": "e5d3dbc3c8408bde6073b0cdf0ea0bab923b19aed52c26938e2311961ad23190",
+          "day": "2025-01-03",
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "parquet_sha256": "393c057dea6f56573bb431b983b6d8ab708a2ca89c1fbc6492f69f6386f79f0e",
+          "rows": 1010210,
+          "source_sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218"
+        },
+        "sha256": "2d6b113887824abe587dc24c43077514d499ebb8e9bcdbff78460f11b22211d6"
+      }
+    },
+    "rerun_runs": {
+      "backfill__2025-01-02T00:00:00+00:00": {
+        "logical_date": "2025-01-02T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:20:34.117072+00:00",
+            "started_at": "2026-12-03T03:20:33.417327+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:08.055512+00:00",
+            "started_at": "2026-12-03T03:21:07.944596+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:05.324676+00:00",
+            "started_at": "2026-12-03T03:20:36.764957+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      },
+      "backfill__2025-01-03T00:00:00+00:00": {
+        "logical_date": "2025-01-03T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:21:12.303147+00:00",
+            "started_at": "2026-12-03T03:21:11.754214+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:40.067108+00:00",
+            "started_at": "2026-12-03T03:21:39.954443+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:37.274473+00:00",
+            "started_at": "2026-12-03T03:21:14.989824+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      }
+    }
+  },
+  "capability_id": "orchestration",
+  "clear": {
+    "after": {
+      "backfill__2025-01-02T00:00:00+00:00": {
+        "logical_date": "2025-01-02T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:20:34.117072+00:00",
+            "started_at": "2026-12-03T03:20:33.417327+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:23:13.930660+00:00",
+            "started_at": "2026-12-03T03:23:13.818656+00:00",
+            "state": "success",
+            "try_number": 3
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:23:11.122190+00:00",
+            "started_at": "2026-12-03T03:22:41.498932+00:00",
+            "state": "success",
+            "try_number": 3
+          }
+        }
+      },
+      "backfill__2025-01-03T00:00:00+00:00": {
+        "logical_date": "2025-01-03T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:21:12.303147+00:00",
+            "started_at": "2026-12-03T03:21:11.754214+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:40.067108+00:00",
+            "started_at": "2026-12-03T03:21:39.954443+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:37.274473+00:00",
+            "started_at": "2026-12-03T03:21:14.989824+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      }
+    },
+    "after_publications": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "8e2090c0700c4703e283a3fcdb5097fb3a27c6cecf069ff13b1827dcdc58669b",
+          "day": "2025-01-02",
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "parquet_sha256": "9b70979285725d48495c604cfcbfb0453fc2d9a3234757d03c1830e5c52d8b1e",
+          "rows": 1299165,
+          "source_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+        },
+        "sha256": "39389c115a23a5b2c97e39b49e73a6075975c75dea846cefefe48a37104dbb8a"
+      },
+      "2025-01-03": {
+        "record": {
+          "canonical_sha256": "e5d3dbc3c8408bde6073b0cdf0ea0bab923b19aed52c26938e2311961ad23190",
+          "day": "2025-01-03",
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "parquet_sha256": "393c057dea6f56573bb431b983b6d8ab708a2ca89c1fbc6492f69f6386f79f0e",
+          "rows": 1010210,
+          "source_sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218"
+        },
+        "sha256": "2d6b113887824abe587dc24c43077514d499ebb8e9bcdbff78460f11b22211d6"
+      }
+    },
+    "before": {
+      "backfill__2025-01-02T00:00:00+00:00": {
+        "logical_date": "2025-01-02T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:20:34.117072+00:00",
+            "started_at": "2026-12-03T03:20:33.417327+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:08.055512+00:00",
+            "started_at": "2026-12-03T03:21:07.944596+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:05.324676+00:00",
+            "started_at": "2026-12-03T03:20:36.764957+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      },
+      "backfill__2025-01-03T00:00:00+00:00": {
+        "logical_date": "2025-01-03T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:21:12.303147+00:00",
+            "started_at": "2026-12-03T03:21:11.754214+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:40.067108+00:00",
+            "started_at": "2026-12-03T03:21:39.954443+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:37.274473+00:00",
+            "started_at": "2026-12-03T03:21:14.989824+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      }
+    },
+    "before_publications": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "8e2090c0700c4703e283a3fcdb5097fb3a27c6cecf069ff13b1827dcdc58669b",
+          "day": "2025-01-02",
+          "generation": "f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64",
+          "parquet_sha256": "9b70979285725d48495c604cfcbfb0453fc2d9a3234757d03c1830e5c52d8b1e",
+          "rows": 1299165,
+          "source_sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c"
+        },
+        "sha256": "39389c115a23a5b2c97e39b49e73a6075975c75dea846cefefe48a37104dbb8a"
+      },
+      "2025-01-03": {
+        "record": {
+          "canonical_sha256": "e5d3dbc3c8408bde6073b0cdf0ea0bab923b19aed52c26938e2311961ad23190",
+          "day": "2025-01-03",
+          "generation": "9c9eed8bd18eb21db1ebac5057403161b7ac30233f54a3d14f61a3ba67d17fd0",
+          "parquet_sha256": "393c057dea6f56573bb431b983b6d8ab708a2ca89c1fbc6492f69f6386f79f0e",
+          "rows": 1010210,
+          "source_sha256": "1bc9e39f222a6ca80a8586944a85a669fce50ad4c2939210bd73a8a56f248218"
+        },
+        "sha256": "2d6b113887824abe587dc24c43077514d499ebb8e9bcdbff78460f11b22211d6"
+      }
+    },
+    "cleared": {
+      "backfill__2025-01-02T00:00:00+00:00": {
+        "logical_date": "2025-01-02T00:00:00+00:00",
+        "state": "queued",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:20:34.117072+00:00",
+            "started_at": "2026-12-03T03:20:33.417327+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:08.055512+00:00",
+            "started_at": "2026-12-03T03:21:07.944596+00:00",
+            "state": null,
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:05.324676+00:00",
+            "started_at": "2026-12-03T03:20:36.764957+00:00",
+            "state": null,
+            "try_number": 2
+          }
+        }
+      },
+      "backfill__2025-01-03T00:00:00+00:00": {
+        "logical_date": "2025-01-03T00:00:00+00:00",
+        "state": "success",
+        "tasks": {
+          "prepare": {
+            "ended_at": "2026-12-03T03:21:12.303147+00:00",
+            "started_at": "2026-12-03T03:21:11.754214+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "publish_partition": {
+            "ended_at": "2026-12-03T03:21:40.067108+00:00",
+            "started_at": "2026-12-03T03:21:39.954443+00:00",
+            "state": "success",
+            "try_number": 2
+          },
+          "quality_gate": {
+            "ended_at": "2026-12-03T03:21:37.274473+00:00",
+            "started_at": "2026-12-03T03:21:14.989824+00:00",
+            "state": "success",
+            "try_number": 2
+          }
+        }
+      }
+    },
+    "target_run_id": "backfill__2025-01-02T00:00:00+00:00",
+    "unaffected_run_id": "backfill__2025-01-03T00:00:00+00:00"
+  },
+  "completed_at": "2026-12-03T03:23:21.932355+00:00",
+  "executor": "SequentialExecutor",
+  "kind": "orchestration",
+  "quality_gate": {
+    "after": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "c0a95c425d81d5b5392bc722d465c35b7a93134dbd1541718aa57a164bc36300",
+          "day": "2025-01-02",
+          "generation": "1cc5d6289fb90964bb8997c57fc07d742671d431b96e602e3a94e56f0e3abeb5",
+          "parquet_sha256": "ca5c0c270aabc4449cfd35db147fccc9a0ae5d59a2ff819a1a926b91a5daa44e",
+          "rows": 1,
+          "source_sha256": "cb8bf7c2a0cc82db92aab73aefa95c2f84cfcb45cbcf9d6d63cd0cb351f9aaa7"
+        },
+        "sha256": "ae03ad4e94e37fd62313c23acd15639505f83e67e2786f1625827be2eed5ad6a"
+      }
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "ended_at": "2026-12-03T03:22:36.461223+00:00",
+        "outcome": "rejected",
+        "started_at": "2026-12-03T03:22:36.461077+00:00"
+      }
+    ],
+    "baseline_run_id": "practice_baseline_f27af9241d",
+    "before": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "c0a95c425d81d5b5392bc722d465c35b7a93134dbd1541718aa57a164bc36300",
+          "day": "2025-01-02",
+          "generation": "1cc5d6289fb90964bb8997c57fc07d742671d431b96e602e3a94e56f0e3abeb5",
+          "parquet_sha256": "ca5c0c270aabc4449cfd35db147fccc9a0ae5d59a2ff819a1a926b91a5daa44e",
+          "rows": 1,
+          "source_sha256": "cb8bf7c2a0cc82db92aab73aefa95c2f84cfcb45cbcf9d6d63cd0cb351f9aaa7"
+        },
+        "sha256": "ae03ad4e94e37fd62313c23acd15639505f83e67e2786f1625827be2eed5ad6a"
+      }
+    },
+    "failed_run_id": "practice_quality_failure_0dd30aeeee",
+    "task_instances": {
+      "prepare": {
+        "ended_at": "2026-12-03T03:22:34.642677+00:00",
+        "started_at": "2026-12-03T03:22:34.494642+00:00",
+        "state": "success",
+        "try_number": 1
+      },
+      "publish_partition": {
+        "ended_at": "2026-12-03T03:22:36.521044+00:00",
+        "started_at": "2026-12-03T03:22:36.521044+00:00",
+        "state": "upstream_failed",
+        "try_number": 0
+      },
+      "quality_gate": {
+        "ended_at": "2026-12-03T03:22:36.466569+00:00",
+        "started_at": "2026-12-03T03:22:36.353466+00:00",
+        "state": "failed",
+        "try_number": 1
+      }
+    }
+  },
+  "retry": {
+    "after": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "c0a95c425d81d5b5392bc722d465c35b7a93134dbd1541718aa57a164bc36300",
+          "day": "2025-01-02",
+          "generation": "1cc5d6289fb90964bb8997c57fc07d742671d431b96e602e3a94e56f0e3abeb5",
+          "parquet_sha256": "ca5c0c270aabc4449cfd35db147fccc9a0ae5d59a2ff819a1a926b91a5daa44e",
+          "rows": 1,
+          "source_sha256": "cb8bf7c2a0cc82db92aab73aefa95c2f84cfcb45cbcf9d6d63cd0cb351f9aaa7"
+        },
+        "sha256": "ae03ad4e94e37fd62313c23acd15639505f83e67e2786f1625827be2eed5ad6a"
+      }
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "ended_at": "2026-12-03T03:22:04.572106+00:00",
+        "outcome": "retry",
+        "started_at": "2026-12-03T03:22:04.572078+00:00"
+      },
+      {
+        "attempt": 2,
+        "ended_at": "2026-12-03T03:22:10.763156+00:00",
+        "outcome": "retry",
+        "started_at": "2026-12-03T03:22:10.763137+00:00"
+      },
+      {
+        "attempt": 3,
+        "ended_at": "2026-12-03T03:22:27.757555+00:00",
+        "outcome": "validated",
+        "started_at": "2026-12-03T03:22:27.722015+00:00"
+      }
+    ],
+    "before": {
+      "2025-01-02": {
+        "record": {
+          "canonical_sha256": "c0a95c425d81d5b5392bc722d465c35b7a93134dbd1541718aa57a164bc36300",
+          "day": "2025-01-02",
+          "generation": "1cc5d6289fb90964bb8997c57fc07d742671d431b96e602e3a94e56f0e3abeb5",
+          "parquet_sha256": "ca5c0c270aabc4449cfd35db147fccc9a0ae5d59a2ff819a1a926b91a5daa44e",
+          "rows": 1,
+          "source_sha256": "cb8bf7c2a0cc82db92aab73aefa95c2f84cfcb45cbcf9d6d63cd0cb351f9aaa7"
+        },
+        "sha256": "ae03ad4e94e37fd62313c23acd15639505f83e67e2786f1625827be2eed5ad6a"
+      }
+    },
+    "dag_run_id": "practice_retry_bc8d8493b2",
+    "exponential_backoff": true,
+    "observed_gaps_seconds": [
+      6.191031,
+      16.958859
+    ],
+    "retry_delay_seconds": 4,
+    "task_instances": {
+      "prepare": {
+        "ended_at": "2026-12-03T03:22:02.609463+00:00",
+        "started_at": "2026-12-03T03:22:02.459027+00:00",
+        "state": "success",
+        "try_number": 1
+      },
+      "publish_partition": {
+        "ended_at": "2026-12-03T03:22:29.598050+00:00",
+        "started_at": "2026-12-03T03:22:29.462904+00:00",
+        "state": "success",
+        "try_number": 1
+      },
+      "quality_gate": {
+        "ended_at": "2026-12-03T03:22:27.768903+00:00",
+        "started_at": "2026-12-03T03:22:27.616274+00:00",
+        "state": "success",
+        "try_number": 3
+      }
+    }
+  },
+  "run_id": "2950b1f5134d4b93bda114c60ecaa0d8",
+  "schema_version": 1,
+  "scope": "Two historical daily partitions; controlled synthetic retry and candidate corruption; one local scheduler and metadata database. Backfill reuses verified committed data; content hashes are checked again.",
+  "screenshots": [
+    {
+      "bytes": 82726,
+      "captured_at": "2026-12-03T03:23:19.597202+00:00",
+      "dag_id": "nexus_practice_faults",
+      "dag_run_id": "practice_retry_bc8d8493b2",
+      "file": "graph.png",
+      "name": "graph",
+      "sha256": "2ad00d82a6724c51f729c6782e2d8ea64ba3f6f966a94685e049b7671937fa01",
+      "tab": "graph"
+    },
+    {
+      "bytes": 77595,
+      "captured_at": "2026-12-03T03:23:20.702560+00:00",
+      "dag_id": "nexus_practice_faults",
+      "dag_run_id": "practice_retry_bc8d8493b2",
+      "file": "gantt.png",
+      "name": "gantt",
+      "sha256": "7ea81408eb90693e646ebf4db81f23b1b9e141b95f4a3b6c6e9cd278cb57d02e",
+      "tab": "gantt"
+    },
+    {
+      "bytes": 123928,
+      "captured_at": "2026-12-03T03:23:21.854684+00:00",
+      "dag_id": "nexus_practice_faults",
+      "dag_run_id": "practice_retry_bc8d8493b2",
+      "file": "task-log.png",
+      "name": "task-log",
+      "sha256": "82081723d5ec20a4fda266f3ddecb284dede22af755664286928994cfa61b619",
+      "tab": "logs"
+    }
+  ],
+  "source_commit": "26817abb689b9e062a0e6e9a68252638c5356441",
+  "status": "passed",
+  "validation": {
+    "backfill": true,
+    "partition_clear": true,
+    "quality_gate": true,
+    "retry": true,
+    "screenshots": true
+  },
+  "workflow_run_id": 47026406844
+}

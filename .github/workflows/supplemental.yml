@@ -1,0 +1,181 @@
+name: Supplemental engineering evidence
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/supplemental.yml'
+      - 'orchestration/dags/orchestration_practice.py'
+      - 'src/nexus/orchestration_practice.py'
+      - 'src/nexus/warehouse_execution.py'
+      - 'src/nexus/spark_execution.py'
+      - 'src/nexus/capacity_model.py'
+      - 'src/nexus/supplemental.py'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'Run selected experiment'
+        type: choice
+        options: [all, orchestration, warehouse, spark, capacity]
+        default: all
+permissions:
+  contents: read
+concurrency:
+  group: supplemental-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONPATH: ${{ github.workspace }}/src
+  NEXUS_EXPERIMENT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+jobs:
+  plan:
+    if: github.repository == 'Atlas0111/NEXUS-Data-Engineering-Platform' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false))
+    runs-on: ubuntu-24.04
+    outputs:
+      orchestration: ${{ steps.select.outputs.orchestration }}
+      warehouse: ${{ steps.select.outputs.warehouse }}
+      spark: ${{ steps.select.outputs.spark }}
+      capacity: ${{ steps.select.outputs.capacity }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NEXUS_EXPERIMENT_SHA }}
+          fetch-depth: 0
+      - id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          CHOICE: ${{ inputs.kind }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == workflow_dispatch ]]; then
+            for k in orchestration warehouse spark capacity; do
+              [[ "$CHOICE" == all || "$CHOICE" == "$k" ]] && value=true || value=false
+              echo "$k=$value" >> "$GITHUB_OUTPUT"
+            done
+          elif [[ "$ACTION" == synchronize ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changes=$(git diff --name-only "$BEFORE" HEAD)
+            for k in orchestration warehouse spark capacity; do
+              pattern="src/nexus/${k}_execution.py"
+              [[ "$k" == orchestration ]] && pattern='orchestration/dags/orchestration_practice.py|src/nexus/orchestration_practice.py'
+              [[ "$k" == capacity ]] && pattern='src/nexus/capacity_model.py'
+              if grep -Eq "$pattern|^\.github/workflows/supplemental.yml$" <<< "$changes"; then value=true; else value=false; fi
+              echo "$k=$value" >> "$GITHUB_OUTPUT"
+            done
+          else
+            for k in orchestration warehouse spark capacity; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
+          fi
+  orchestration:
+    needs: plan
+    if: needs.plan.outputs.orchestration == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AIRFLOW_HOME: ${{ github.workspace }}/data/airflow-practice
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/orchestration/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'True'
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'False'
+      AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: '5'
+      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: '5'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NEXUS_EXPERIMENT_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install "apache-airflow==2.11.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.11.txt"
+          pip install -r requirements-etl.txt playwright==1.51.0 pillow==11.3.0
+          pip check
+          python -m playwright install --with-deps chromium
+      - run: python -m nexus.orchestration_practice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-orchestration
+          path: data/supplemental/orchestration/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: orchestration-ui-diagnostic
+          path: data/supplemental/orchestration-ui-diagnostic/
+          if-no-files-found: ignore
+          retention-days: 3
+  warehouse:
+    needs: plan
+    if: needs.plan.outputs.warehouse == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXUS_CH_USER: nexus
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NEXUS_EXPERIMENT_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-warehouse.txt
+      - run: |
+          PASS=$(python -c 'import secrets; print(secrets.token_hex(24))')
+          echo "::add-mask::$PASS"
+          echo "NEXUS_CH_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          docker run --rm -d --name nexus-clickhouse -p 127.0.0.1:8123:8123 -e CLICKHOUSE_USER=nexus -e CLICKHOUSE_PASSWORD="$PASS" -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 clickhouse/clickhouse-server:25.8
+      - run: python -m nexus.warehouse_execution
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-warehouse
+          path: data/supplemental/warehouse/
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: docker rm -f nexus-clickhouse || true
+  spark:
+    needs: plan
+    if: needs.plan.outputs.spark == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NEXUS_EXPERIMENT_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-spark.txt
+      - run: python -m nexus.spark_execution
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-spark
+          path: data/supplemental/spark/
+          if-no-files-found: error
+          retention-days: 7
+  capacity:
+    needs: plan
+    if: needs.plan.outputs.capacity == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.NEXUS_EXPERIMENT_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m nexus.capacity_model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-capacity
+          path: data/supplemental/capacity/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,736 @@
+{
+  "capability_id": "spark",
+  "completed_at": "2026-12-02T16:57:04.953338+00:00",
+  "kind": "spark",
+  "oracle": [
+    [
+      0,
+      355275,
+      "6073.328350000000000000"
+    ],
+    [
+      1,
+      302567,
+      "5391.688150000000000000"
+    ],
+    [
+      2,
+      353473,
+      "6065.654660000000000000"
+    ],
+    [
+      3,
+      287850,
+      "4439.818320000000000000"
+    ]
+  ],
+  "run_id": "4ac921b022d649678147f66c094d2c3e",
+  "schema_version": 1,
+  "scope": "Historical trades with a synthetic 24-row hour dimension. Local Spark; metrics count successful task attempts of completed attributed stages; reused prior stages excluded. No forced spill or skew. Actual adaptive changes and zero spill are reported without assuming an effect.",
+  "source": {
+    "rows": 1299165,
+    "sha256": "f7f032f4eef277809ac0d688eb27b48767123211cd938185c171906c4208118c",
+    "source_date": "2025-01-02",
+    "symbol": "BTCUSDT"
+  },
+  "source_commit": "bd2f32ef16ca509f586eef7ffe24037f15e564fb",
+  "spark_version": "3.5.5",
+  "status": "passed",
+  "strategies": {
+    "adaptive": {
+      "aqe_enabled": true,
+      "duration_ms": 1402.0404949999943,
+      "execution": {
+        "adaptive_updates_observed": true,
+        "execution_id": 2,
+        "final_event_plan": "== Physical Plan ==\nAdaptiveSparkPlan (33)\n+- == Final Plan ==\n   * HashAggregate (21)\n   +- AQEShuffleRead (20)\n      +- ShuffleQueryStage (19), Statistics(sizeInBytes=448.0 B, rowCount=8)\n         +- Exchange (18)\n            +- * HashAggregate (17)\n               +- * Project (16)\n                  +- * BroadcastHashJoin Inner BuildRight (15)\n                     :- AQEShuffleRead (7)\n                     :  +- ShuffleQueryStage (6), Statistics(sizeInBytes=49.6 MiB, rowCount=1.30E+6)\n                     :     +- Exchange (5)\n                     :        +- * Project (4)\n                     :           +- * Filter (3)\n                     :              +- * ColumnarToRow (2)\n                     :                 +- Scan parquet  (1)\n                     +- BroadcastQueryStage (14), Statistics(sizeInBytes=1024.2 KiB, rowCount=24)\n                        +- BroadcastExchange (13)\n                           +- AQEShuffleRead (12)\n                              +- ShuffleQueryStage (11), Statistics(sizeInBytes=576.0 B, rowCount=24)\n                                 +- Exchange (10)\n                                    +- * Project (9)\n                                       +- * Range (8)\n+- == Initial Plan ==\n   HashAggregate (32)\n   +- Exchange (31)\n      +- HashAggregate (30)\n         +- Project (29)\n            +- SortMergeJoin Inner (28)\n               :- Sort (25)\n               :  +- Exchange (24)\n               :     +- Project (23)\n               :        +- Filter (22)\n               :           +- Scan parquet  (1)\n               +- Sort (27)\n                  +- Exchange (26)\n                     +- Project (9)\n                        +- Range (8)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) ColumnarToRow [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\n\n(3) Filter [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(4) Project [codegen id : 1]\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(5) Exchange\nInput [2]: [quantity#5, event_hour#32]\nArguments: hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=267]\n\n(6) ShuffleQueryStage\nOutput [2]: [quantity#5, event_hour#32]\nArguments: 0\n\n(7) AQEShuffleRead\nInput [2]: [quantity#5, event_hour#32]\nArguments: local\n\n(8) Range [codegen id : 2]\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(9) Project [codegen id : 2]\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(10) Exchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=280]\n\n(11) ShuffleQueryStage\nOutput [2]: [event_hour#38, segment#39L]\nArguments: 1\n\n(12) AQEShuffleRead\nInput [2]: [event_hour#38, segment#39L]\nArguments: local\n\n(13) BroadcastExchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=323]\n\n(14) BroadcastQueryStage\nOutput [2]: [event_hour#38, segment#39L]\nArguments: 2\n\n(15) BroadcastHashJoin [codegen id : 3]\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(16) Project [codegen id : 3]\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(17) HashAggregate [codegen id : 3]\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#97L, sum#98, isEmpty#99]\nResults [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\n\n(18) Exchange\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nArguments: hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=387]\n\n(19) ShuffleQueryStage\nOutput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nArguments: 3\n\n(20) AQEShuffleRead\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nArguments: coalesced\n\n(21) HashAggregate [codegen id : 4]\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#90L, sum(quantity#5)#92]\nResults [3]: [segment#39L, count(1)#90L AS rows#91L, sum(quantity#5)#92 AS quantity#93]\n\n(22) Filter\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(23) Project\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(24) Exchange\nInput [2]: [quantity#5, event_hour#32]\nArguments: hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=224]\n\n(25) Sort\nInput [2]: [quantity#5, event_hour#32]\nArguments: [event_hour#32 ASC NULLS FIRST], false, 0\n\n(26) Exchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=225]\n\n(27) Sort\nInput [2]: [event_hour#38, segment#39L]\nArguments: [event_hour#38 ASC NULLS FIRST], false, 0\n\n(28) SortMergeJoin\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(29) Project\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(30) HashAggregate\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#97L, sum#98, isEmpty#99]\nResults [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\n\n(31) Exchange\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nArguments: hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=232]\n\n(32) HashAggregate\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#90L, sum(quantity#5)#92]\nResults [3]: [segment#39L, count(1)#90L AS rows#91L, sum(quantity#5)#92 AS quantity#93]\n\n(33) AdaptiveSparkPlan\nOutput [3]: [segment#39L, rows#91L, quantity#93]\nArguments: isFinalPlan=true\n\n",
+        "final_exchange_count": 4,
+        "initial_event_plan": "== Physical Plan ==\nAdaptiveSparkPlan (15)\n+- HashAggregate (14)\n   +- Exchange (13)\n      +- HashAggregate (12)\n         +- Project (11)\n            +- SortMergeJoin Inner (10)\n               :- Sort (5)\n               :  +- Exchange (4)\n               :     +- Project (3)\n               :        +- Filter (2)\n               :           +- Scan parquet  (1)\n               +- Sort (9)\n                  +- Exchange (8)\n                     +- Project (7)\n                        +- Range (6)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) Filter\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(3) Project\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(4) Exchange\nInput [2]: [quantity#5, event_hour#32]\nArguments: hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=224]\n\n(5) Sort\nInput [2]: [quantity#5, event_hour#32]\nArguments: [event_hour#32 ASC NULLS FIRST], false, 0\n\n(6) Range\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(7) Project\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(8) Exchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=225]\n\n(9) Sort\nInput [2]: [event_hour#38, segment#39L]\nArguments: [event_hour#38 ASC NULLS FIRST], false, 0\n\n(10) SortMergeJoin\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(11) Project\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(12) HashAggregate\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#97L, sum#98, isEmpty#99]\nResults [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\n\n(13) Exchange\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nArguments: hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=232]\n\n(14) HashAggregate\nInput [4]: [segment#39L, count#100L, sum#101, isEmpty#102]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#90L, sum(quantity#5)#92]\nResults [3]: [segment#39L, count(1)#90L AS rows#91L, sum(quantity#5)#92 AS quantity#93]\n\n(15) AdaptiveSparkPlan\nOutput [3]: [segment#39L, rows#91L, quantity#93]\nArguments: isFinalPlan=false\n\n",
+        "initial_exchange_count": 3,
+        "job_ids": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "stages": [
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 4158150,
+                "input_records": 750000,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 5415530,
+                "shuffle_write_records": 750000
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 2980386,
+                "input_records": 549165,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 3656886,
+                "shuffle_write_records": 549165
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 8,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 537,
+                "shuffle_write_records": 12
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 603,
+                "shuffle_write_records": 12
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 9,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 1140,
+                "shuffle_read_records": 24,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 11,
+            "task_count": 1
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 5415530,
+                "shuffle_read_records": 750000,
+                "shuffle_write_bytes": 288,
+                "shuffle_write_records": 4
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 3656886,
+                "shuffle_read_records": 549165,
+                "shuffle_write_bytes": 292,
+                "shuffle_write_records": 4
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 13,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 580,
+                "shuffle_read_records": 8,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 16,
+            "task_count": 1
+          }
+        ],
+        "totals": {
+          "disk_spill_bytes": 0,
+          "input_bytes": 7138536,
+          "input_records": 1299189,
+          "memory_spill_bytes": 0,
+          "shuffle_read_bytes": 9074136,
+          "shuffle_read_records": 1299197,
+          "shuffle_write_bytes": 9074136,
+          "shuffle_write_records": 1299197
+        }
+      },
+      "final_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(4) HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#91L, quantity#93])\n   +- AQEShuffleRead coalesced\n      +- ShuffleQueryStage 3\n         +- Exchange hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=387]\n            +- *(3) HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#100L, sum#101, isEmpty#102])\n               +- *(3) Project [quantity#5, segment#39L]\n                  +- *(3) BroadcastHashJoin [event_hour#32], [event_hour#38], Inner, BuildRight, false\n                     :- AQEShuffleRead local\n                     :  +- ShuffleQueryStage 0\n                     :     +- Exchange hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=267]\n                     :        +- *(1) Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n                     :           +- *(1) Filter isnotnull(hour(event_time#9, Some(UTC)))\n                     :              +- *(1) ColumnarToRow\n                     :                 +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n                     +- BroadcastQueryStage 2\n                        +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=323]\n                           +- AQEShuffleRead local\n                              +- ShuffleQueryStage 1\n                                 +- Exchange hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=280]\n                                    +- *(2) Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                                       +- *(2) Range (0, 24, step=1, splits=2)\n+- == Initial Plan ==\n   HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#91L, quantity#93])\n   +- Exchange hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=232]\n      +- HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#100L, sum#101, isEmpty#102])\n         +- Project [quantity#5, segment#39L]\n            +- SortMergeJoin [event_hour#32], [event_hour#38], Inner\n               :- Sort [event_hour#32 ASC NULLS FIRST], false, 0\n               :  +- Exchange hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=224]\n               :     +- Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n               :        +- Filter isnotnull(hour(event_time#9, Some(UTC)))\n               :           +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n               +- Sort [event_hour#38 ASC NULLS FIRST], false, 0\n                  +- Exchange hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=225]\n                     +- Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                        +- Range (0, 24, step=1, splits=2)\n",
+      "initial_plan": "AdaptiveSparkPlan isFinalPlan=false\n+- HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#91L, quantity#93])\n   +- Exchange hashpartitioning(segment#39L, 32), ENSURE_REQUIREMENTS, [plan_id=232]\n      +- HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#100L, sum#101, isEmpty#102])\n         +- Project [quantity#5, segment#39L]\n            +- SortMergeJoin [event_hour#32], [event_hour#38], Inner\n               :- Sort [event_hour#32 ASC NULLS FIRST], false, 0\n               :  +- Exchange hashpartitioning(event_hour#32, 32), ENSURE_REQUIREMENTS, [plan_id=224]\n               :     +- Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n               :        +- Filter isnotnull(hour(event_time#9, Some(UTC)))\n               :           +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n               +- Sort [event_hour#38 ASC NULLS FIRST], false, 0\n                  +- Exchange hashpartitioning(event_hour#38, 32), ENSURE_REQUIREMENTS, [plan_id=225]\n                     +- Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                        +- Range (0, 24, step=1, splits=2)\n",
+      "job_group": "nexus-execution-adaptive",
+      "result": [
+        [
+          0,
+          355275,
+          "6073.328350000000000000"
+        ],
+        [
+          1,
+          302567,
+          "5391.688150000000000000"
+        ],
+        [
+          2,
+          353473,
+          "6065.654660000000000000"
+        ],
+        [
+          3,
+          287850,
+          "4439.818320000000000000"
+        ]
+      ],
+      "shuffle_partitions_config": 32
+    },
+    "broadcast": {
+      "aqe_enabled": false,
+      "duration_ms": 1141.5425490000075,
+      "execution": {
+        "adaptive_updates_observed": false,
+        "execution_id": 1,
+        "final_event_plan": "== Physical Plan ==\n* HashAggregate (12)\n+- Exchange (11)\n   +- * HashAggregate (10)\n      +- * Project (9)\n         +- * BroadcastHashJoin Inner BuildRight (8)\n            :- * Project (4)\n            :  +- * Filter (3)\n            :     +- * ColumnarToRow (2)\n            :        +- Scan parquet  (1)\n            +- BroadcastExchange (7)\n               +- * Project (6)\n                  +- * Range (5)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) ColumnarToRow [codegen id : 2]\nInput [2]: [quantity#5, event_time#9]\n\n(3) Filter [codegen id : 2]\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(4) Project [codegen id : 2]\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(5) Range [codegen id : 1]\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(6) Project [codegen id : 1]\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(7) BroadcastExchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=160]\n\n(8) BroadcastHashJoin [codegen id : 2]\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(9) Project [codegen id : 2]\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(10) HashAggregate [codegen id : 2]\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#76L, sum#77, isEmpty#78]\nResults [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\n\n(11) Exchange\nInput [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\nArguments: hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=166]\n\n(12) HashAggregate [codegen id : 3]\nInput [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#69L, sum(quantity#5)#71]\nResults [3]: [segment#39L, count(1)#69L AS rows#70L, sum(quantity#5)#71 AS quantity#72]\n\n",
+        "final_exchange_count": 2,
+        "initial_event_plan": "== Physical Plan ==\n* HashAggregate (12)\n+- Exchange (11)\n   +- * HashAggregate (10)\n      +- * Project (9)\n         +- * BroadcastHashJoin Inner BuildRight (8)\n            :- * Project (4)\n            :  +- * Filter (3)\n            :     +- * ColumnarToRow (2)\n            :        +- Scan parquet  (1)\n            +- BroadcastExchange (7)\n               +- * Project (6)\n                  +- * Range (5)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) ColumnarToRow [codegen id : 2]\nInput [2]: [quantity#5, event_time#9]\n\n(3) Filter [codegen id : 2]\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(4) Project [codegen id : 2]\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(5) Range [codegen id : 1]\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(6) Project [codegen id : 1]\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(7) BroadcastExchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=160]\n\n(8) BroadcastHashJoin [codegen id : 2]\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(9) Project [codegen id : 2]\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(10) HashAggregate [codegen id : 2]\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#76L, sum#77, isEmpty#78]\nResults [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\n\n(11) Exchange\nInput [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\nArguments: hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=166]\n\n(12) HashAggregate [codegen id : 3]\nInput [4]: [segment#39L, count#79L, sum#80, isEmpty#81]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#69L, sum(quantity#5)#71]\nResults [3]: [segment#39L, count(1)#69L AS rows#70L, sum(quantity#5)#71 AS quantity#72]\n\n",
+        "initial_exchange_count": 2,
+        "job_ids": [
+          2,
+          3
+        ],
+        "stages": [
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 5,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 4158150,
+                "input_records": 750000,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 288,
+                "shuffle_write_records": 4
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 2980386,
+                "input_records": 549165,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 292,
+                "shuffle_write_records": 4
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 6,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 178,
+                "shuffle_read_records": 2,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 2,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 3,
+                "shuffle_read_bytes": 178,
+                "shuffle_read_records": 2,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 5,
+                "shuffle_read_bytes": 224,
+                "shuffle_read_records": 4,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 6,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 7,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 7,
+            "task_count": 8
+          }
+        ],
+        "totals": {
+          "disk_spill_bytes": 0,
+          "input_bytes": 7138536,
+          "input_records": 1299189,
+          "memory_spill_bytes": 0,
+          "shuffle_read_bytes": 580,
+          "shuffle_read_records": 8,
+          "shuffle_write_bytes": 580,
+          "shuffle_write_records": 8
+        }
+      },
+      "final_plan": "*(3) HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#70L, quantity#72])\n+- Exchange hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=166]\n   +- *(2) HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#79L, sum#80, isEmpty#81])\n      +- *(2) Project [quantity#5, segment#39L]\n         +- *(2) BroadcastHashJoin [event_hour#32], [event_hour#38], Inner, BuildRight, false\n            :- *(2) Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n            :  +- *(2) Filter isnotnull(hour(event_time#9, Some(UTC)))\n            :     +- *(2) ColumnarToRow\n            :        +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n            +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=160]\n               +- *(1) Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                  +- *(1) Range (0, 24, step=1, splits=2)\n",
+      "initial_plan": "*(3) HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#70L, quantity#72])\n+- Exchange hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=166]\n   +- *(2) HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#79L, sum#80, isEmpty#81])\n      +- *(2) Project [quantity#5, segment#39L]\n         +- *(2) BroadcastHashJoin [event_hour#32], [event_hour#38], Inner, BuildRight, false\n            :- *(2) Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n            :  +- *(2) Filter isnotnull(hour(event_time#9, Some(UTC)))\n            :     +- *(2) ColumnarToRow\n            :        +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n            +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=160]\n               +- *(1) Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                  +- *(1) Range (0, 24, step=1, splits=2)\n",
+      "job_group": "nexus-execution-broadcast",
+      "result": [
+        [
+          0,
+          355275,
+          "6073.328350000000000000"
+        ],
+        [
+          1,
+          302567,
+          "5391.688150000000000000"
+        ],
+        [
+          2,
+          353473,
+          "6065.654660000000000000"
+        ],
+        [
+          3,
+          287850,
+          "4439.818320000000000000"
+        ]
+      ],
+      "shuffle_partitions_config": 8
+    },
+    "sort_merge": {
+      "aqe_enabled": false,
+      "duration_ms": 4418.458919999977,
+      "execution": {
+        "adaptive_updates_observed": false,
+        "execution_id": 0,
+        "final_event_plan": "== Physical Plan ==\n* HashAggregate (15)\n+- Exchange (14)\n   +- * HashAggregate (13)\n      +- * Project (12)\n         +- * SortMergeJoin Inner (11)\n            :- * Sort (6)\n            :  +- Exchange (5)\n            :     +- * Project (4)\n            :        +- * Filter (3)\n            :           +- * ColumnarToRow (2)\n            :              +- Scan parquet  (1)\n            +- * Sort (10)\n               +- Exchange (9)\n                  +- * Project (8)\n                     +- * Range (7)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) ColumnarToRow [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\n\n(3) Filter [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(4) Project [codegen id : 1]\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(5) Exchange\nInput [2]: [quantity#5, event_hour#32]\nArguments: hashpartitioning(event_hour#32, 8), ENSURE_REQUIREMENTS, [plan_id=56]\n\n(6) Sort [codegen id : 2]\nInput [2]: [quantity#5, event_hour#32]\nArguments: [event_hour#32 ASC NULLS FIRST], false, 0\n\n(7) Range [codegen id : 3]\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(8) Project [codegen id : 3]\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(9) Exchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: hashpartitioning(event_hour#38, 8), ENSURE_REQUIREMENTS, [plan_id=62]\n\n(10) Sort [codegen id : 4]\nInput [2]: [event_hour#38, segment#39L]\nArguments: [event_hour#38 ASC NULLS FIRST], false, 0\n\n(11) SortMergeJoin [codegen id : 5]\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(12) Project [codegen id : 5]\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(13) HashAggregate [codegen id : 5]\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#55L, sum#56, isEmpty#57]\nResults [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\n\n(14) Exchange\nInput [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\nArguments: hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=71]\n\n(15) HashAggregate [codegen id : 6]\nInput [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#48L, sum(quantity#5)#50]\nResults [3]: [segment#39L, count(1)#48L AS rows#49L, sum(quantity#5)#50 AS quantity#51]\n\n",
+        "final_exchange_count": 3,
+        "initial_event_plan": "== Physical Plan ==\n* HashAggregate (15)\n+- Exchange (14)\n   +- * HashAggregate (13)\n      +- * Project (12)\n         +- * SortMergeJoin Inner (11)\n            :- * Sort (6)\n            :  +- Exchange (5)\n            :     +- * Project (4)\n            :        +- * Filter (3)\n            :           +- * ColumnarToRow (2)\n            :              +- Scan parquet  (1)\n            +- * Sort (10)\n               +- Exchange (9)\n                  +- * Project (8)\n                     +- * Range (7)\n\n\n(1) Scan parquet \nOutput [2]: [quantity#5, event_time#9]\nBatched: true\nLocation: InMemoryFileIndex [file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engineering-Platform/data/spark-execution/silver/symbol=BTCUSDT/date=2025-01-02/generations/f2fdd40b5456eea9d021306e82e87687ff29f1e02f8b0e70bdf268d86bf8ae64/trades.parquet]\nReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n\n(2) ColumnarToRow [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\n\n(3) Filter [codegen id : 1]\nInput [2]: [quantity#5, event_time#9]\nCondition : isnotnull(hour(event_time#9, Some(UTC)))\n\n(4) Project [codegen id : 1]\nOutput [2]: [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\nInput [2]: [quantity#5, event_time#9]\n\n(5) Exchange\nInput [2]: [quantity#5, event_hour#32]\nArguments: hashpartitioning(event_hour#32, 8), ENSURE_REQUIREMENTS, [plan_id=56]\n\n(6) Sort [codegen id : 2]\nInput [2]: [quantity#5, event_hour#32]\nArguments: [event_hour#32 ASC NULLS FIRST], false, 0\n\n(7) Range [codegen id : 3]\nOutput [1]: [id#36L]\nArguments: Range (0, 24, step=1, splits=Some(2))\n\n(8) Project [codegen id : 3]\nOutput [2]: [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\nInput [1]: [id#36L]\n\n(9) Exchange\nInput [2]: [event_hour#38, segment#39L]\nArguments: hashpartitioning(event_hour#38, 8), ENSURE_REQUIREMENTS, [plan_id=62]\n\n(10) Sort [codegen id : 4]\nInput [2]: [event_hour#38, segment#39L]\nArguments: [event_hour#38 ASC NULLS FIRST], false, 0\n\n(11) SortMergeJoin [codegen id : 5]\nLeft keys [1]: [event_hour#32]\nRight keys [1]: [event_hour#38]\nJoin type: Inner\nJoin condition: None\n\n(12) Project [codegen id : 5]\nOutput [2]: [quantity#5, segment#39L]\nInput [4]: [quantity#5, event_hour#32, event_hour#38, segment#39L]\n\n(13) HashAggregate [codegen id : 5]\nInput [2]: [quantity#5, segment#39L]\nKeys [1]: [segment#39L]\nFunctions [2]: [partial_count(1), partial_sum(quantity#5)]\nAggregate Attributes [3]: [count#55L, sum#56, isEmpty#57]\nResults [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\n\n(14) Exchange\nInput [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\nArguments: hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=71]\n\n(15) HashAggregate [codegen id : 6]\nInput [4]: [segment#39L, count#58L, sum#59, isEmpty#60]\nKeys [1]: [segment#39L]\nFunctions [2]: [count(1), sum(quantity#5)]\nAggregate Attributes [2]: [count(1)#48L, sum(quantity#5)#50]\nResults [3]: [segment#39L, count(1)#48L AS rows#49L, sum(quantity#5)#50 AS quantity#51]\n\n",
+        "initial_exchange_count": 3,
+        "job_ids": [
+          1
+        ],
+        "stages": [
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 4158150,
+                "input_records": 750000,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 5417470,
+                "shuffle_write_records": 750000
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 2980386,
+                "input_records": 549165,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 3656929,
+                "shuffle_write_records": 549165
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 1,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 379,
+                "shuffle_write_records": 12
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 12,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 398,
+                "shuffle_write_records": 12
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 2,
+            "task_count": 2
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 2121027,
+                "shuffle_read_records": 305771,
+                "shuffle_write_bytes": 202,
+                "shuffle_write_records": 3
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 2085366,
+                "shuffle_read_records": 306172,
+                "shuffle_write_bytes": 293,
+                "shuffle_write_records": 4
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 2,
+                "shuffle_read_bytes": 524492,
+                "shuffle_read_records": 72546,
+                "shuffle_write_bytes": 176,
+                "shuffle_write_records": 2
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 3,
+                "shuffle_read_bytes": 930551,
+                "shuffle_read_records": 125082,
+                "shuffle_write_bytes": 177,
+                "shuffle_write_records": 2
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 5,
+                "shuffle_read_bytes": 1628806,
+                "shuffle_read_records": 244713,
+                "shuffle_write_bytes": 172,
+                "shuffle_write_records": 2
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 6,
+                "shuffle_read_bytes": 782383,
+                "shuffle_read_records": 106702,
+                "shuffle_write_bytes": 172,
+                "shuffle_write_records": 2
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 7,
+                "shuffle_read_bytes": 1002551,
+                "shuffle_read_records": 138203,
+                "shuffle_write_bytes": 110,
+                "shuffle_write_records": 2
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 3,
+            "task_count": 8
+          },
+          {
+            "partitions": [
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 0,
+                "shuffle_read_bytes": 352,
+                "shuffle_read_records": 4,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 2,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 3,
+                "shuffle_read_bytes": 265,
+                "shuffle_read_records": 3,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 5,
+                "shuffle_read_bytes": 685,
+                "shuffle_read_records": 10,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 6,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              },
+              {
+                "disk_spill_bytes": 0,
+                "input_bytes": 0,
+                "input_records": 0,
+                "memory_spill_bytes": 0,
+                "partition": 7,
+                "shuffle_read_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_write_records": 0
+              }
+            ],
+            "stage_attempt": 0,
+            "stage_id": 4,
+            "task_count": 8
+          }
+        ],
+        "totals": {
+          "disk_spill_bytes": 0,
+          "input_bytes": 7138536,
+          "input_records": 1299189,
+          "memory_spill_bytes": 0,
+          "shuffle_read_bytes": 9076478,
+          "shuffle_read_records": 1299206,
+          "shuffle_write_bytes": 9076478,
+          "shuffle_write_records": 1299206
+        }
+      },
+      "final_plan": "*(6) HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#49L, quantity#51])\n+- Exchange hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=71]\n   +- *(5) HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#58L, sum#59, isEmpty#60])\n      +- *(5) Project [quantity#5, segment#39L]\n         +- *(5) SortMergeJoin [event_hour#32], [event_hour#38], Inner\n            :- *(2) Sort [event_hour#32 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#32, 8), ENSURE_REQUIREMENTS, [plan_id=56]\n            :     +- *(1) Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n            :        +- *(1) Filter isnotnull(hour(event_time#9, Some(UTC)))\n            :           +- *(1) ColumnarToRow\n            :              +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n            +- *(4) Sort [event_hour#38 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#38, 8), ENSURE_REQUIREMENTS, [plan_id=62]\n                  +- *(3) Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+      "initial_plan": "*(6) HashAggregate(keys=[segment#39L], functions=[count(1), sum(quantity#5)], output=[segment#39L, rows#49L, quantity#51])\n+- Exchange hashpartitioning(segment#39L, 8), ENSURE_REQUIREMENTS, [plan_id=71]\n   +- *(5) HashAggregate(keys=[segment#39L], functions=[partial_count(1), partial_sum(quantity#5)], output=[segment#39L, count#58L, sum#59, isEmpty#60])\n      +- *(5) Project [quantity#5, segment#39L]\n         +- *(5) SortMergeJoin [event_hour#32], [event_hour#38], Inner\n            :- *(2) Sort [event_hour#32 ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(event_hour#32, 8), ENSURE_REQUIREMENTS, [plan_id=56]\n            :     +- *(1) Project [quantity#5, hour(event_time#9, Some(UTC)) AS event_hour#32]\n            :        +- *(1) Filter isnotnull(hour(event_time#9, Some(UTC)))\n            :           +- *(1) ColumnarToRow\n            :              +- FileScan parquet [quantity#5,event_time#9] Batched: true, DataFilters: [isnotnull(hour(event_time#9, Some(UTC)))], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/runner/work/NEXUS-Data-Engineering-Platform/NEXUS-Data-Engi..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<quantity:decimal(38,18),event_time:timestamp>\n            +- *(4) Sort [event_hour#38 ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(event_hour#38, 8), ENSURE_REQUIREMENTS, [plan_id=62]\n                  +- *(3) Project [cast(id#36L as int) AS event_hour#38, (id#36L % 4) AS segment#39L]\n                     +- *(3) Range (0, 24, step=1, splits=2)\n",
+      "job_group": "nexus-execution-sort_merge",
+      "result": [
+        [
+          0,
+          355275,
+          "6073.328350000000000000"
+        ],
+        [
+          1,
+          302567,
+          "5391.688150000000000000"
+        ],
+        [
+          2,
+          353473,
+          "6065.654660000000000000"
+        ],
+        [
+          3,
+          287850,
+          "4439.818320000000000000"
+        ]
+      ],
+      "shuffle_partitions_config": 8
+    }
+  },
+  "validation": {
+    "execution_mapping": true,
+    "metrics_complete": true,
+    "plans": true,
+    "result_parity": true
+  },
+  "workflow_run_id": 46929872149
+}

@@ -14,6 +14,10 @@ class CIScopeTests(unittest.TestCase):
     def test_docs_only(self):
         self.assertEqual(self.enabled("README.md","docs/guide.md"),set())
 
+    def test_distribution_manifest_refresh(self):
+        self.assertEqual(self.enabled("README.md","docs/REPRODUCE.md","release-manifest.json"),{"offline"})
+        self.assertEqual(self.enabled("release-manifest.json","src/nexus/observability.py"),{"offline","observability"})
+
     def test_evidence_only(self):
         self.assertEqual(self.enabled("frontend/data/snapshot.json","docs/guide.md"),{"browser"})
 

@@ -52,6 +52,9 @@ jobs:
         run: |
           python -m nexus.reliability
           node --check frontend/app.js
+      - name: Verify imported distribution manifest
+        if: hashFiles('release-manifest.json') != ''
+        run: python scripts/verify_distribution.py --imported
       - name: Integrated control-plane acceptance
         if: steps.scope.outputs.control_acceptance == 'true'
         timeout-minutes: 2
@@ -68,9 +71,31 @@ jobs:
         run: |
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+      - name: Verify generated static pages
+        if: steps.scope.outputs.browser == 'true'
+        run: node scripts/prerender_portal.js --check
       - name: Browser regression checks
         if: steps.scope.outputs.browser == 'true'
         run: python scripts/check_portal.py
+      - name: Compare scope repetition against Phase 1
+        if: steps.scope.outputs.browser == 'true'
+        run: |
+          if git cat-file -e 8144551fe6f48e5ec7b7baab3f3f2cd512bd4c19^{commit}; then
+            python scripts/audit_scope.py --baseline 8144551fe6f48e5ec7b7baab3f3f2cd512bd4c19
+          else
+            echo 'Phase 1 baseline not present in this distribution; scope audit is recorded in development CI.'
+          fi
+      - name: Lighthouse audit
+        if: steps.scope.outputs.browser == 'true'
+        run: python scripts/check_lighthouse.py
+      - name: Upload portal quality records
+        if: always() && steps.scope.outputs.browser == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-quality
+          path: data/portal_quality/
+          if-no-files-found: warn
+          retention-days: 7
   spark:
     needs: verify
     if: needs.verify.outputs.spark == 'true'

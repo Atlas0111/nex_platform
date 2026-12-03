@@ -61,8 +61,8 @@
       "sha256": "42d9e75ca2c418adb96f31bd5744d8d369b0fd51398aa247dfb23898a95bef1b"
     },
     ".github/workflows/ci.yml": {
-      "bytes": 6144,
-      "sha256": "266d8553bc25a004fc9cd84446c8c5a11461d36bf4322127dfa5b7d9233e0db3"
+      "bytes": 7319,
+      "sha256": "eb0b8f2aca1f229d3a4a28a0cda025723de0ef9ba16082d96cb79b3229ebf8ad"
     },
     ".github/workflows/control_audit.yml": {
       "bytes": 803,
@@ -113,12 +113,12 @@
       "sha256": "46a71ea536cdca21bf6460cd9cea5ac113d137537a0a5ada5318e5536014f2a0"
     },
     ".github/workflows/portal.yml": {
-      "bytes": 699,
-      "sha256": "27b910d285faea05946a4a0d8d13dff5eea0be868db25dceb4c66a93f3bb153a"
+      "bytes": 753,
+      "sha256": "8716eb50008e02013e6bc68b147e0098b24abe44d659af2b37ca762ae7af97be"
     },
     ".github/workflows/public_release_verify.yml": {
-      "bytes": 1236,
-      "sha256": "171364da5b1ddd74a1303a0ae880948a408bbd5eda7518e2848787df0f44d455"
+      "bytes": 1290,
+      "sha256": "9cd1f021c132624e1498e7938c07ea7ed3271a8294a9289c99aa642114dd592c"
     },
     ".github/workflows/release_package.yml": {
       "bytes": 888,
@@ -152,6 +152,10 @@
       "bytes": 1986,
       "sha256": "c304f0bf1a43b264f0bdf0309532ef5aa4afb9fc5df8d577e1aeb8cbed03d51f"
     },
+    ".github/workflows/supplemental.yml": {
+      "bytes": 6958,
+      "sha256": "888f7d7e16529e44f873fcb897618c020fec81bf4ab8c2f103105ec195e1f6a1"
+    },
     ".github/workflows/targeted_compaction.yml": {
       "bytes": 5389,
       "sha256": "2f2da285ed2d00e412f145cc8b094620797b29678085750d75af9211f88770cf"
@@ -177,8 +181,8 @@
       "sha256": "a84f771508d8836ae8271eea6ef64d614a29a922a26476f5595e97c60005ba4b"
     },
     "README.md": {
-      "bytes": 5537,
-      "sha256": "9bb2e62ca1d00e3fe6da03d00b3ea1ce1d88e75460f8d6b1bda56da2289fa349"
+      "bytes": 4126,
+      "sha256": "35568bafc90548b2d62276ac8cd437823181d7f68e69724f20e00367ad985fbe"
     },
     "contracts/agg_trade.json": {
       "bytes": 670,
@@ -213,32 +217,56 @@
       "sha256": "35f9b9ea5d4d858b4b715e3f5398f9016174d236c3c4989b6a7cb7650cff138e"
     },
     "docs/ARCHITECTURE.md": {
-      "bytes": 2210,
-      "sha256": "868d994bfe7e688a4c21aa79353b999e70dc15c9405c7baf38f91cad3f776864"
+      "bytes": 2271,
+      "sha256": "7d3b416c0a3db3b17b7ba8944d7a3817c4846fc4ec51b7dba71b4050a31d1cdb"
     },
     "docs/DATA_PLATFORM.md": {
-      "bytes": 28434,
-      "sha256": "a9a4ca725a2093ffb7c8411a260efa2dfa7ca26ae68f6d7051e67cf0218be4c8"
+      "bytes": 30677,
+      "sha256": "df1b2060f9c9df8b33dce06f11c4c313b107140e7ed4e43d1474ec07e2916aeb"
+    },
+    "docs/DECISIONS.md": {
+      "bytes": 5187,
+      "sha256": "a125ce079fc1152abfc960249e07b41cd84f2cbb379f2bd5703e9089e36603d4"
     },
     "docs/PIPELINES.md": {
-      "bytes": 43175,
-      "sha256": "42f7ca571230a2f6425b863892762fe5e8397b946fdbfb123d6c32c96ee8b976"
+      "bytes": 44396,
+      "sha256": "b12064169b5288e0adfecf09e20e9663d74a97fd932308973ad72f25eb7a7271"
     },
     "docs/PLATFORM_ENGINEERING.md": {
       "bytes": 16558,
       "sha256": "7219a509e2afa53ffff8cec24e09066e50024d9dfd97b79387129d68ce631b5c"
     },
     "docs/RELIABILITY.md": {
-      "bytes": 21540,
-      "sha256": "45ba63c2ef7883350207a1d74adce6303009ed423a934a7a8b5d5eb701092462"
+      "bytes": 22799,
+      "sha256": "07b54b3d961ac8f8cec7fc705c830a963e6f4b47d23db7631107bc0469b23557"
     },
     "docs/REPRODUCE.md": {
-      "bytes": 3054,
-      "sha256": "55b02994b1674d873c87a6915a308b0d0864715daa37b8e04fd271f6937097f3"
+      "bytes": 3507,
+      "sha256": "4efc464792ad9d0d45ef89a117b394d84a8502f9fdb961d975a8e1e4e8497e7e"
+    },
+    "docs/SCOPE.md": {
+      "bytes": 7841,
+      "sha256": "27423a431b0effae478e6d752e770d545a0ae5f80575e1c69e089f8f7420f370"
     },
     "frontend/app.js": {
-      "bytes": 56646,
-      "sha256": "69297ec9f6386ca19c5d9c2a50986d3bbb89474f3c460312fc20ba74f782527f"
+      "bytes": 88331,
+      "sha256": "713242b6c06b71bdfc4adc6b1e1bfa920022d6fd9ffdc9009749223995966eec"
+    },
+    "frontend/architecture/index.html": {
+      "bytes": 2250,
+      "sha256": "4d764b3a89a508a31792af8a2f00bf440d86cd7e3de926677f8b7253286f12e8"
+    },
+    "frontend/assets/og-preview.svg": {
+      "bytes": 767,
+      "sha256": "7f2d6f2c90183887bc16330071e06bdc94f1c6fa3147687b2073142b873479d5"
+    },
+    "frontend/data-pipelines/index.html": {
+      "bytes": 3051,
+      "sha256": "f4e6dd3eef9d1279fe31d67852f2533ade2443389e1e667897c0d120319830fa"
+    },
+    "frontend/data-platform/index.html": {
+      "bytes": 2661,
+      "sha256": "2b46d299e78096542ae90002e6b6573483d2e0e259112ae38fd1af4a719be77b"
     },
     "frontend/data/distribution.json": {
       "bytes": 123,
@@ -352,13 +380,77 @@
       "bytes": 266331,
       "sha256": "23d5fe9e2f4c6adf5bb19ce5b1b2b54405591ddeb93cb1e4ab85af928bb87f15"
     },
+    "frontend/data/supplemental/capacity/receipt.json": {
+      "bytes": 1181,
+      "sha256": "20e3b2c8e49efaef0ef5cbbe6e249acdac11ff148ef13f302b75a28cdb8ee75e"
+    },
+    "frontend/data/supplemental/capacity/report.json": {
+      "bytes": 9548,
+      "sha256": "18ba5e483f7a46973f30f60b331f0b62ffbb652efa8d8f3a471cad91ddbfb86a"
+    },
+    "frontend/data/supplemental/index.json": {
+      "bytes": 820,
+      "sha256": "6aa0c90d7f3423fbbe2681fe346c9004b993efac6269445591090757ce318d97"
+    },
+    "frontend/data/supplemental/orchestration/gantt.png": {
+      "bytes": 77595,
+      "sha256": "7ea81408eb90693e646ebf4db81f23b1b9e141b95f4a3b6c6e9cd278cb57d02e"
+    },
+    "frontend/data/supplemental/orchestration/graph.png": {
+      "bytes": 82726,
+      "sha256": "2ad00d82a6724c51f729c6782e2d8ea64ba3f6f966a94685e049b7671937fa01"
+    },
+    "frontend/data/supplemental/orchestration/receipt.json": {
+      "bytes": 1193,
+      "sha256": "2724f5e2fcf060030f019c49ec53fc3024a8599e4ac854f7b977e6254c963c45"
+    },
+    "frontend/data/supplemental/orchestration/report.json": {
+      "bytes": 20017,
+      "sha256": "bdc885d21d15ec3a6279df6936e53917d79ec6b7233a2ebe3b00aba1cf7ffdfe"
+    },
+    "frontend/data/supplemental/orchestration/task-log.png": {
+      "bytes": 123928,
+      "sha256": "82081723d5ec20a4fda266f3ddecb284dede22af755664286928994cfa61b619"
+    },
+    "frontend/data/supplemental/spark/receipt.json": {
+      "bytes": 1160,
+      "sha256": "7d4733699fb24af30b940e4ab08a955242fde54e777685548d75f75573e68a5a"
+    },
+    "frontend/data/supplemental/spark/report.json": {
+      "bytes": 54663,
+      "sha256": "3871230da2327bc95a7d059efe373c2701adc8a934c87798b5a7929725deb8b5"
+    },
+    "frontend/data/supplemental/warehouse/receipt.json": {
+      "bytes": 1168,
+      "sha256": "e70c83573a350431a57b1b18b111e7ea2b40eaac52b31d31b2eb0d7026e6e5ba"
+    },
+    "frontend/data/supplemental/warehouse/report.json": {
+      "bytes": 32940,
+      "sha256": "a8bb7cf369413ffb7052e4fa2bd78c60213026335f0e5dbac40740c5d4816f34"
+    },
+    "frontend/evidence-docs/index.html": {
+      "bytes": 5515,
+      "sha256": "ad310bf6554643c8fa7d7f816e0164bea36d0a5d0db818d334404d2049b97de5"
+    },
     "frontend/index.html": {
-      "bytes": 1216,
-      "sha256": "f101108d20dc986863e79d01a02501b986c74f01c3fb1b1483498b54e880e0bb"
+      "bytes": 4362,
+      "sha256": "88fc7b719dc51f8cf53838ca80caa49fd1a7af6dc269bc71e80d88d165eafe91"
+    },
+    "frontend/performance/index.html": {
+      "bytes": 2990,
+      "sha256": "800825d94ca8aa123f6ffd9f6115b11528209f853790b952cb256ea8392f1f8e"
+    },
+    "frontend/platform-engineering/index.html": {
+      "bytes": 2033,
+      "sha256": "97819581f7e3cd81b8c6a5e599a169be501c60ec4f525bb9c9e94b522d058fe3"
+    },
+    "frontend/reliability/index.html": {
+      "bytes": 2932,
+      "sha256": "6fa3c440421f91ddf0a4de61575663b91b054595eedd0fb57f56124c506a71d1"
     },
     "frontend/style.css": {
-      "bytes": 8506,
-      "sha256": "70482e71f302ac836f783f4f9f8e3e3f4cfd207f4fc0a3e6115772ef70b364ea"
+      "bytes": 13439,
+      "sha256": "4a2387cef6ae4ea32a94358ce228a7c6f3595a90be48878c78764bf075f36597"
     },
     "infra/api/Dockerfile": {
       "bytes": 643,
@@ -379,6 +471,10 @@
     "orchestration/dags/market_daily.py": {
       "bytes": 1827,
       "sha256": "fdeaf6e2cfae611b0ef06ab93899d22ce6386f4cda00ce1b5fdb40ea73f93803"
+    },
+    "orchestration/dags/orchestration_practice.py": {
+      "bytes": 4267,
+      "sha256": "b942b0319edea48a44b54d4ff4681ca76f75ae6bf78b5967cfb9e00e06a8b23f"
     },
     "requirements-cdc-downstream.txt": {
       "bytes": 77,
@@ -416,29 +512,45 @@
       "bytes": 100,
       "sha256": "ebacb1b9b40fabf6f92eb5a42c78761e2797ae929bd507f257eadbfb97717bd8"
     },
+    "scripts/audit_scope.py": {
+      "bytes": 4495,
+      "sha256": "eb840942f99b2277ae4940c052318b45ea6534ec40a4dfd1ee2ca77ee0653bbc"
+    },
+    "scripts/check_lighthouse.py": {
+      "bytes": 1560,
+      "sha256": "c7ce3ea3403a83cd88e12e00a9d7ced65bde4b4a7916796bf89e469fd64d6ff7"
+    },
     "scripts/check_portal.py": {
-      "bytes": 9558,
-      "sha256": "039974629cb5dab87a1ce062c65bc503f0ddb35baf07ad98e06aa4d9cf7846bc"
+      "bytes": 19401,
+      "sha256": "474e2a8f86cd30858f25f8eeedbe99f2c2e9d0a6dc6bd433f8f580ef189ee54d"
     },
     "scripts/ci_scope.py": {
-      "bytes": 8827,
-      "sha256": "facbd72ecf2d912b7ee3a2212c115d8a2f211016a0b43f832ea6d2cec7fcc460"
+      "bytes": 9490,
+      "sha256": "40ecde995559462df7f82b68fd3f19d76cdd92278e37a1d27fedaea41a8c5347"
     },
     "scripts/export_release.py": {
-      "bytes": 9722,
-      "sha256": "d24e23a9bf79f34932f9eebe34915e1a4c292ed1f10825a5b15a517b0250d9a5"
+      "bytes": 10891,
+      "sha256": "ceb33eef51c5de5db9afaa01b545800da4010949801eb946d6ef2409a98235ff"
     },
     "scripts/plan_release_upgrade.py": {
       "bytes": 3333,
       "sha256": "58607ffd1554b5dbee41195a1266a3223d9e6f4d6ce521d83db1f800e1e33dd2"
+    },
+    "scripts/prerender_portal.js": {
+      "bytes": 11891,
+      "sha256": "b85450dbdccdb5e493a03879fa56fcb7dfa7c70f288aac72c0b85c4d53af6049"
+    },
+    "scripts/promote_supplemental.py": {
+      "bytes": 4088,
+      "sha256": "f1f860473cd0bb88273fe1ac588b7c3b7a072da2354638b74abb018f10bce24b"
     },
     "scripts/rehearse_release.py": {
       "bytes": 2148,
       "sha256": "264aa8c5704758e735a7332f8efb4851f1e4b9450c325d0a892f3e64253e5d0b"
     },
     "scripts/verify_distribution.py": {
-      "bytes": 6729,
-      "sha256": "e52443c86e23201e7f859804f448f05bd5d631f511ce7e3360f2efe612d2a31f"
+      "bytes": 6782,
+      "sha256": "184d6cbebca8925baa132fc8ebfc60e6f80751b5350d2dae8de26f99b192c78e"
     },
     "src/flink/pom.xml": {
       "bytes": 1645,
@@ -463,6 +575,10 @@
     "src/nexus/backfill_lab.py": {
       "bytes": 15587,
       "sha256": "5be4f89b6557967ec7359c111353d00b838a04f45b02959c1bf57e239b1f21b2"
+    },
+    "src/nexus/capacity_model.py": {
+      "bytes": 6053,
+      "sha256": "0f479c77ea560ec8e002e07e0b5a3fb8d03ee043bf29035ee716fa79ff3650a2"
     },
     "src/nexus/cdc_downstream.py": {
       "bytes": 14980,
@@ -560,6 +676,10 @@
       "bytes": 18462,
       "sha256": "5e1eca3d66ea9926cda0fad7b65202058eaae478deab88331dc067cbc636d391"
     },
+    "src/nexus/orchestration_practice.py": {
+      "bytes": 21062,
+      "sha256": "f8f0168513280c4ec1c08b72d9e437bd99b941fcfa8ebc93c486b38c448f13b1"
+    },
     "src/nexus/partition_recovery.py": {
       "bytes": 8322,
       "sha256": "68459f5b2b1f8b4017aee66181e3958e5d3323a0f397e88af5d2cae295009326"
@@ -573,8 +693,8 @@
       "sha256": "a9e22f0f8354e561261dde2e566daa4d1ee5f68c102e7a0b57ca8e00d412116c"
     },
     "src/nexus/reliability.py": {
-      "bytes": 28449,
-      "sha256": "f351381480a12e2cab867cf7b7b86d47782b1d1bfa7268d9464d10d9274d879d"
+      "bytes": 28534,
+      "sha256": "5b0439f1a300d9885266ec7c155e769cdaf5d11713b61067b89c37facd78be89"
     },
     "src/nexus/remote_lakehouse.py": {
       "bytes": 13295,
@@ -600,6 +720,10 @@
       "bytes": 5028,
       "sha256": "d6dc799e52a65d91d119791443964b59360b5c96bc31b8db6531e9595ea608be"
     },
+    "src/nexus/spark_execution.py": {
+      "bytes": 9206,
+      "sha256": "18fc65db77adee1346760397dae8db6798a847fa593875b25f043305ee9f34bc"
+    },
     "src/nexus/storage_benchmark.py": {
       "bytes": 10324,
       "sha256": "e408d2c7d23d0e582d4e129ad2d4fe4fdf2d09b4825461295b023154f9e39eca"
@@ -611,6 +735,10 @@
     "src/nexus/streaming.py": {
       "bytes": 14180,
       "sha256": "74ea97d951bc5e2d64d06f7e958ffd378952674399884d9d17d94f681a0e99a9"
+    },
+    "src/nexus/supplemental.py": {
+      "bytes": 9538,
+      "sha256": "cf351ec0a5909569ba3f929aa0535cb8e9e63edcd9ae04bf5bdd84be1e1a49f6"
     },
     "src/nexus/targeted_compaction.py": {
       "bytes": 9082,
@@ -627,6 +755,10 @@
     "src/nexus/warehouse.py": {
       "bytes": 12508,
       "sha256": "7845781c8b80a40fa9199015be78c13344410e657c0ebe0a1b8c4900d40c586a"
+    },
+    "src/nexus/warehouse_execution.py": {
+      "bytes": 10712,
+      "sha256": "0ddbd0a5afda713e9c32fc482788f68700dd6670d0cd113abe673b55440f1fdb"
     },
     "src/nexus/warehouse_oracle.py": {
       "bytes": 2411,
@@ -645,8 +777,8 @@
       "sha256": "94e53b243d45b0af0ac3b5240e9ce22bfe49831b9467ec861f1f27d2ad4619f4"
     },
     "tests/test_ci_scope.py": {
-      "bytes": 9064,
-      "sha256": "23b3b04bff9b0c08a2bed2561a8a969e2edd6939bf36f8e926ed8b4b78896f93"
+      "bytes": 9344,
+      "sha256": "286132e493d415aee61c18177e667182dd66a694afc93285e1a7bc861ca98a1d"
     },
     "tests/test_container_lab.py": {
       "bytes": 1765,
@@ -725,8 +857,8 @@
       "sha256": "8a5d9845f489f604800d7c5ea9515816da43a4105e880e2a47df5f4e849a4e48"
     },
     "tests/test_release_bundle.py": {
-      "bytes": 4221,
-      "sha256": "923e48b8f3dc0e73fa77d28af71fcd87af18be60d36f72ab9272610cd594e277"
+      "bytes": 4434,
+      "sha256": "636287462b1786f495afcaf694e98b2d7db45dede25664b35a06c0051b587d50"
     },
     "tests/test_release_index.py": {
       "bytes": 5230,
@@ -772,6 +904,10 @@
       "bytes": 1752,
       "sha256": "3ab61dec024fd8ec4eb3e7703f849d600bc8c3074c6d64bb68293843820d1323"
     },
+    "tests/test_supplemental.py": {
+      "bytes": 6985,
+      "sha256": "354a39509583325784a1054e96b9f6c6a0eb6b90b95b8e76178bc9eb4558bb2a"
+    },
     "tests/test_targeted_compaction.py": {
       "bytes": 1190,
       "sha256": "3dd0046187062fd3be0ca2be7604d26764b531322fb87379df948703b9407f53"
@@ -785,8 +921,8 @@
       "sha256": "e6442fb911f799795b986bd2a82d8fdc3b2f613b23503adcd4afafa75885e38d"
     },
     "tests/test_verify_distribution.py": {
-      "bytes": 2313,
-      "sha256": "34d9f4883acc3f7cc9583668336cf4b8312e08d71625d00c757d5ac8fe448fd1"
+      "bytes": 2371,
+      "sha256": "9fefb61ee249e5cebe019745796f6004e60ebc41ec0d7c4df1126a04d12d1100"
     },
     "tests/test_warehouse_oracle.py": {
       "bytes": 1515,
@@ -848,7 +984,7 @@
   "public_repository": "https://github.com/Atlas0111/nex_platform",
   "schema_version": 1,
   "scope": "Unsigned source snapshot; no Git history or raw datasets. Historical report dates are unchanged.",
-  "source_commit": "6935a9ae3c8c5f5784c94c37a200a9c0275de989",
+  "source_commit": "cc041f4f286971e86e266373b260bf36b5ce8d37",
   "stage": "candidate",
   "target_version": "5.6.0",
   "transformed_files": [

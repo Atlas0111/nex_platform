@@ -1,58 +1,52 @@
 # NEXUS — Data Engineering Platform
 
-**An evidence-driven data engineering portfolio, from source integrity to reproducible release.**
+NEXUS is a personal data engineering project built around historical market data. It explores how to build reliable pipelines, process data at scale, and deliver consistent datasets for analytics.
 
-**Development candidate: V5.6.0 · 26 verified capability groups · 26 archived execution records.** The stable public distribution is reviewed separately. NEXUS uses bounded historical market data and isolated synthetic integration labs; it is not a live production service.
+NEXUS processes historical trades into consistent datasets for market activity analysis, volume aggregation and historical reporting. The intended consumers are analytical models and analysts reviewing historical activity. The design prioritizes complete UTC partitions, exact aggregates and preserving the last validated result during failures; it does not establish a measured freshness target.
 
-## Engineering highlights
+[Live demo](https://nex-platform.pages.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Reproduction guide](docs/REPRODUCE.md)
 
-| Area | Implementation and verified evidence |
-|---|---|
-| Ingestion & batch | Python, Airflow, Spark, typed Parquet; 1,299,165 canonical aggregate-trade rows in the original historical partition, exact Python/Spark parity |
-| Streaming & CDC | Kafka, Spark Structured Streaming, Flink, PostgreSQL WAL and Debezium; event-time, checkpoints, bounded replay, downstream reconciliation |
-| Warehouse & serving | ClickHouse, dbt, Trino; partition-scoped backfill, exact decimal reconciliation, cross-engine serving and federation |
-| Lakehouse & storage | Iceberg, S3-compatible storage, PostgreSQL JDBC catalog; pruning, compaction, conflict recovery, snapshot rollback/restoration and exact Spark/Trino parity |
-| Quality & governance | Runtime OpenLineage, independent data profiling, schema contracts, source-scoped IDs, fail-closed quarantine and archived provenance |
-| Platform & infrastructure | Terraform lifecycle, isolated Docker API, request telemetry, deterministic resource admission, SQLite leases, worker recovery and hash-linked local audit |
+## How it works
 
-### Selected measured results
-
-- Historical batch: 1,299,165 canonical rows; zero duplicates or rejects in the original BTCUSDT archive for 2025-01-02 UTC. The same rows reused across engines are not additive unique events.
-- Historical warehouse backfill: 3,125,605 canonical rows across three symbol/date partitions.
-- Bounded Kafka replay: 50,000 messages, one intentional late drop, exact window parity.
-- Synthetic Iceberg targeted compaction: four target files reduced to one, with unaffected partition files preserved and exact current/prior snapshot parity.
-- Synthetic control plane: 11 recovery checks, 10 admission/audit checks and three joint checks passed in one required CI execution.
-
-Each result has a specific run scope and reproduction guide. These are historical single-host or bounded synthetic experiments, not production throughput, uptime or recovery guarantees.
-
-## Architecture
+The project starts with Binance historical trade archives. Python validates and normalizes the source data into Parquet, which is then used by independent batch, streaming, warehouse and lakehouse workflows. Airflow coordinates the historical batch workflow and its validation steps.
 
 ```mermaid
-flowchart TD
-    A[Verified historical archive] --> B[Immutable Bronze]
-    B --> C[Canonical Silver Parquet]
+flowchart LR
+    A[Trade archives] --> B[Bronze]
+    B --> C[Silver Parquet]
     C --> D[Spark batch]
-    C --> E[Kafka replay / streaming]
+    C --> E[Kafka replay / Spark]
     C --> F[ClickHouse / dbt]
     C --> G[Iceberg / Trino]
-    D --> H[Integrated Airflow evidence gate]
-    E --> H
-    F --> H
-    G --> H
-    I[Separate CDC / Flink / storage labs] --> J[Validated evidence registry]
-    K[Separate API / infrastructure / control-plane labs] --> J
-    H --> J
-    J --> L[Static seven-page console]
 ```
 
-Arrows describe data or evidence dependencies, not continuous service connectivity. Later labs are independently scoped experiments rather than one continuously deployed end-to-end cluster.
+Additional experiments cover Flink event-time processing, PostgreSQL change data capture with Debezium, object storage, infrastructure automation and failure recovery. The [architecture guide](docs/ARCHITECTURE.md) explains how these components relate.
 
-## Review and reproduce
+## What I built
 
-Linux or WSL2, Python 3.11. Review the console locally without cloud accounts or heavy engines:
+- **Data pipelines:** batch processing, streaming, incremental loads, CDC and partition-level backfills using Python, Spark, Kafka, Flink and Airflow.
+- **Storage and analytics:** an Iceberg lakehouse on S3-compatible storage, ClickHouse and dbt models, and Trino queries across data sources.
+- **Data quality and recovery:** schema validation, reconciliation, lineage, checkpoint replay, snapshot rollback and targeted partition repair.
+- **Platform tooling:** disposable Docker services, Terraform infrastructure, a local evidence API and a task execution system with retries and audit records.
+
+## Selected results
+
+| Experiment | Result |
+|---|---|
+| Historical BTCUSDT batch | 1,299,165 records; exact Python/Spark parity |
+| Warehouse backfill | 3,125,605 records across three partitions |
+| Kafka historical replay | 50,000 messages; matching window results after recovery |
+| ClickHouse query comparison | 10.387 ms vs. 3.107 ms median for equivalent fact and mart queries |
+| Iceberg targeted compaction | Four files reduced to one in the selected partition; other partitions preserved |
+
+Results come from bounded historical workloads and controlled synthetic tests. The [evidence index](https://nex-platform.pages.dev/#evidence-docs) contains the full set of 26 verified capabilities, with experiment details and reproduction steps.
+
+## Run locally
+
+Use Python 3.11 on Linux or WSL2. No cloud account is needed to review the portal and run the local checks.
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-etl.txt
 PYTHONPATH=src python -m unittest discover -s tests -v
@@ -60,23 +54,18 @@ PYTHONPATH=src python -m nexus.reliability
 python -m http.server 8000 --directory frontend
 ```
 
-Open http://localhost:8000. The static frontend has eight pages, including architecture, pipeline, performance, reliability and evidence details. Inspect [snapshot.json](frontend/data/snapshot.json), [archived receipts](frontend/data/evidence/) and the [capability registry](contracts/release_capabilities.json). No backend or JavaScript build is required. Original run links may become inaccessible if the development repository becomes private; archived receipts retain the original provenance and are unsigned copies, not GitHub attestations.
-
-For a fresh historical experiment, use the documented GitHub Actions workflow and its bounded parameters. Do not repeat every historical engine merely to review the portfolio.
+Open [localhost:8000](http://localhost:8000). For individual integration experiments, see the relevant guide below.
 
 ## Documentation
 
-| Guide | Focus |
+| Guide | Topics |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Logical data, control and evidence planes; design decisions |
-| [Data pipelines](docs/PIPELINES.md) | Batch, streaming, orchestration, CDC, backfill |
-| [Data platform](docs/DATA_PLATFORM.md) | Parquet, warehouse, object storage, Iceberg and Trino |
-| [Reliability](docs/RELIABILITY.md) | Quality, governance, recovery and snapshot lifecycle |
-| [Platform engineering](docs/PLATFORM_ENGINEERING.md) | Terraform, API, local control plane and audit |
-| [Reproduce and verify](docs/REPRODUCE.md) | Exact local verification and portable distribution |
+| [Architecture](docs/ARCHITECTURE.md) | System design and engineering decisions |
+| [Architecture decisions](docs/DECISIONS.md) | Four retrospective design trade-offs |
+| [Data pipelines](docs/PIPELINES.md) | Ingestion, batch, streaming and CDC |
+| [Data platform](docs/DATA_PLATFORM.md) | Storage, modeling and query serving |
+| [Reliability](docs/RELIABILITY.md) | Data quality, governance and recovery |
+| [Platform engineering](docs/PLATFORM_ENGINEERING.md) | Infrastructure, API and task execution |
+| [Reproduce and verify](docs/REPRODUCE.md) | Local setup, tests and publication |
 
-Explore the [interactive evidence index](https://nex-platform.pages.dev/#evidence-docs) for all 26 capability groups, their experiment scope, provenance and individual guide sections. Original milestone documentation is retained in development; its reproduction notes are grouped in the public guides.
-
-## Boundaries
-
-Historical single-host and bounded synthetic evidence only; no always-on infrastructure, authenticated IAM, production SLA, general distributed atomicity or exactly-once guarantee. Raw source archives and credentials are not distributed. Archived receipts are unsigned copies, not GitHub attestations. Public deployment acceptance is independent from development CI.
+The [archived execution reports](frontend/data/evidence/) are included alongside the source code.

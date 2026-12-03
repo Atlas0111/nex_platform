@@ -32,6 +32,9 @@ def matches(path,patterns):
 def classify(paths):
     flags={k:False for k in ("offline","browser","control_acceptance",*LABS)}
     for path in paths:
+        if path in ("orchestration/dags/orchestration_practice.py","src/nexus/orchestration_practice.py","src/nexus/supplemental.py","src/nexus/warehouse_execution.py","src/nexus/spark_execution.py","src/nexus/capacity_model.py","scripts/promote_supplemental.py","tests/test_supplemental.py",".github/workflows/supplemental.yml"):
+            flags["offline"]=True
+            continue
         if matches(path,("src/nexus/control_*.py","tests/test_control_*.py","contracts/control_policy.json",
                          ".github/workflows/control_plane.yml",".github/workflows/control_audit.yml")):
             flags["offline"]=flags["control_acceptance"]=True
@@ -41,7 +44,7 @@ def classify(paths):
         if path=="frontend/data/snapshot.json":
             flags["browser"]=True
             continue
-        if path.startswith("frontend/") or path in ("scripts/check_portal.py",".github/workflows/portal.yml"):
+        if path.startswith("frontend/") or path in ("scripts/check_portal.py","scripts/prerender_portal.js","scripts/check_lighthouse.py","scripts/audit_scope.py",".github/workflows/portal.yml"):
             flags["browser"]=True
             continue
         if path in ("scripts/ci_scope.py","tests/test_ci_scope.py",".github/workflows/ci.yml",
@@ -84,6 +87,10 @@ def classify(paths):
                     "src/nexus/control_audit.py","tests/test_control_audit.py",".github/workflows/control_audit.yml",
                     ".github/workflows/terraform_lifecycle.yml",".gitignore"):
             # Storage fixtures use only the existing ETL dependencies. Historical benchmark is dispatch-only.
+            flags["offline"]=True
+            continue
+        if path=="release-manifest.json":
+            # A refreshed distribution manifest needs offline verification, not engine reruns.
             flags["offline"]=True
             continue
         if path=="src/nexus/reliability.py":

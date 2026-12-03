@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "created_at": "2026-12-03T03:23:25Z",
+    "expired": false,
+    "id": 15681819021,
+    "name": "supplemental-orchestration",
+    "size_in_bytes": 270216,
+    "workflow_run": {
+      "head_branch": "fix/pr-b-acceptance",
+      "head_repository_id": 1477553416,
+      "head_sha": "26817abb689b9e062a0e6e9a68252638c5356441",
+      "id": 47026406844,
+      "repository_id": 1477553416
+    }
+  },
+  "job": {
+    "completed_at": "2026-12-03T03:23:27Z",
+    "conclusion": "success",
+    "id": 143980346656,
+    "name": "orchestration",
+    "started_at": "2026-12-03T03:16:56Z",
+    "status": "completed"
+  },
+  "report_sha256": "bdc885d21d15ec3a6279df6936e53917d79ec6b7233a2ebe3b00aba1cf7ffdfe",
+  "schema_version": 1,
+  "workflow": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_sha": "26817abb689b9e062a0e6e9a68252638c5356441",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/47026406844",
+    "id": 47026406844,
+    "path": ".github/workflows/supplemental.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-03T03:16:46Z",
+    "status": "completed",
+    "updated_at": "2026-12-03T03:23:28Z"
+  }
+}

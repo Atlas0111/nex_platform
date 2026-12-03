@@ -35,16 +35,16 @@ class DistributionAcceptanceTests(unittest.TestCase):
     def test_deployment_parity(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            names=("index.html","app.js","style.css","data/snapshot.json","data/distribution.json")
+            names=("index.html","architecture/index.html","app.js","style.css","data/snapshot.json","data/distribution.json")
             assets={}
             for name in names:
                 p=root/"frontend"/name
                 p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text(name)
-                assets["https://example.org/"+("" if name=="index.html" else name)]=p.read_bytes()
+                assets["https://example.org/"+(name[:-len("index.html")] if name.endswith("index.html") else name)]=p.read_bytes()
             def download(url,limit):
                 return assets[url]
-            self.assertEqual(verify_deployment("https://example.org",root,download)["files"],5)
+            self.assertEqual(verify_deployment("https://example.org",root,download)["files"],6)
             assets["https://example.org/app.js"]=b"stale"
             with self.assertRaisesRegex(ValueError,"deployment checksum mismatch: app.js"):
                 verify_deployment("https://example.org",root,download)

@@ -489,3 +489,11 @@ Run 46624123917: https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/ac
 
 
 </details>
+
+## Orchestration in practice
+
+Planned supplemental evidence: a dedicated Airflow 2.11.0 DAG uses real BackfillJob and a local scheduler to exercise retry with exponential backoff, two historical UTC partitions, checksum-gate rejection and targeted task clearing. Historical reruns verify the committed Parquet and canonical content hashes; the existing transform may reuse a valid generation. Synthetic fault runs use a separate publication namespace. Graph, Gantt and task logs are captured from the real UI, with file hashes and DagRun identity. Results become visible only after a successful reviewed artifact is registered.
+
+## Spark execution mechanics
+
+Planned supplemental run: a complete historical BTCUSDT partition joined to a synthetic 24-hour dimension, independently reconciled with fixed-point Python arithmetic. Spark event logs map one tagged SQL execution to jobs, completed stages and successful task attempts. Preserve initial/final plans, exchange counts, per-stage partition records and byte counters, shuffle read/write, memory/disk spill, and actual adaptive updates. Local wall time is secondary; no spill or AQE change is assumed. Prior reused stages are excluded from the measured task totals.

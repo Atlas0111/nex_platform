@@ -365,6 +365,8 @@ def validate_public(snapshot):
     from nexus.release_receipts import validate_receipts, validate_distribution
     validate_receipts(snapshot)
     validate_distribution()
+    from nexus.supplemental import validate_registry
+    validate_registry(snapshot)
     return checks
 
 

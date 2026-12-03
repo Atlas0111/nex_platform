@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "created_at": "2026-12-02T16:57:06Z",
+    "expired": false,
+    "id": 15633357164,
+    "name": "supplemental-spark",
+    "size_in_bytes": 4915,
+    "workflow_run": {
+      "head_branch": "main",
+      "head_repository_id": 1477553416,
+      "head_sha": "bd2f32ef16ca509f586eef7ffe24037f15e564fb",
+      "id": 46929872149,
+      "repository_id": 1477553416
+    }
+  },
+  "job": {
+    "completed_at": "2026-12-02T16:57:11Z",
+    "conclusion": "success",
+    "id": 143635202888,
+    "name": "spark",
+    "started_at": "2026-12-02T16:55:34Z",
+    "status": "completed"
+  },
+  "report_sha256": "3871230da2327bc95a7d059efe373c2701adc8a934c87798b5a7929725deb8b5",
+  "schema_version": 1,
+  "workflow": {
+    "conclusion": "failure",
+    "event": "workflow_dispatch",
+    "head_sha": "bd2f32ef16ca509f586eef7ffe24037f15e564fb",
+    "html_url": "https://github.com/Atlas0111/NEXUS-Data-Engineering-Platform/actions/runs/46929872149",
+    "id": 46929872149,
+    "path": ".github/workflows/supplemental.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-02T16:55:20Z",
+    "status": "completed",
+    "updated_at": "2026-12-02T17:08:06Z"
+  }
+}
