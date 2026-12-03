@@ -249,8 +249,8 @@
       "sha256": "27423a431b0effae478e6d752e770d545a0ae5f80575e1c69e089f8f7420f370"
     },
     "frontend/app.js": {
-      "bytes": 88331,
-      "sha256": "713242b6c06b71bdfc4adc6b1e1bfa920022d6fd9ffdc9009749223995966eec"
+      "bytes": 91866,
+      "sha256": "587f9f98cc2ab3e07a2ddf2dc31f7a9ce28983b80fab9f685dc44246ffb62f34"
     },
     "frontend/architecture/index.html": {
       "bytes": 2250,
@@ -265,8 +265,8 @@
       "sha256": "f4e6dd3eef9d1279fe31d67852f2533ade2443389e1e667897c0d120319830fa"
     },
     "frontend/data-platform/index.html": {
-      "bytes": 2661,
-      "sha256": "2b46d299e78096542ae90002e6b6573483d2e0e259112ae38fd1af4a719be77b"
+      "bytes": 2994,
+      "sha256": "3d9c55c314910db1e3fda3b4603351c8b17d08a55ff2bc4a049d0bcee4eb56bd"
     },
     "frontend/data/distribution.json": {
       "bytes": 123,
@@ -433,12 +433,12 @@
       "sha256": "ad310bf6554643c8fa7d7f816e0164bea36d0a5d0db818d334404d2049b97de5"
     },
     "frontend/index.html": {
-      "bytes": 4362,
-      "sha256": "88fc7b719dc51f8cf53838ca80caa49fd1a7af6dc269bc71e80d88d165eafe91"
+      "bytes": 4389,
+      "sha256": "7cc983863a2060074fae975bf1620af758999c1b06d09f97209e3b5428c8c66d"
     },
     "frontend/performance/index.html": {
-      "bytes": 2990,
-      "sha256": "800825d94ca8aa123f6ffd9f6115b11528209f853790b952cb256ea8392f1f8e"
+      "bytes": 4682,
+      "sha256": "dc48c68d2fca29acbb4a4b62dfa8579af768c6d09bfb87910c673aca8d60ab8c"
     },
     "frontend/platform-engineering/index.html": {
       "bytes": 2033,
@@ -521,8 +521,8 @@
       "sha256": "c7ce3ea3403a83cd88e12e00a9d7ced65bde4b4a7916796bf89e469fd64d6ff7"
     },
     "scripts/check_portal.py": {
-      "bytes": 19401,
-      "sha256": "474e2a8f86cd30858f25f8eeedbe99f2c2e9d0a6dc6bd433f8f580ef189ee54d"
+      "bytes": 22173,
+      "sha256": "20c5ef5188e0b92c71da20f8020c9d961f025df157e0bd6591ab95fd51c06f42"
     },
     "scripts/ci_scope.py": {
       "bytes": 9490,
@@ -537,8 +537,8 @@
       "sha256": "58607ffd1554b5dbee41195a1266a3223d9e6f4d6ce521d83db1f800e1e33dd2"
     },
     "scripts/prerender_portal.js": {
-      "bytes": 11891,
-      "sha256": "b85450dbdccdb5e493a03879fa56fcb7dfa7c70f288aac72c0b85c4d53af6049"
+      "bytes": 13321,
+      "sha256": "e079626de945c37dbeddddf49fb1cc4cd69ea0c42f28a4071d2497c60be3236e"
     },
     "scripts/promote_supplemental.py": {
       "bytes": 4088,
@@ -984,7 +984,7 @@
   "public_repository": "https://github.com/Atlas0111/nex_platform",
   "schema_version": 1,
   "scope": "Unsigned source snapshot; no Git history or raw datasets. Historical report dates are unchanged.",
-  "source_commit": "cc041f4f286971e86e266373b260bf36b5ce8d37",
+  "source_commit": "5b5bb919488c36201a3e7f27ce73e03e3bf90c91",
   "stage": "candidate",
   "target_version": "5.6.0",
   "transformed_files": [
